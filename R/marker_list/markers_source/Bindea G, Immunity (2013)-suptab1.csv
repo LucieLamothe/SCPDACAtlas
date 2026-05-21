@@ -1,0 +1,262 @@
+Compartment,Gene
+B_Cells,MS4A1
+B_Cells,TCL1A
+B_Cells,MS4A1
+B_Cells,TCL1A
+B_Cells,HLA-DOB
+B_Cells,PNOC
+B_Cells,KIAA0125
+B_Cells,CD19
+B_Cells,CR2
+B_Cells,IGHG1
+B_Cells,FCRL2
+B_Cells,BLK
+B_Cells,IGHG1
+B_Cells,COCH
+B_Cells,OSBPL10
+B_Cells,IGHA1
+B_Cells,TNFRSF17
+B_Cells,ABCB4
+B_Cells,BLNK
+B_Cells,GLDC
+B_Cells,MEF2C
+B_Cells,MEF2C
+B_Cells,IGHM
+B_Cells,FAM30A
+B_Cells,SPIB
+B_Cells,BCL11A
+B_Cells,GNG7
+B_Cells,IGKC
+B_Cells,CD72
+B_Cells,MICAL3
+B_Cells,BCL11A
+B_Cells,BACH2
+B_Cells,IGL@
+B_Cells,CCR9
+B_Cells,QRSL1
+B_Cells,DTNB
+B_Cells,HLA-DQA1
+B_Cells,SCN3A
+B_Cells,QRSL1
+B_Cells,SLC15A2
+T_Cells,PRKCQ
+T_Cells,CD3D
+T_Cells,CD3G
+T_Cells,CD28
+T_Cells,LCK
+T_Cells,TRAT1
+T_Cells,PRKCQ
+T_Cells,BCL11B
+T_Cells,CD2
+T_Cells,LCK
+T_Cells,TRBC1
+T_Cells,TRBC1
+T_Cells,TRA@
+T_Cells,ITM2A
+T_Cells,SH2D1A
+T_Cells,CD6
+T_Cells,CD96
+T_Cells,NCALD
+T_Cells,GIMAP5
+T_Cells,TRA@
+T_Cells,CD3E
+T_Cells,SKAP1
+T_Cells,TRA@
+T_Cells,TRA@
+Dendritic_Cells,CD209
+Dendritic_Cells,CCL17
+Dendritic_Cells,HSD11B1
+Dendritic_Cells,CCL13
+Dendritic_Cells,CCL22
+Dendritic_Cells,PPFIBP2
+Dendritic_Cells,NPR1
+Macrophages,MARCO
+Macrophages,CXCL5
+Macrophages,SCG5
+Macrophages,SULT1C2
+Macrophages,SULT1C2
+Macrophages,MSR1
+Macrophages,CTSK
+Macrophages,PTGDS
+Macrophages,COLEC12
+Macrophages,GPC4
+Macrophages,MSR1
+Macrophages,PCOLCE2
+Macrophages,CHIT1
+Macrophages,PTGDS
+Macrophages,KAL1
+Macrophages,CLEC5A
+Macrophages,GPC4
+Macrophages,ME1
+Macrophages,DNASE2B
+Macrophages,CCL7
+Macrophages,FN1
+Macrophages,CD163
+Macrophages,GM2A
+Macrophages,SCARB2
+Macrophages,BCAT1
+Macrophages,BCAT1
+Macrophages,RAI14
+Macrophages,MSR1
+Macrophages,COL8A2
+Macrophages,CD163
+Macrophages,APOE
+Macrophages,CHI3L1
+Macrophages,ATG7
+Macrophages,CD84
+Macrophages,FDX1
+Macrophages,MS4A4A
+Macrophages,SGMS1
+Macrophages,EMP1
+Macrophages,CYBB
+Macrophages,CD68
+Neutrophils,CSF3R
+Neutrophils,CYP4F3
+Neutrophils,VNN3
+Neutrophils,FPRL1
+Neutrophils,KCNJ15
+Neutrophils,MME
+Neutrophils,IL8RA
+Neutrophils,IL8RB
+Neutrophils,MME
+Neutrophils,FCGR3B
+Neutrophils,DYSF
+Neutrophils,KCNJ15
+Neutrophils,FCAR
+Neutrophils,FCAR
+Neutrophils,CEACAM3
+Neutrophils,FPRL1
+Neutrophils,HIST1H2BC
+Neutrophils,HPSE
+Neutrophils,FLJ11151
+Neutrophils,CREB5
+Neutrophils,S100A12
+Neutrophils,FCGR3B
+Neutrophils,TNFRSF10C
+Neutrophils,SLC22A4
+Neutrophils,KIAA0329
+Neutrophils,SLC25A37
+Neutrophils,BST1
+Neutrophils,FCAR
+Neutrophils,CEACAM3
+Neutrophils,CRISPLD2
+Neutrophils,TNFRSF10C
+Neutrophils,G0S2
+Neutrophils,SIGLEC5
+Neutrophils,CD93
+Neutrophils,MGAM
+Neutrophils,ALPL
+Neutrophils,FPR1
+Neutrophils,CD93
+Neutrophils,PDE4B
+Neutrophils,LILRB2
+Mast cells,PRG2
+Mast cells,CTSG
+Mast cells,TPSAB1
+Mast cells,SLC18A2
+Mast cells,TPSAB1
+Mast cells,MS4A2
+Mast cells,CPA3
+Mast cells,TPSB2
+Mast cells,TPSAB1
+Mast cells,NM_003293
+Mast cells,TPSAB1
+Mast cells,MS4A2
+Mast cells,TPSAB1
+Mast cells,GATA2
+Mast cells,HDC
+Mast cells,LOH11CR2A
+Mast cells,SIGLEC6
+Mast cells,ELA2
+Mast cells,LOH11CR2A
+Mast cells,CMA1
+Mast cells,SIGLEC6
+Mast cells,PGDS
+Mast cells,MLPH
+Mast cells,ADCYAP1
+Mast cells,SIGLEC6
+Mast cells,SLC24A3
+Mast cells,CALB2
+Mast cells,SLC24A3
+Mast cells,KIT
+Mast cells,TAL1
+Mast cells,ABCC4
+Mast cells,PPM1H
+Mast cells,MAOB
+Mast cells,HPGD
+Mast cells,SCG2
+Mast cells,PTGS1
+Mast cells,CEACAM8
+Mast cells,MPO
+Mast cells,NR0B1
+Mast cells,LOC339524
+NK cells,LOC643313
+NK cells,GAGE2
+NK cells,ZNF747
+NK cells,XCL1
+NK cells,XCL2
+NK cells,AF107846
+NK cells,SLC30A5
+NK cells,NM_014114
+NK cells,MCM3AP
+NK cells,TBXA2R
+NK cells,CDC5L
+NK cells,LOC730096
+NK cells,FUT5
+NK cells,FGF18
+NK cells,MRC2
+NK cells,RP5-886K2.1
+NK cells,SPN
+NK cells,PSMD4
+NK cells,PRX
+NK cells,FZR1
+NK cells,ZNF205
+NK cells,AL080130
+NK cells,ZNF528
+NK cells,MAPRE3
+NK cells,BCL2
+NK cells,NM_017616
+NK cells,ARL6IP2
+NK cells,SPN
+NK cells,FZR1
+NK cells,PDLIM4
+NK cells,NM_014274
+NK cells,LDB3
+NK cells,ADARB1
+NK cells,SMEK1
+NK cells,TCTN2
+NK cells,TINAGL1
+NK cells,IGFBP5
+NK cells,ALDH1B1
+NK cells,NCR1
+NK cells,NCR1
+NK cells,KIR3DL2
+NK cells,KIR3DL2
+NK cells,SPON2
+NK cells,KIR2DL3
+NK cells,GZMB
+NK cells,KIR3DS1
+NK cells,KIR3DL1
+NK cells,FLJ20699
+NK cells,TMEPAI
+NK cells,KIR3DL2
+NK cells,IL21R
+NK cells,KIR3DL2
+NK cells,KIR3DL3
+NK cells,KIR2DS5
+NK cells,KIR2DS2
+NK cells,GTF3C1
+NK cells,KIR2DS1
+NK cells,EDG8
+NK cells,DUSP4
+NK cells,RRAD
+NK cells,XCL1
+NK cells,PLA2G6
+NK cells,PLA2G6
+NK cells,NIBP
+NK cells,FOXJ1
+NK cells,DUSP4
+NK cells,PLA2G6
+NK cells,MADD
+NK cells,BG255923
+NK cells,MPPED1

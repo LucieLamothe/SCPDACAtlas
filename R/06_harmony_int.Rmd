@@ -1,0 +1,263 @@
+---
+title: "06 Harmony Int"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    code_folding: hide
+date: "2025-11-12"
+params:
+  pool: ""
+  md_to_pool: ""
+  output_rds: ""
+---
+
+# Goal 
+
+# Libraries 
+
+```{r}
+suppressMessages(library(Seurat))
+suppressMessages(library(harmony))
+suppressMessages(library(ggplot2))
+
+suppressWarnings(library(jsonlite))
+
+
+#for cluster resolution choice
+suppressMessages(library(aricode))
+suppressMessages(library(mcclust))
+suppressMessages(library(clustree))
+```
+
+
+# Scripts Parameters
+
+```{r}
+resolutions= c(0, 0.05, 0.2, 0.4, 0.6, 0.8, 1.0, 2.0) # for clustering function
+normalization.method = "LogNormalize"
+scale.factor = 10000
+```
+
+
+# Functions
+
+```{r}
+base_path = "/home/lamothlu/projects/pancreas_deconv_data/results/20260206"
+# base_path = params$base_path
+```
+
+
+## cluster
+
+```{r}
+# Import chunks from source files
+source(paste0(base_path,"/R_code/clustering.R")) # for clustering resolution choice functions 
+```
+
+```{r}
+
+norm_cluster = function(ds, resolutions,int_variable, normalization.method, scale.factor){
+    
+    ds <- suppressMessages(NormalizeData(ds,normalization.method = normalization.method ,scale.factor = scale.factor)) # params in vignette
+    ds <- suppressMessages(ScaleData(ds))
+    ds = suppressMessages(FindVariableFeatures(ds, nfeatures = 2000, selection.method = "vst"))
+    ds = suppressMessages(RunPCA(object = ds, assay = "RNA", npcs = 50))
+    # Run harmony
+    suppressMessages(
+      ds <- RunHarmony(object = ds,
+                       assay.use = "RNA",
+                       dims = 1:50, 
+                       group.by.vars = int_variable, 
+                       plot_convergence = FALSE 
+      ) )
+    reduction = "harmony"
+  
+  
+  
+  ds = suppressMessages(FindNeighbors(ds, reduction = reduction, dims = 1:30)) 
+  invisible(capture.output({
+    ds = FindClusters(ds, resolution =resolutions)  #generates a new metadata field seurat_clusters, and RNA_snn_res.1 (when resolution = 1), active ident is changed to the cluster number. 
+  }))
+  
+  print(clustree(ds, prefix = "RNA_snn_res."))
+  
+  # Choice of resolution 
+  result = find_best_resolution_vi_ami(ds, resolutions)
+  
+  cat("Best resolution (AMI + VI):", result$best_resolution, "\n")
+  print(result$comparison_table)
+  
+  chosen_res = result$best_resolution
+  chosen_ident = paste0("RNA_snn_res.", chosen_res)
+  
+  
+  # if only one cluster with best resolution chose the next resolution
+  
+  if (length(levels(ds[[chosen_ident]][, 1])) == 1) {
+    chosen_res = resolutions[which(resolutions == chosen_res)+1] # here not testing if out of bounds /!\ 
+    chosen_ident = paste0("RNA_snn_res.", chosen_res)
+  }
+  
+  Idents(ds) = ds[[chosen_ident]][, 1]
+  
+  ds = suppressMessages(suppressWarnings(RunUMAP(ds, reduction = reduction, dims = 1:30, min.dist = 0.8, local.connectivity = 80, assay="RNA")))
+  return(ds)
+}
+
+```
+
+## colors
+
+
+```{r}
+cell_type_colors = c(
+  
+  "not_assigned" = "#a07d7d",
+  "ambiguity" =   "#a0907d",
+  "unknown"= "#808b96",
+  # level 1
+  "epithelium" = "#2ca02c",
+  "stroma" = "#ffc814",
+  "liver_kupffer" = "#1f77b4",
+  "liver_epithelium" = "#093ae1",
+  "liver_LSECs" = "#9467bd",
+  "liver_stellate" = "#8c564b",
+  "schwann" = "#366d34",
+  
+  # level 2
+  
+  # epithelium Subtypes
+  "basal" = "#cc661c",
+  "classic" = "#114f8b",
+  "acinar" = "#fcff33",
+  "endocrine" = "#a7affc",
+  "ductal" = "#755920",
+  
+  # stroma Subtypes
+  "fibroblasts_stellates" = "#8b018b",
+  "endothelium" = "#ff0306",
+  "immune" = "#35ff03",
+  
+  # level 3
+  # fibroblasts_stellates Subtypes
+  "myCAF" = "#e377c2",
+  "apCAF" = "#933fab",
+  "iCAF" = "#f7b6d2",
+  "PSCs_A" = "#ff1593",
+  "PSCs_IA" = "#a34be3",
+  "PSCs_Q" = "#854be3",
+  
+  # immune Subtypes
+  "b_cells" = "#c71e21",
+  "t_cells" = "#850305",
+  "dendritic_cells" = "#28e072",
+  "monocytes" = "#0a9141",
+  "macrophages" = "#57910a",
+  "neutrophils" = "#17c4c4",
+  "mast_cells" = "#18A1A1",
+  "NK" = "#C7442A",
+  
+  
+  # classic Subtypes
+  "classic_type_a" = "#1b6ebf",
+  "classic_type_b" ="#0c3863",
+  
+  # basal Subtypes
+  "basal_type_a" = "#fc7c1e",
+  "basal_type_b" = "#ad5515",
+  
+  # endocrine Subtypes
+  "endocrine_alpha" = "#8c92d4",
+  "endocrine_beta" = "#c5d5de",
+  "endocrine_delta" = "#454b69",
+  "endocrine_gamma" = "#8296a1",
+  
+  # macrophages
+  "moMAC"="#2f6127",
+  "trMAC"="#84e028",
+  "m1_macrophages"="#bcbd22",
+  "m2_macrophages"="#c5db8d",
+  "pi_TAM"="#3f6908",
+  "pt_TAM"="#8c6d31"
+)
+
+```
+
+
+## desired_order
+
+```{r}
+desired_order  = c(  "ductal" ,"acinar", "basal_type_a", "basal_type_b", "classic_type_a", "classic_type_b", "endocrine_alpha", "endocrine_beta", "endocrine_delta", "endocrine_gamma", 
+  "apCAF", "myCAF", "iCAF", "PSCs_A", "PSCs_IA", "PSCs_Q",  "endothelium","b_cells", "t_cells", "dendritic_cells", "monocytes", "neutrophils","mast_cells","NK","moMAC", "trMAC", "m1_macrophages", "m2_macrophages", "pi_TAM", "pt_TAM",  "schwann")
+```
+
+
+# Datas
+
+```{r}
+# pool = readRDS("/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_pooled_ds_fine_consensus_annotation_pt_h_adj.rds")
+
+# pool = readRDS("/home/lamothlu/projects/pancreas_deconv_data/results/20260206/04_pool_output/04_pooled_ds_fine_consensus_annotation_pt_h_adj.rds")
+# 
+# md_to_pool = "fine_consensus_annotation"
+# 
+# pool_harmony_output = "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/06_harmony_int_output/06_harmony_int_output.rds"
+```
+
+
+```{r}
+pool = params$pool
+md_to_pool = params$md_to_pool
+output_rds = params$output_rds
+
+pool = readRDS(pool)
+
+```
+
+# Main 
+
+```{r}
+pool = JoinLayers(pool)
+
+pool_harmony = norm_cluster(pool, resolutions,int_variable = "ds_id" , normalization.method, scale.factor)
+
+
+plot_title = paste("UMAP - integrated - ", md_to_pool)
+
+present_labels = unique(as.character(pool_harmony[[md_to_pool]][, 1]))
+color_subset = cell_type_colors[names(cell_type_colors) %in% present_labels]
+pool_harmony$fine_consensus_annotation = factor(pool_harmony$fine_consensus_annotation, levels = desired_order) # define label order for plot
+```
+
+
+```{r}
+DimPlot(pool_harmony, reduction = "umap", group.by = md_to_pool, label = FALSE, cols = color_subset) + 
+  ggtitle(plot_title)
+
+```
+
+```{r}
+DimPlot(pool_harmony, reduction = "umap", group.by = md_to_pool, label = FALSE, cols = color_subset) + 
+  ggtitle(plot_title) +
+  theme(legend.position = "none")
+```
+
+
+# Save
+
+```{r}
+
+saveRDS(pool_harmony,output_rds)
+
+```
+
+
+
+
+# Session info
+
+```{r}
+pander::pander( sessionInfo())
+```

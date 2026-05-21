@@ -1,0 +1,1207 @@
+---
+title: "source_markers"
+output: html_document
+date: "2025-03-18"
+---
+
+# Load MarkerDB 
+
+Nomenclature: 
+
+Level 1 : Epithelium, Stroma, Liver_Kupffer, Liver_Epithelium, Liver_LSECs, Liver_Stellate
+
+Level 2 :
+  Epithelium : Basal, Classic, Acinar, Endocrine, Ductal
+  Stroma :  Fibroblasts_Stellates, Endothelium, Immune
+  Liver_Epithelium : Liver_Hepatocytes, Liver_Cholangiocytes
+  
+Level 3 :  
+  Fibroblasts_Stellates: Fibroblasts,Stellate,apCAF, myCAF, iCAF .......
+  Immune : B_Cells, T_Cells, Dendritic_Cells, Monocytes, Macrophages
+  Classic: Classic_TypeA, Classic_TypeB
+  Basal: Basal_TypeA, Basal_TypeB
+  Endocrine: Endocrine_Alpha, Endocrine_Beta, Endocrine_Delta, Endocrine_Gamma
+  
+Level 4: 
+  Macrophages : moMAC, prolifMAC, trMAC
+
+
+```{r}
+# MarkerDB = readRDS("~/projects/pancreas_deconv_data/results/20250123/marker_list/MarkerDB_LL.rds")
+MarkerDB = read.csv("~/projects/pancreas_deconv_data/results/20250123/marker_list/MarkerDB_LL_old.csv")
+
+MarkerDB$Confirmed_source = ""
+```
+
+
+```{r}
+# cancer source 
+
+cancer_cell_markers = read.csv("/home/lamothlu/projects/pancreas_deconv_data/results/20250123/marker_list/cancer_cell_markers_reformated.csv", sep = ";")
+
+table(unlist(strsplit(cancer_cell_markers$Source, " - ")))
+
+table(unlist(strsplit(MarkerDB$Source, " - ")))
+
+```
+
+CANCER
+
+Bailey P, Nature(2016)
+Collisson E, Nat Med (2011)
+Moffitt R, Nat Genet (2015)
+Nicolle R, Cell Rep (2017)
+Puleo F, Gastroenterology (2018)
+
+IMMUNE
+
+Becht E, Genome Biol (2016)
+Bindea G, Immunity (2013)
+
+
+FIBRO
+
+Elyada E, Cancer Discov (2020)
+
+EPITHELIUM
+
+Baron M, Cell Sys (2016)
+
+ROOT
+
+Maurer C, Gut (2019)
+
+
+ALL
+Hu C, Nucleic Acids Research (2023) , Enrichr
+
+
+
+# function add confirmed source 
+```{r}
+add_confirmed_source = function(MarkerDB,source, gene_list, compartment){
+  for (marker in gene_list){
+  # print(marker)
+  if (marker %in% MarkerDB[ MarkerDB$Compartment == compartment,]$Gene){
+    if(MarkerDB$Confirmed_source[MarkerDB$Gene == marker & MarkerDB$Compartment == compartment] == ""){
+    MarkerDB$Confirmed_source[MarkerDB$Gene == marker & MarkerDB$Compartment == compartment] =  source
+    } else {
+      MarkerDB$Confirmed_source[MarkerDB$Gene == marker & MarkerDB$Compartment == compartment] =  paste( MarkerDB$Confirmed_source[MarkerDB$Gene == marker & MarkerDB$Compartment == compartment]," - ",source)
+    }
+  } else{
+    new_row = data.frame(X = NA, Level = NA, Ancestor_Compartment = NA, Gene = marker, Compartment = compartment, Source = NA, Confirmed_source = source)
+    MarkerDB = rbind(MarkerDB, new_row)
+  }
+  }
+      return(MarkerDB)
+}
+```
+
+# Basal & Classic 
+
+#MAURER SUP TAB 6 
+
+```{r}
+cancer = MarkerDB[MarkerDB$Compartment %in% c("Basal","Classic"),]
+table(cancer$Compartment)
+table(cancer$Source)
+
+
+```
+
+# Cancer moffit collison from maurer 
+ from article "Compartment fraction analysis reveals distinct compositions of public PDA datasets" part
+Collisson–Quasi-Mesenchymal = QM? 
+ Moffitt–Activated, Moffitt–Normal
+ 
+```{r}
+maurer_st6 = read.csv("~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/Maurer C, Gut (2019)  - suptab6.csv")
+
+
+dim(maurer_st6)
+
+table(maurer_st6$Subtype)
+
+collisson_classic_from_maurer = maurer_st6[maurer_st6$Subtype == "Classical_Collisson",]
+
+cancer_cell_markers[cancer_cell_markers$Source]
+# Collisson E, Nat Med (2011)
+
+MarkerDB_collisson_sbuset =  cancer_cell_markers[grep("Collisson E, Nat Med \\(2011\\)", cancer_cell_markers$Source), ]
+
+setdiff(collisson_classic_from_maurer$Symbol,cancer_cell_markers[grep("Collisson E, Nat Med \\(2011\\)", cancer_cell_markers$Source), ]$Gene)
+setdiff(cancer_cell_markers[grep("Collisson E, Nat Med \\(2011\\)", cancer_cell_markers$Source),]$Gene,collisson_classic_from_maurer$Symbol)
+
+# => Les marqueurs colisson classiques semblent être Classical_Collison de maurer 
+
+# Moffitt R, Nat Genet (2015)
+
+moffit_classical_from_maurer = maurer_st6[maurer_st6$Subtype == "Classical_Moffitt",]
+cancer_yasmina_moffit = cancer_cell_markers[grep("Moffitt R, Nat Genet \\(2015\\)", cancer_cell_markers$Source), ]
+table(cancer_yasmina_moffit$Source)
+
+
+yasmina_classic_moffit = cancer_yasmina_moffit[cancer_yasmina_moffit$Compartment == "Classic",]
+
+# setdiff(moffit_classical_from_maurer$Symbol,cancer_yasmina_moffit$Gene)
+# setdiff(cancer_yasmina_moffit$Gene,moffit_classical_from_maurer$Symbol)
+
+
+setdiff(moffit_classical_from_maurer$Symbol,yasmina_classic_moffit$Gene)
+setdiff(yasmina_classic_moffit$Gene,moffit_classical_from_maurer$Symbol)
+
+dim(moffit_classical_from_maurer)
+dim(yasmina_classic_moffit)
+# => Les marqueurs classiques de moffit semblent être Classical_Moffitt de maurer 
+
+# explore
+
+intersect_yasmina_maurer = intersect(cancer_cell_markers$Gene,maurer_st6$Symbol)
+length(intersect_yasmina_maurer)
+
+table(cancer_cell_markers[cancer_cell_markers$Gene %in% intersect_yasmina_maurer,]$Source)
+maurer_st6[maurer_st6$Symbol %in% intersect_yasmina_maurer,]
+
+
+intersect_yasmina_maurer_bailey = cancer_cell_markers[cancer_cell_markers$Gene %in% intersect_yasmina_maurer & cancer_cell_markers$Source == "Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",]
+
+maurer_st6[maurer_st6$Symbol %in% intersect_yasmina_maurer_bailey$Gene,]
+
+#basal like 
+
+basal_like_maurer = maurer_st6[maurer_st6$Subtype == "Basal_Like",]
+dim(basal_like_maurer)
+table(cancer_cell_markers[cancer_cell_markers$Gene %in% basal_like_maurer$Symbol,]$Source)
+
+yasmina_basal_moffit= cancer_yasmina_moffit[cancer_yasmina_moffit$Compartment == "Basal",]
+
+setdiff(yasmina_basal_moffit$Gene,basal_like_maurer$Symbol)
+
+setdiff(basal_like_maurer$Symbol,yasmina_basal_moffit$Gene)
+
+# => Les marqueurs basal de moffit semblent être Basal_Like de maurer 
+
+
+
+```
+
+=> collisson markers seems to come from maurer st6 
+
+
+
+
+notes: 
+
+Transcriptional control of subtype switching ensures adaptation and growth of pancreatic cancer - doi: 10.7554/eLife.45313. PMID: 31134896
+
+ Supplementary file 2. Basal-like and classical gene signatures.
+
+List of genes associated with the classical and basal-like gene signatures and their expression in the corresponding Moffitt, Collisson and Bailey signatures.
+elife-45313-supp2.docx (113KB, docx) 
+
+
+## Moffitt R, Nat Genet (2015)
+
+https://doi.org/10.1038/ng.3398
+
+NIHMS716599-supplement-2.docx , sup fig 9 b (PDX) and sup fig 11 (ICGC)
+screen shot of the figure and ran into and image to text tool (https://www.imagetotext.info/) in order to get gene into text. 
+
+Intersect, join? 
+
+### Basal
+
+```{r}
+basal_moffit_sf9 = c("SERPINB4","KRT7","UCA1","DHRS9","SERPINB3","FGFBP1","VGLL1","SLC2A1","KRT17","KRT6C","KRT6A","SPRR3","SPRR1B","LEMD1","KRT15","CTSL2","TNS4","SCEL","LY6D","GPR87","CST6","S100A2","FAM83A","AREG","ANXA8L2")
+
+basal_moffit_sf11 = c("KRT20","SERPINB4","DHRS9","SERPINB3","CTSL2","UCA1","TNS4","SPRR1B","KRT17","KRT7","SLC2A1","KRT15","FAM83A","S100A2","VGLL1","GPR87","CST6","LY6D","KRT6C","ANXA8L2","SCEL","SPRR3","KRT6A","FGFBP1")
+
+
+basal_moffit = union(basal_moffit_sf11,basal_moffit_sf9)
+
+```
+
+### Classic
+
+```{r}
+classic_moffit_sf9 = c("KRT20","CYP3A7","CEACAM6","CLRN3","MYO1A","CDH17","SPINK4","LYZ","AGR3","FAM3D","AGR2","TFF3","BTNL8","CTSE","TSPAN8","PLA2G10","REG4","LGALS4","ANXA10","VSIG2","ST6GALNAC1","TFF2","TFF1")
+
+classic_moffit_sf11 = c("LEMD1","AREG","CEACAM6","CDH17","CYP3A7","SPINK4","TFF2","VSIG2","TFF3","CTSE","ANXA10","PLA2G10","CLRN3","BTNL8","REG4","MYO1A","AGR3","TFF1","LYZ","FAM3D","TSPAN8","ST6GALNAC1")
+
+classic_moffit = union(classic_moffit_sf11,classic_moffit_sf9)
+
+
+```
+
+```{r}
+
+source = "Moffitt R, Nat Genet (2015)"
+gene_list = basal_moffit
+compartment = "Basal"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Moffitt R, Nat Genet (2015)"
+gene_list = classic_moffit
+compartment = "Classic"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+```
+
+
+
+## Bailey P, Nature(2016)
+
+https://doi.org/10.1038/nature16965
+
+https://www-nature-com.insis.bib.cnrs.fr/articles/nature16965
+
+Extended Data Figure 9 : Heatmap showing the stratification of the PC cohort of the current study using the tumour subtype classifier published in Moffitt et al
+
+Expression analysis defined 4 subtypes: (1) squamous; (2) pancreatic progenitor; (3) immunogenic; and (4) aberrantly differentiated endocrine exocrine (ADEX) 
+
+The Collisson ‘quasimesenchymal’ subtype was renamed ‘squamous’ to reflect the molecular characteristics of squamous tumours across multiple tissue types, as defined by the TCGA pan-cancer analysis.‘Classical’ was termed ‘pancreatic progenitor’ based on the prominence of transcriptional networks vital for early pancreas development, and the predominant discriminator from the squamous subtype. 
+
+Although approximately 50% of squamous subtype tumours fell within the ‘basal’ subgroup of Moffitt et al.28, the remainder were composed of a mixture of other Bailey/Collisson subtypes.
+
+sup table 17 avg Expr & LogFC pur les 4 catégories versus rest (ProgenitorvRest, SquamousvRest, SquamousvProgenitor)
+=> suggestion , prendre un LogFC > XX (TBD) + AveExpr >0
+
+```{r}
+MarkerDB_bailey_subset <- MarkerDB[grep("Bailey P, Nature\\(2016\\)", MarkerDB$Source), ]
+table(MarkerDB_bailey_subset$Compartment) # basal et classic 
+table(MarkerDB_bailey_subset$Source)
+dim(MarkerDB_bailey_subset) # 158
+
+
+bailey_basal = MarkerDB_bailey_subset[MarkerDB_bailey_subset$Compartment == "Basal",]
+dim(bailey_basal) # 116
+
+bailey_classic = MarkerDB_bailey_subset[MarkerDB_bailey_subset$Compartment == "Classic",]
+dim(bailey_classic) # 41
+
+# squamous
+bailey_squamous = read.csv("~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/Bailey P, Nature(2016) - suptab17-SquamousvsRest.csv")
+dim(bailey_squamous)
+
+colnames(bailey_squamous)
+
+bailey_squamous$logFC <- as.numeric(gsub(",", ".", bailey_squamous$logFC))
+bailey_squamous$AveExpr <- as.numeric(gsub(",", ".", bailey_squamous$AveExpr))
+
+summary(bailey_squamous$logFC)
+summary(bailey_squamous$AveExpr)
+
+bailey_squamous_filtered = bailey_squamous[bailey_squamous$AveExpr>0 & bailey_squamous$logFC>1, ]
+# bailey_squamous_filtered = bailey_squamous[bailey_squamous$AveExpr>0 , ]
+
+dim(bailey_squamous_filtered)
+
+#compare to old MarkerDB
+
+intersect(bailey_squamous_filtered$hgnc_symbol,MarkerDB_bailey_subset$Gene)
+intersect(bailey_squamous$hgnc_symbol,MarkerDB_bailey_subset$Gene)
+length(intersect(bailey_squamous$hgnc_symbol,MarkerDB_bailey_subset$Gene)) # 150
+
+bailey_basal_in_squamous = intersect(bailey_squamous$hgnc_symbol,bailey_basal$Gene) # 112
+
+
+#progenitor 
+
+bailey_progenitor = read.csv("~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/Bailey P, Nature(2016) - suptab17-ProgenitorvsRest.csv")
+
+colnames(bailey_progenitor)
+
+bailey_progenitor$logFC <- as.numeric(gsub(",", ".", bailey_progenitor$logFC))
+bailey_progenitor$AveExpr <- as.numeric(gsub(",", ".", bailey_progenitor$AveExpr))
+
+summary(bailey_progenitor$logFC)
+summary(bailey_progenitor$AveExpr)
+
+bailey_progenitor_filtered = bailey_progenitor[bailey_progenitor$AveExpr>0 & bailey_progenitor$logFC>1, ]
+dim(bailey_progenitor_filtered)
+
+#compare to old MarkerDB
+
+intersect(bailey_progenitor_filtered$hgnc_symbol,MarkerDB_bailey_subset$Gene)
+intersect(bailey_progenitor$hgnc_symbol,MarkerDB_bailey_subset$Gene)
+length(intersect(bailey_progenitor$hgnc_symbol,MarkerDB_bailey_subset$Gene)) # 150
+
+bailey_classic_in_progenitor = intersect(bailey_progenitor$hgnc_symbol,bailey_classic$Gene) 
+length(intersect(bailey_progenitor$hgnc_symbol,bailey_classic$Gene) ) # 37
+
+```
+### plot 
+
+Average expression 
+ 
+```{r}
+
+plot(bailey_squamous[bailey_squamous$hgnc_symbol %in% bailey_basal_in_squamous,]$AveExpr, 
+     pch = 19, col = "blue",cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "AveExpr",
+     main = "Old Bailey Basal in squamous Expression",
+          ylim = c(-6, 6))
+
+
+plot(bailey_squamous$AveExpr, 
+     pch = 19, col = "blue",cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "AveExpr",
+     main = "squamous Expression",
+          ylim = c(-6, 6))
+
+
+plot(bailey_progenitor[bailey_progenitor$hgnc_symbol %in% bailey_classic_in_progenitor,]$AveExpr, 
+     pch = 19, col = "tomato",cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "AveExpr",
+     main = "Old Bailey classic in progenitor Expression",
+          ylim = c(-6, 6))
+
+
+plot(bailey_progenitor$AveExpr, 
+     pch = 19, col = "tomato",cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "AveExpr",
+     main = "progenitor Expression",
+          ylim = c(-6, 6))
+
+
+```
+log FC 
+```{r}
+
+plot(bailey_squamous[bailey_squamous$hgnc_symbol %in% bailey_basal_in_squamous,]$logFC, 
+     pch = 19, col = "blue",cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "AveExpr",
+     main = "Old Bailey Basal in squamous log FC",
+          ylim = c(-2, 2))
+
+
+plot(bailey_squamous$logFC, 
+     pch = 19, col = "blue",cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "AveExpr",
+     main = "squamous log FC",
+          ylim = c(-2, 2))
+
+
+plot(bailey_progenitor[bailey_progenitor$hgnc_symbol %in% bailey_classic_in_progenitor,]$logFC, 
+     pch = 19, col = "tomato",cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "AveExpr",
+     main = "Old Bailey classic in progenitor log FC",
+          ylim = c(-2, 2))
+
+
+plot(bailey_progenitor$logFC, 
+     pch = 19, col = "tomato",cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "AveExpr",
+     main = "progenitor log FC",
+          ylim = c(-2, 2))
+
+
+```
+##  Collisson E, Nat Med (2011)
+
+https://doi.org/10.1038/nm.2344
+
+fig 1 " The bars on the side denote PDAssigner genes upregulated in classical (violet), QM-PDA (gray) and exocrine-like (green)."
+3 data sets with calssic genes upregulted (fig 1- a,c,d)
+
+fig sup 4 Confirmation of PDA Subtypes using on a unique microarray platform :"The side bar denotes subtype specific genes in the PDAssigner, with dark blue labeling exocrine-like genes, black labeling QM-PDA genes and gray labeling classical subtype genes."
+
+Intersect? Join? 
+
+Suggests join
+
+```{r}
+classic_collisson_1a = c("TMEM45B","SDR16C5","GPRC5A","AGR2","S100P","FXYD3","ST6GALNAC1","CEACAM5","CEACAM6","TFF1","TFF3","CAPN8","FOXQ1","ELF3","ERBB3","TSPAN8","TOX3","LGALS4","PLS1","GPX2","ATP10B","MUC13")
+
+classic_collisson_1c = c("ATP10B","CEACAM6","CEACAM5","TFF1","AGR2","ST6GALNAC1","FXYD3","S100P","SDR16C5","GPX2","CAPN8","PLS1","ELF3","ERBB3",
+"FOXQ1","MUC13","LGALS4","TMEM45B","TOX3","TSPAN8")
+
+classic_collisson_1d =  c("ELF3","ERBB3","FOXQ1","TSPAN8","LGALS4","FXYD3","AGR2","MUC13","CAPN8","ST6GALNAC1","TFF1","TFF3","GPX2")
+
+classic_collisson_s4b = c("CEACAM6","S100P","AGR2","ELF3","FXYD3","TFF1","TFF3","PLS1","LGALS4","ATP10B","CEACAM5","TMEM45B","GPX2","FOXQ1","ERBB3","MUC13","ST6GALNAC1")
+
+classic_collisson_s4d = c("GPX2","ATP10B","TMEM45B","ELF3","FOXQ1","AGR2","FXYD3","CAPN8","S100P","ST6GALNAC1","MUC13","ERBB3","TSPAN8","LGALS4","PLS1","TOX3","FERMT1","GPRC5A","SDR16C5","CEACAM5","CEACAM6","TFF1","TFF3")
+  
+classic_collisson_s4f = c("FERMT1","GPRC5A","FXYD3","S100P","ATP10B","GPX2","CEACAM5","CEACAM6","TFF1","TFF3","ELF3","MUC13","ERBB3","TSPAN8","PLS1","LGALS4","TOX3")
+
+union_colisson = union(classic_collisson_1a,c(classic_collisson_1c,classic_collisson_1d,classic_collisson_s4b,classic_collisson_s4d,classic_collisson_s4f))
+
+table(c(classic_collisson_1a,classic_collisson_1c,classic_collisson_1d,classic_collisson_s4b,classic_collisson_s4d,classic_collisson_s4f))
+```
+
+```{r}
+
+source = "Collisson E, Nat Med (2011)"
+gene_list = union_colisson
+compartment = "Classic"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+```
+
+## Nicolle R, Cell Rep (2017)
+
+10.1016/j.celrep.2017.11.003
+
+
+suptable 3 (NIHMS958964-supplement-4.xlsx)  Tumor compartment 
+col : logFC.BasalVsClassical
+
+
+tumor subtype centroids?  (subtable 2, NIHMS958964-supplement-3.xlsx )
+```{r}
+MarkerDB_nicolle_subset <- MarkerDB[grep("Nicolle R, Cell Rep \\(2017\\)", MarkerDB$Source), ]
+dim(MarkerDB_nicolle_subset) #295
+nicole_old_classic= MarkerDB_nicolle_subset[MarkerDB_nicolle_subset$Compartment == "Classic",]
+dim(nicole_old_classic)#294
+table(MarkerDB_nicolle_subset$Compartment) # only classical markers 
+
+
+nicole_st3 = read.csv("~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/Nicolle R, Cell Rep (2017) - suptable3 - TumorCompartment.csv")
+
+
+
+```
+
+
+## Puleo F, Gastroenterology (2018) 
+
+10.1053/j.gastro.2018.08.033 
+
+microarray profiless
+
+Sup table 2, sheet 2 : for each gene the is a score for classic and basal-like subtype => what cutoff? 
+sup table 2: sheet 1 = whole tumor classif; sheet 2 = hightumcell classif 
+"This was done using a supervised transcriptomic classifier (Supplementary Table 2)"
+
+
+```{r}
+puelo_st2 = read.csv("~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/Puleo F, Gastroenterology (2018) - sup_tabe_2_HighTumCellClassif.csv")
+dim(puelo_st2)
+
+MarkerDB_puele_subset <- MarkerDB[grep("Puleo F, Gastroenterology \\(2018\\)", MarkerDB$Source), ]
+dim(MarkerDB_puele_subset)
+
+head(puelo_st2)
+
+# puelo old markers All is st2? 
+
+setdiff(MarkerDB_puele_subset$Gene,puelo_st2$GeneSymbol) #=> NO 
+
+
+```
+### plot 
+
+```{r}
+puelo_st2$basal.like <- as.numeric(gsub(",", ".", puelo_st2$basal.like))
+puelo_st2$classical  <- as.numeric(gsub(",", ".", puelo_st2$classical))
+
+MarkerDB_puele_subset_classic_gene = MarkerDB_puele_subset[MarkerDB_puele_subset$Compartment == "Classic",]$Gene
+
+MarkerDB_puele_subset_basal_gene = MarkerDB_puele_subset[MarkerDB_puele_subset$Compartment == "Basal",]$Gene
+
+basal_colors <- ifelse(puelo_st2$GeneSymbol %in% MarkerDB_puele_subset_basal_gene, "darkblue", "steelblue")
+
+classic_colors <- ifelse(puelo_st2$GeneSymbol %in% MarkerDB_puele_subset_classic_gene, "darkred", "tomato")
+
+# Basal all
+plot(puelo_st2$basal.like, pch = 19, col = "steelblue",cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "Expression",
+     main = "Basal-like Expression")
+axis(1, at = 1:nrow(puelo_st2), labels = puelo_st2$GeneSymbol, las = 2, cex.axis = 0.7)
+
+
+
+# Plot: Basal-like: highloght markerDB 
+plot(puelo_st2$basal.like, 
+     pch = 19, col = basal_colors,cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "Expression",
+     main = "Basal-like Expression")
+axis(1, at = 1:nrow(puelo_st2), labels = puelo_st2$GeneSymbol, las = 2, cex.axis = 0.7)
+
+# Plot 2: classical all 
+plot(puelo_st2$classical, pch = 19, col = "tomato",cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "Expression",
+     main = "Classical Expression")
+axis(1, at = 1:nrow(puelo_st2), labels = puelo_st2$GeneSymbol, las = 2, cex.axis = 0.7)
+
+
+# Plot: Classical highloght markerDB 
+plot(puelo_st2$classical, 
+     pch = 19, col = classic_colors,cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "Expression",
+     main = "Classical Expression")
+axis(1, at = 1:nrow(puelo_st2), labels = puelo_st2$GeneSymbol, las = 2, cex.axis = 0.7)
+
+
+```
+```{r}
+
+basal_st2 = puelo_st2[puelo_st2$basal.like > 0,]
+
+classic_st2 = puelo_st2[puelo_st2$classical > 0,]
+
+length(MarkerDB_puele_subset_basal_gene) #115
+setdiff(MarkerDB_puele_subset_basal_gene,basal_st2$GeneSymbol) #almost half of the basal genes in Markerdb are NOT puelo_st2 
+setdiff(basal_st2$GeneSymbol,MarkerDB_puele_subset_basal_gene)
+setdiff(MarkerDB_puele_subset_classic_gene,classic_st2$GeneSymbol) #same as basal 
+length(MarkerDB_puele_subset_classic_gene) #313
+
+```
+
+
+### Comparison to yuna set of markers 
+
+```{r}
+yuna_puelo = read.csv("~/tmp/puelo_yuna_markers.csv")
+dim(yuna_puelo)
+
+# puelo old markers All is yuna suptab 1 ? 
+
+setdiff(MarkerDB_puele_subset$Gene,yuna_puelo$GeneSymbol) # => all exept KRT16
+
+
+yuna_puelo$Basal.like <- as.numeric(gsub(",", ".", yuna_puelo$Basal.like))
+yuna_puelo$Classical <- as.numeric(gsub(",", ".", yuna_puelo$Classical))
+
+summary(yuna_puelo$Basal.like)
+summary(yuna_puelo$Classical)
+
+# yuna_basal = yuna_puelo[yuna_puelo$Basal.like>0,]
+# dim(yuna_basal)
+# yuna_classic = yuna_puelo[yuna_puelo$Classical>0,]
+# dim(yuna_classic)
+
+basal_st2 = puelo_st2[puelo_st2$basal.like > 0,]
+
+classic_st2 = puelo_st2[puelo_st2$classical > 0,]
+
+# comp yuna puelo et puelo_st2
+st2_in_yuna_basal = intersect(yuna_puelo$GeneSymbol,basal_st2$GeneSymbol)
+length(st2_in_yuna_basal) # 461 
+st2_in_yuna_classic = intersect(yuna_puelo$GeneSymbol,classic_st2$GeneSymbol)
+length(st2_in_yuna_classic) # 539
+
+classic_colors <- ifelse(yuna_puelo$GeneSymbol %in% st2_in_yuna_classic, "darkred", "tomato")
+
+plot(yuna_puelo$Classical, 
+     pch = 19, col = classic_colors,cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "ICA",
+     main = "Classical ICA")
+axis(1, at = 1:nrow(puelo_st2), labels = puelo_st2$GeneSymbol, las = 2, cex.axis = 0.7)
+
+basal_colors <- ifelse(yuna_puelo$GeneSymbol %in% st2_in_yuna_basal, "darkblue", "steelblue")
+
+plot(yuna_puelo$Basal.like, 
+     pch = 19, col = basal_colors,cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "ICA",
+     main = "Basal ICA")
+axis(1, at = 1:nrow(puelo_st2), labels = puelo_st2$GeneSymbol, las = 2, cex.axis = 0.7)
+
+# comp yuna puelo et MarkerDB
+
+markerdb_in_yuna_basal = intersect(yuna_puelo$GeneSymbol,MarkerDB_puele_subset_basal_gene)
+length(markerdb_in_yuna_basal) # 114 
+markerdb_in_yuna_classic = intersect(yuna_puelo$GeneSymbol,MarkerDB_puele_subset_classic_gene)
+length(markerdb_in_yuna_classic) # 313
+summary(yuna_puelo[yuna_puelo$GeneSymbol %in% markerdb_in_yuna_classic,]$Classical)
+
+classic_colors <- ifelse(yuna_puelo$GeneSymbol %in% markerdb_in_yuna_classic, "darkred", "tomato")
+
+plot(yuna_puelo$Classical, 
+     pch = 19, col = classic_colors,cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "ICA",
+     main = "Classical ICA")
+axis(1, at = 1:nrow(puelo_st2), labels = puelo_st2$GeneSymbol, las = 2, cex.axis = 0.7)
+
+basal_colors <- ifelse(yuna_puelo$GeneSymbol %in% markerdb_in_yuna_basal, "darkblue", "steelblue")
+
+plot(yuna_puelo$Basal.like, 
+     pch = 19, col = basal_colors,cex = 0.5,
+     xaxt = "n", xlab = "Gene", ylab = "ICA",
+     main = "Basal ICA")
+axis(1, at = 1:nrow(puelo_st2), labels = puelo_st2$GeneSymbol, las = 2, cex.axis = 0.7)
+
+
+```
+
+
+# ROOT : Epithelum & Stroma 
+```{r}
+epi = MarkerDB[MarkerDB$Compartment == "Epithelium",]
+table(epi$Source)
+
+stroma = MarkerDB[MarkerDB$Compartment == "Stroma",]
+table(stroma$Source)
+```
+
+## Maurer C, Gut (2019) 
+
+ 10.1136/gutjnl-2018-317706
+ 
+ Micro dissection of tissues
+ 
+ Sup table S3 : "Differentially expressed genes between paired epithelial and stromal LCM samples (FDR < 0.05)"
+ 
+ Cutoff on Log2FC? 
+ 
+ Table S19 : "CUMC stromal signature genes", Immune and Extra celulaire matrix 
+ 
+ table 6:  "Signature genes as described by Collisson et al. and Moffitt et al., respectively"
+ 
+ 
+```{r}
+maurer_st3 = read.csv("~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/Maurer C, Gut (2019)  - suptab3.csv")
+maurer_st19 = read.csv("~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/Maurer C, Gut (2019)  - suptab19.csv")
+
+
+maurer_epi = maurer_st3[maurer_st3$Predicted_Compartment == "Epithelial",]
+maurer_stroma = maurer_st3[maurer_st3$Predicted_Compartment == "Stromal",]
+maurer_ecm = maurer_st19[maurer_st19$Subtype == "ECM",]
+maurer_immune = maurer_st19[maurer_st19$Subtype == "Immune",]
+
+
+dim(maurer_epi)
+dim(epi)
+dim(maurer_stroma)
+dim(stroma)
+
+length(setdiff(epi$Gene, maurer_epi$GeneSymbol))
+
+length(setdiff(maurer_epi$GeneSymbol,epi$Gene))
+
+length(setdiff(stroma$Gene, maurer_stroma$GeneSymbol))
+
+length(setdiff(maurer_stroma$GeneSymbol,stroma$Gene))
+
+
+```
+All of the gene in MarkedDB for stroma and epi  are in maurer.
+
+
+Check if gene are alrzady in MarkerDB
+```{r}
+library(ggplot2)
+
+plot(maurer_epi$log2FC)
+
+maurer_epi$db_gene <- ifelse(maurer_epi$GeneSymbol %in% epi$Gene, "yes", "no")
+
+ggplot(maurer_epi, aes(x = 1:nrow(maurer_epi), y = log2FC, color = db_gene)) +
+  geom_point() +
+  scale_color_manual(values = c("yes" = "red", "no" = "black")) +
+  labs(x = "Index", y = "log2 Fold Change", color = "Gene Group") +
+  theme_minimal()
+
+
+
+plot(maurer_stroma$log2FC)
+maurer_stroma$db_gene <- ifelse(maurer_stroma$GeneSymbol %in% stroma$Gene, "yes", "no")
+
+ggplot(maurer_stroma, aes(x = 1:nrow(maurer_stroma), y = log2FC, color = db_gene)) +
+  geom_point() +
+  scale_color_manual(values = c("yes" = "red", "no" = "black")) +
+  labs(x = "Index", y = "log2 Fold Change", color = "Gene Group") +
+  theme_minimal()
+
+
+
+```
+
+Cutoff choice : log2FC > 2 (or -2)
+
+```{r}
+maurer_epi = maurer_epi[maurer_epi$log2FC < -2,]
+maurer_stroma = maurer_stroma[maurer_stroma$log2FC > 2,]
+
+source = "Maurer C, Gut (2019) "
+gene_list = maurer_epi$GeneSymbol
+compartment = "Epithelium"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Maurer C, Gut (2019) "
+gene_list = maurer_stroma$GeneSymbol
+compartment = "Stroma"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+```
+
+
+
+# Immune
+ 
+ => Maurer? 
+ 
+
+ 
+```{r}
+immune = MarkerDB[MarkerDB$Compartment == "Immune",]
+table(immune$Source)
+
+all_immune = MarkerDB[MarkerDB$Ancestor_Compartment == "Immune",]
+table(all_immune$Source)
+
+
+```
+
+```{r}
+maurer_st19 = read.csv("~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/Maurer C, Gut (2019)  - suptab19.csv")
+
+maurer_immune = maurer_st19[maurer_st19$Subtype == "Immune",]
+
+setdiff(immune$Gene,maurer_immune$Symbol)
+
+length(setdiff(immune$Gene,maurer_immune$Symbol))
+
+length(intersect(immune$Gene,maurer_immune$Symbol))
+length(maurer_immune$Symbol)
+length(immune$Gene)
+
+
+```
+=> only 4 common genes with old marker, too much markers => not a good idea to keep ? 
+
+
+## Becht E, Genome Biol (2016)
+
+10.1186/s13059-016-1070-5
+
+sup table 2? 
+
+"curated transcriptomic profiles from several types of samples from public repositories "
+
+Immune Level 2 = see if union ?! 
+```{r}
+# becht_st2 = read.csv("~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/Becht E, Genome Biol (2016) - suptab2.csv")
+# becht_st2 = becht_st2[,2:3]
+# colnames(becht_st2) = c("Gene", "Compartment")
+# table(becht_st2$Compartment)
+# 
+# # rename compartment
+# becht_st2$Compartment <- gsub("B lineage", "B_Cells", becht_st2$Compartment)
+# becht_st2$Compartment <- gsub("T cells", "T_Cells", becht_st2$Compartment)
+# # becht_st2$Compartment <- gsub("CD8 T_Cells", "T_Cells", becht_st2$Compartment)
+# becht_st2$Compartment <- gsub("Endothelial cells", "Endothelium", becht_st2$Compartment)
+# becht_st2$Compartment <- gsub("Monocytic lineage", "Monocytes", becht_st2$Compartment)
+# becht_st2$Compartment <- gsub("Myeloid dendritic cells", "Dendritic_Cells", becht_st2$Compartment) 
+# becht_st2$Compartment <- gsub("Fibroblasts", "Fibroblasts_Stellates", becht_st2$Compartment)
+# 
+# #remove compartment
+# # becht_st2 = becht_st2[- which(becht_st2$Compartment %in% c("Neutrophils","NK cells","Cytotoxic lymphocytes")),]
+# becht_st2 = becht_st2[- which(becht_st2$Compartment %in% c("Neutrophils","CD8 T_Cells","NK cells","Cytotoxic lymphocytes")),]
+# 
+# 
+# #reformat genes
+# library(dplyr)
+# library(tidyr)
+# becht_st2 <- becht_st2 %>%
+#   separate_rows(Gene, sep = " /// ")
+# # becht_st2 <- becht_st2[!duplicated(becht_st2$Gene), ]
+# # Remove duplicates within each Compartment
+# becht_st2 <- becht_st2 %>%
+#   distinct(Gene, Compartment, .keep_all = TRUE)
+# becht_st2 = becht_st2[!becht_st2$Gene == "IGLV@",]
+# becht_st2 = becht_st2[!becht_st2$Gene == "Ig alpha 1-[alpha]2m",]
+# 
+# becht_st2 = becht_st2[-which(is.na(becht_st2$Gene)),]
+# 
+# table(becht_st2$Compartment)
+
+```
+ 
+```{r}
+# source = "Becht E, Genome Biol (2016)"
+# gene_list = becht_st2[becht_st2$Compartment == "B_Cells",]$Gene
+# compartment = "B_Cells"
+# 
+# MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+# 
+# source = "Becht E, Genome Biol (2016)"
+# gene_list = becht_st2[becht_st2$Compartment == "Dendritic_Cells",]$Gene
+# compartment = "Dendritic_Cells"
+# 
+# MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+# 
+# source = "Becht E, Genome Biol (2016)"
+# gene_list = becht_st2[becht_st2$Compartment == "Endothelium",]$Gene
+# compartment = "Endothelium"
+# 
+# MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+# 
+# source = "Becht E, Genome Biol (2016)"
+# gene_list = becht_st2[becht_st2$Compartment == "Fibroblasts_Stellates",]$Gene
+# compartment = "Fibroblasts_Stellates"
+# 
+# MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+# 
+# source = "Becht E, Genome Biol (2016)"
+# gene_list = becht_st2[becht_st2$Compartment == "Monocytes",]$Gene
+# compartment = "Monocytes"
+# 
+# MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+# 
+# source = "Becht E, Genome Biol (2016)"
+# gene_list = becht_st2[becht_st2$Compartment == "T_Cells",]$Gene
+# compartment = "T_Cells"
+# 
+# MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+
+```
+ 
+```{r}
+# MarkerDB_becth_subset <- MarkerDB[grep("Becht E, Genome Biol \\(2016\\)", MarkerDB$Source), ]
+```
+
+The gene from sup tab 2 are not the one used my the MCPcounter tool cited in the paper 
+
+We will use the gene instead:https://github.com/ebecht/MCPcounter/blob/master/Signatures/genes.txt
+
+```{r}
+mcp_genes = read.csv("~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/Becht E, Genome Biol (2016) - MCPcounter_genes.txt", sep = "\t")
+
+table(mcp_genes$Cell.population)
+
+mcp_genes$Cell.population <- gsub("B lineage", "B_Cells", mcp_genes$Cell.population)
+mcp_genes$Cell.population <- gsub("T cells", "T_Cells", mcp_genes$Cell.population)
+# mcp_genes$Cell.population <- gsub("CD8 T_Cells", "T_Cells", mcp_genes$Cell.population)
+mcp_genes$Cell.population <- gsub("Endothelial cells", "Endothelium", mcp_genes$Cell.population)
+mcp_genes$Cell.population <- gsub("Monocytic lineage", "Monocytes", mcp_genes$Cell.population)
+mcp_genes$Cell.population <- gsub("Myeloid dendritic cells", "Dendritic_Cells", mcp_genes$Cell.population) 
+mcp_genes$Cell.population <- gsub("Fibroblasts", "Fibroblasts_Stellates", mcp_genes$Cell.population)
+
+#remove unwated ct
+
+mcp_genes = mcp_genes[- which(mcp_genes$Cell.population %in% c("Neutrophils","CD8 T_Cells","NK cells","Cytotoxic lymphocytes")),]
+
+
+mcp_genes[mcp_genes$HUGO.symbols == "C",]$HUGO.symbols = "CAVIN2"
+
+table(mcp_genes$Cell.population)
+```
+
+```{r}
+
+source = "Becht E, Genome Biol (2016)"
+gene_list = mcp_genes[mcp_genes$Cell.population == "B_Cells",]$HUGO.symbols
+compartment = "B_Cells"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Becht E, Genome Biol (2016)"
+gene_list = mcp_genes[mcp_genes$Cell.population == "Dendritic_Cells",]$HUGO.symbols
+compartment = "Dendritic_Cells"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Becht E, Genome Biol (2016)"
+gene_list = mcp_genes[mcp_genes$Cell.population == "Endothelium",]$HUGO.symbols
+compartment = "Endothelium"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Becht E, Genome Biol (2016)"
+gene_list = mcp_genes[mcp_genes$Cell.population == "Fibroblasts_Stellates",]$HUGO.symbols
+compartment = "Fibroblasts_Stellates"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Becht E, Genome Biol (2016)"
+gene_list = mcp_genes[mcp_genes$Cell.population == "Monocytes",]$HUGO.symbols
+compartment = "Monocytes"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Becht E, Genome Biol (2016)"
+gene_list = mcp_genes[mcp_genes$Cell.population == "T_Cells",]$HUGO.symbols
+compartment = "T_Cells"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+```
+
+
+### Union of Immune
+
+Markers for the level2 cell type "Immune" will be the union of all immune level 3 markers. 
+
+```{r}
+mcp_immune = mcp_genes[mcp_genes$Cell.population %in% c("B_Cells","Dendritic_Cells","Monocytes","T_Cells"),]$HUGO.symbols
+
+source = "Becht E, Genome Biol (2016)"
+gene_list = mcp_immune
+compartment = "Immune"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+```
+
+
+## Bindea G, Immunity (2013)
+
+10.1016/j.immuni.2013.10.003 
+
+"Highly distinctive transcriptional profiles of all cell types were selected (Figure 1A; see also Table S1[...])"
+
+table in pdf format (wtf?!) 
+
+/!\ "@" in gene symbol
+
+```{r}
+MarkerDB_bindea_subset <- MarkerDB[grep("Bindea G, Immunity \\(2013\\)", MarkerDB$Source), ]
+table(MarkerDB_bindea_subset$Compartment)
+
+```
+
+```{r}
+bindea = read.csv(("~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/Bindea G, Immunity (2013)-suptab1.csv"))
+
+table(bindea$Compartment)
+
+#reformat genes
+library(dplyr)
+library(tidyr)
+bindea <- bindea %>%
+  distinct(Gene, Compartment, .keep_all = TRUE)
+
+
+```
+
+```{r}
+source = "Bindea G, Immunity (2013)"
+gene_list = bindea[bindea$Compartment == "T_Cells",]$Gene
+compartment = "T_Cells"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Bindea G, Immunity (2013)"
+gene_list = bindea[bindea$Compartment == "B_Cells",]$Gene
+compartment = "B_Cells"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Bindea G, Immunity (2013)"
+gene_list = bindea[bindea$Compartment == "Macrophages",]$Gene
+compartment = "Macrophages"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Bindea G, Immunity (2013)"
+gene_list = bindea[bindea$Compartment == "Dendritic_Cells",]$Gene
+compartment = "Dendritic_Cells"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+```
+
+
+
+# Fibro
+
+## Elyada E, Cancer Discov (2020) /!\ date 2019
+
+Elyada E, Cancer Discov (2019)
+
+10.1158/2159-8290.CD-19-0094 
+
+```{r}
+MarkerDB_elyada <- MarkerDB[grep("Elyada E, Cancer Discov \\(2019\\)", MarkerDB$Source), ]
+table(MarkerDB_elyada$Compartment)
+
+```
+
+
+
+Table S13. Human PDAC fibroblast markers (icaf, mycaf), score, quel cutoff? 0.8?
+
+Associated with Fig 3B,(looks like good intersection with s13 but less markers), 3D&E work as well. 
+
+=> a lot of differences between MarkerDB and s13 & MarkerDB and git 3B, not a lot of confirmed sources. 
+
+```{r}
+
+cutoff = 0.8
+
+mycaf = read.csv("~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/Elyada E, Cancer Discov (2019) - suptable_13_mycaf.csv") 
+
+mycaf$Score <- gsub(",", ".", mycaf$Score)
+
+mycaf = mycaf[mycaf$Score > cutoff,]
+
+  
+icaf = read.csv("~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/Elyada E, Cancer Discov (2019) - suptable_13_icaf.csv")  
+
+icaf$Score <- gsub(",", ".", icaf$Score)
+
+icaf = icaf[icaf$Score > cutoff,]
+
+
+dim(mycaf)
+
+dim(icaf)
+
+intersect( MarkerDB_elyada[MarkerDB_elyada$Compartment == "iCAF",]$Gene, icaf$Associated.Gene.Name)
+intersect( MarkerDB_elyada[MarkerDB_elyada$Compartment == "myCAF",]$Gene, mycaf$Associated.Gene.Name)
+
+
+```
+/!\ MICE - Fig 4 E markers but in lowercase apcaf, mycaf, icaf 
+
+```{r}
+source = "Elyada E, Cancer Discov (2019)"
+gene_list = icaf$Associated.Gene.Name
+compartment = "iCAF"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Elyada E, Cancer Discov (2019)"
+gene_list = mycaf$Associated.Gene.Name
+compartment = "myCAF"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+```
+
+
+
+# Epithelium sain
+
+## Baron M, Cell Sys (2016)
+
+10.1016/j.cels.2016.08.011
+
+
+
+ The deconvolution basis matrix was defined as the sub-matrix formed by a set of cell type-specific marker genes (Figure S9B).Genes were selected based on three conditions: 1) high expression (fraction of total TPM above 0.5), 2) high variation (Fano factor above mean-dependent threshold), and 3) cell-type restricted (p < 10−5, defined by a Kolmogorov-Smirnov test).
+
+```{r}
+MarkerDB_baron <- MarkerDB[grep("Baron M, Cell Sys \\(2016\\)", MarkerDB$Source), ]
+table(MarkerDB_baron$Compartment)
+
+# MarkerDB_baron[MarkerDB_baron$Compartment == "Ductal",]
+
+
+```
+
+From Sup fig 9 
+```{r}
+alpha = c("GCG","TTR","IRX2","SLC7A2","TM4SF4","NPNT","RGS4","KCTD12","CRYBA2","MUC13","CLU","PDK4","PCSK2","TMEM176B")
+
+beta = c("INS","IAPP","IGF2","DLK1","PDX1","ADCYAP1","HADH")
+
+delta = c("SST","LEPR","RBP4","RGS2","SEC11C")
+
+gamma = c("PPY","STMN2","ARX","MEIS2","AQP3","DPYSL3")
+
+ductal = c("KRT19","TACSTD2","ANXA2","S100A10","S100A11","KRT17","KRT18","KRT7","S100A16","S100A14","TPM1")
+
+acinar = c("CTRB1","CELA3A","CELA3B","CTRB2","PLA2G1B","PRSS2","SPINK1","CLPS","CPA1","PRSS1","CPA2","REG1A","PNLIP","SYCN","PNLIPRP1","CTRC","KLK1","CELA2A","CPB1")
+
+
+```
+These cells express known Schwann cell markers such as SOX10, S100B, CRYAB, NGFR, PLP1, and PMP22.
+```{r}
+shawnn = c("SOX10", "S100B", "CRYAB", "NGFR", "PLP1", "PMP22")
+
+```
+
+
+Fig 4B = Hierarchical clustering of both human and mouse stellate cells on the basis of genes differentially expressed within human stellate cells and their mouse homologs. Genes highlighting the distinct clusters are displayed in the heatmap
+
+/!\ in old source it seems that IA and A anr reversed 
+
+```{r}
+MarkerDB_baron[MarkerDB_baron$Compartment == "PSCs_A",]
+MarkerDB_baron[MarkerDB_baron$Compartment == "PSCs_IA",]
+
+MarkerDB_baron[MarkerDB_baron$Compartment == "PSCs_Q",]
+
+q = c("PDGFRB","SPARC","GJA4","CSPG4","EDNRB","RGS5")
+
+a = c("PDGFRA","COL1A1","FN1","THY1","LUM","MMP2","TIMP1","VCAN")
+
+ia = c("CXCL3","IL33","IL11","FGF2","INHBA")
+
+```
+
+
+
+```{r}
+source = "Baron M, Cell Sys (2016)"
+gene_list = alpha
+compartment = "Endocrine_Alpha"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Baron M, Cell Sys (2016)"
+gene_list = beta
+compartment = "Endocrine_Beta"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Baron M, Cell Sys (2016)"
+gene_list = delta
+compartment = "Endocrine_Delta"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Baron M, Cell Sys (2016)"
+gene_list = gamma
+compartment = "Endocrine_Gamma"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Baron M, Cell Sys (2016)"
+gene_list = acinar
+compartment = "Acinar"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Baron M, Cell Sys (2016)"
+gene_list = ductal
+compartment = "Ductal"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Baron M, Cell Sys (2016)"
+gene_list = a
+compartment = "PSCs_A"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Baron M, Cell Sys (2016)"
+gene_list = ia
+compartment = "PSCs_IA"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+
+source = "Baron M, Cell Sys (2016)"
+gene_list = q
+compartment = "PSCs_Q"
+
+MarkerDB = add_confirmed_source(MarkerDB,source, gene_list, compartment)
+```
+
+
+# Confirmed markers
+
+```{r}
+dim(MarkerDB) # all 
+MarkerDB_old = MarkerDB[MarkerDB$Source != "Hu C, Nucleic Acids Research (2023)",]
+dim(MarkerDB_old)
+dim(MarkerDB[!MarkerDB$Compartment %in% c("Basal","Classic") ,]) # without cancer markers 
+dim(MarkerDB[MarkerDB$Source != "Maurer C, Gut (2019)" & !MarkerDB$Compartment %in% c("Basal","Classic") ,]) # without Maurer , magmarker drive and cancer
+dim(MarkerDB_old[MarkerDB_old$Confirmed_source != "",]) # confirmed and added
+dim(MarkerDB_old[MarkerDB_old$Confirmed_source != "" & !is.na(MarkerDB_old$Source),]) # confirmed only 
+
+
+
+write.csv(MarkerDB_old,"~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/MarkerDB_old_w_confirmed_sources.csv")
+write.csv(MarkerDB,"~/projects/pancreas_deconv_data/results/20250123/marker_list/markers_source/MarkerDB_w_confirmed_sources.csv")
+```
+
+
+

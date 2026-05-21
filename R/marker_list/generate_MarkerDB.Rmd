@@ -1,0 +1,1726 @@
+---
+title: "generate_MarkerDB"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+date: "2025-05-28"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, echo=FALSE, results='asis'}
+cat("
+<style>
+pre {
+  max-height: 300px;
+  overflow: auto;
+}
+</style>
+")
+```
+
+
+# Goals 
+
+The goal if this script if to reformat the markers from different sources and produce a final marker file with sources. If not precised as liver the cell type markers are for pancreas tissue. 
+
+### MarkerDB strcuture 
+
+The database will be a table with 5 col:
+
+level (granularity)
+ancestor_compartment (cell type from upper level)
+gene (HUGO Gene Nomenclature Committee)
+compartment (cell type)
+source (paper)
+
+### Cell types 
+
+The cell types are categories with different levels of granularity. 
+
+Final list of cell types: 
+
+**level1** : epithelium, stroma, liver_kupffer, liver_epithelium, liver_LSECs, liver_stellate, schwann
+
+**level2** :
+  epithelium : basal, classic, acinar, endocrine, ductal
+  stroma :  fibroblasts_stellates, endothelium, immune
+  liver_epithelium : liver_hepatocytes, liver_cholangiocytes
+  
+**level3** :  
+  fibroblasts_stellates: apCAF, myCAF, iCAF, PSCs_A, PSCs_IA, PSCs_Q
+  immune : b_cells, t_cells, dendritic_cells, monocytes, macrophages
+  classic: classic_type_a, classic_type_b
+  basal: basal_type_a, basal_type_b
+  endocrine: endocrine_alpha, endocrine_beta, endocrine_delta, endocrine_gamma
+
+**level4**: 
+  macrophages : moMAC, trMAC, m1_macrophages, m2_macrophages, pi_TAM, pt_TAM
+
+
+**Glossary**:
+
+PSCs stand for pancreatic stellate cells 
+
+PSCs_A (standard activated), PSCs_IA (immune activated), PSCs_Q (quiescent)
+
+moMAC (monocyte derived macrophages), trMAC (tissue resident macrophages), pi_TAM (pro-inflammatory Tumor Associated Macrophages), pt_TAM (pro-tumor Tumor Associated Macrophages)
+
+LSECs stands for Liver sinusoidal endothelial cells
+
+### Source 
+
+Structure of the source will be 
+
+Last name first author + first letter of first name + "," + Journal + "(" + Date + ")"
+All sources are separated with "-" 
+
+Example : "Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018)"
+
+For each paper gene will be extracted either from sup tables of figures, reformated and added to the MarkerDB. 
+screen shot of the figure and ran into and image to text tool (https://www.imagetotext.info/) in order to get gene into text. 
+
+
+# Instantiate MarkerDB & dic
+
+```{r}
+MarkerDB = data.frame(
+  level = integer(),
+  ancestor_compartment = character(),
+  gene = character(),
+  compartment = character(),
+  source = character(),
+  stringsAsFactors = FALSE
+)
+```
+
+Define ancestor compartment dictionnary 
+
+```{r}
+
+
+ancestor_compartment_dic = c(
+  epithelium = "root",
+  stroma = "root",
+  liver_kupffer = "root",
+  liver_epithelium = "root",
+  liver_LSECs = "root",
+  liver_stellate = "root",
+  schwann = "root",
+  basal = "epithelium",
+  classic = "epithelium",
+  acinar = "epithelium",
+  endocrine = "epithelium",
+  ductal = "epithelium",
+  fibroblasts_stellates = "stroma",
+  endothelium = "stroma",
+  immune = "stroma",
+  liver_hepatocytes = "liver_epithelium",
+  liver_cholangiocytes = "liver_epithelium",
+  stellate = "fibroblasts_stellates",
+  apCAF = "fibroblasts_stellates",
+  myCAF = "fibroblasts_stellates",
+  iCAF = "fibroblasts_stellates",
+  PSCs_A = "fibroblasts_stellates",
+  PSCs_IA = "fibroblasts_stellates",
+  PSCs_Q = "fibroblasts_stellates",
+  b_cells = "immune",
+  t_cells = "immune",
+  dendritic_cells = "immune",
+  monocytes = "immune",
+  macrophages = "immune",
+  neutrophils = "immune",
+  mast_cells = "immune",
+  NK = "immune",
+  classic_type_a = "classic",
+  classic_type_b = "classic",
+  basal_type_a = "basal",
+  basal_type_b = "basal",
+  endocrine_alpha = "endocrine",
+  endocrine_beta = "endocrine",
+  endocrine_delta = "endocrine",
+  endocrine_gamma = "endocrine",
+  moMAC= "macrophages",
+  trMAC= "macrophages",
+  m1_macrophages= "macrophages",
+  m2_macrophages= "macrophages",
+  pi_TAM= "macrophages",
+  pt_TAM= "macrophages"
+)
+
+```
+
+Define ancestor level dictionnary 
+
+```{r}
+level_dic = c(
+  epithelium = "level1",
+  stroma = "level1",
+  liver_kupffer = "level1",
+  liver_epithelium = "level1",
+  liver_LSECs = "level1",
+  liver_stellate = "level1",
+  schwann = "level1",
+  basal = "level2",
+  classic = "level2",
+  acinar = "level2",
+  endocrine = "level2",
+  ductal = "level2",
+  fibroblasts_stellates = "level2",
+  endothelium = "level2",
+  immune = "level2",
+  liver_hepatocytes = "level2",
+  liver_cholangiocytes = "level2",
+  stellate = "level3",
+  apCAF = "level3",
+  myCAF = "level3",
+  iCAF = "level3",
+  PSCs_A = "level3",
+  PSCs_IA = "level3",
+  PSCs_Q = "level3",
+  b_cells = "level3",
+  t_cells = "level3",
+  dendritic_cells = "level3",
+  monocytes = "level3",
+  macrophages = "level3",
+  neutrophils = "level3",
+  mast_cells = "level3",
+  NK = "level3",
+  classic_type_a = "level3",
+  classic_type_b = "level3",
+  basal_type_a = "level3",
+  basal_type_b = "level3",
+  endocrine_alpha = "level3",
+  endocrine_beta = "level3",
+  endocrine_delta = "level3",
+  endocrine_gamma = "level3",
+  moMAC= "level4",
+  trMAC= "level4",
+  m1_macrophages= "level4",
+  m2_macrophages= "level4",
+  pi_TAM= "level4",
+  pt_TAM= "level4"
+
+)
+
+```
+
+
+# Functions
+
+```{r}
+
+add_genes = function(MarkerDB,incoming_markers,compartment,incoming_source){
+  
+  for (i in which(incoming_markers %in% MarkerDB$gene)) { # gene already present
+    
+    compartment_MarkerDB = MarkerDB[MarkerDB$gene == incoming_markers[i],]$compartment
+    
+    # check if it is for a different compartment then, add a row
+    if(!(compartment %in% compartment_MarkerDB)){
+      
+      MarkerDB = rbind(MarkerDB, data.frame(
+      level = level_dic[compartment],
+      ancestor_compartment = ancestor_compartment_dic[compartment],
+      gene = incoming_markers[i],
+      compartment = compartment,
+      source = incoming_source,
+      stringsAsFactors = FALSE
+      ))
+          
+    } else {
+    
+    source_markerDB = MarkerDB[MarkerDB$gene == incoming_markers[i] & MarkerDB$compartment == compartment,]$source
+    
+    #check if the gene is not present with the same source
+    if (!(incoming_source %in% strsplit(source_markerDB," - ")[[1]])) {  # only change the source
+    print(paste0("concatenation of incoming source ",incoming_source," and ",source_markerDB," for ",incoming_markers[i]," - compartment ",compartment))
+    new_source = paste(incoming_source,source_markerDB, sep = " - ")
+    MarkerDB[MarkerDB$gene == incoming_markers[i] & MarkerDB$compartment == compartment,]$source = new_source
+    }
+    }
+  }
+  
+  for (i in which(!(incoming_markers %in% MarkerDB$gene))) { # gene not present, add the row
+
+    MarkerDB = rbind(MarkerDB, data.frame(
+        level = level_dic[compartment],
+        ancestor_compartment = ancestor_compartment_dic[compartment],
+        gene = incoming_markers[i],
+        compartment = compartment,
+        source = incoming_source,
+        stringsAsFactors = FALSE
+        ))
+  }
+    rownames(MarkerDB) = NULL
+    return(MarkerDB)
+
+}
+
+```
+
+# Source markers from paper 
+
+## Maurer C, Gut (2019) 
+
+ 10.1136/gutjnl-2018-317706
+ 
+ Micro dissection of tissues.
+ 
+### Epi/stroma
+ 
+#### Get markers 
+
+ Sup table S3 : "Differentially expressed genes between paired epithelial and stromal LCM samples (FDR < 0.05)"
+ 
+ => choice of cut off at log2FC >2 for stroma and =2 for epithelial
+
+ 
+```{r}
+maurer_st3 = read.csv("~/projects/pancreas_deconv_data/results/20260206/marker_list/markers_source/Maurer C, Gut (2019)  - suptab3.csv")
+
+
+maurer_epi = maurer_st3[maurer_st3$Predicted_Compartment == "Epithelial",]
+maurer_stroma = maurer_st3[maurer_st3$Predicted_Compartment == "Stromal",]
+
+maurer_epi = maurer_epi[maurer_epi$log2FC < -2,]$GeneSymbol
+maurer_stroma = maurer_stroma[maurer_stroma$log2FC > 2,]$GeneSymbol 
+
+# maurer_epi = maurer_epi$GeneSymbol[(nrow(maurer_epi)-150):nrow(maurer_epi)]
+# maurer_stroma = maurer_stroma$GeneSymbol[1:100]
+
+
+```
+
+
+#### Add markers
+
+```{r}
+# epithelium
+
+incoming_markers = maurer_epi
+compartment = "epithelium"
+incoming_source = "Maurer C, Gut (2019)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# stroma
+
+incoming_markers = maurer_stroma
+compartment = "stroma"
+incoming_source = "Maurer C, Gut (2019)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+```
+
+### Basal/Classic
+
+#### Get markers 
+
+Sup table 6:  "Signature genes as described by Collisson et al. and Moffitt et al., respectively"
+
+"Classical_Collisson"
+"Classical_Moffitt"
+"Basal_Like" (Moffitt)
+"QM" (Collisson–Quasi-Mesenchymal = Basal)
+
+Source : Moffitt R, Nat Genet (2015) 
+         Collisson E, Nat Med (2011)
+
+```{r}
+
+maurer_st6 = read.csv("~/projects/pancreas_deconv_data/results/20260206/marker_list/markers_source/Maurer C, Gut (2019)  - suptab6.csv")
+
+collisson_classic_from_maurer = maurer_st6[maurer_st6$Subtype == "Classical_Collisson",]
+
+collisson_basal_from_maurer = maurer_st6[maurer_st6$Subtype == "QM",]
+
+moffitt_classic_from_maurer = maurer_st6[maurer_st6$Subtype == "Classical_Moffitt",]
+
+moffitt_basal_from_maurer = maurer_st6[maurer_st6$Subtype == "Basal_Like",]
+
+```
+
+
+#### Add markers
+
+```{r}
+# classic 
+
+incoming_markers = moffitt_classic_from_maurer$Symbol
+compartment = "classic"
+incoming_source = "Moffitt R, Nat Genet (2015)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+
+incoming_markers = collisson_classic_from_maurer$Symbol
+compartment = "classic"
+incoming_source = "Collisson E, Nat Med (2011)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# basal
+
+incoming_markers = moffitt_basal_from_maurer$Symbol
+compartment = "basal"
+incoming_source = "Moffitt R, Nat Genet (2015)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+incoming_markers = collisson_basal_from_maurer$Symbol
+compartment = "basal"
+incoming_source = "Collisson E, Nat Med (2011)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+```
+
+
+## Baron M, Cell Sys (2016)
+
+10.1016/j.cels.2016.08.011
+
+Single cell sequencing . 
+
+"To estimate the proportions of alpha, beta, gamma, delta, acinar and duct cells we formulated a ‘basis’ matrix composed of the characteristic expression profiles for each of the estimated cell types. The matrix was generated based upon the single-cell data using only healthy donors (Table S1).[...] This resulted in a matrix of genes × cell types. The deconvolution basis matrix was defined as the sub-matrix formed by a set of cell type-specific marker genes (Figure S9B)."
+
+### Get markers 
+
+From Sup fig 9 B  Related to figure 7, Deconvolution basis matrix composed of the expression profiles of marker genes. The heatmap shows the deconvolution matrix used to estimate the proportions of alpha, beta, gamma, delta, acinar and ductal cells in bulk samples. 
+
+```{r}
+
+alpha = c("GCG","TTR","IRX2","SLC7A2","TM4SF4","NPNT","RGS4","KCTD12","CRYBA2","MUC13","CLU","PDK4","PCSK2","TMEM176B")
+
+beta = c("INS","IAPP","IGF2","DLK1","PDX1","ADCYAP1","HADH")
+
+delta = c("SST","LEPR","RBP4","RGS2","SEC11C")
+
+gamma = c("PPY","STMN2","ARX","MEIS2","AQP3","DPYSL3")
+
+ductal = c("KRT19","TACSTD2","ANXA2","S100A10","S100A11","KRT17","KRT18","KRT7","S100A16","S100A14","TPM1")
+
+acinar = c("CTRB1","CELA3A","CELA3B","CTRB2","PLA2G1B","PRSS2","SPINK1","CLPS","CPA1","PRSS1","CPA2","REG1A","PNLIP","SYCN","PNLIPRP1","CTRC","KLK1","CELA2A","CPB1")
+
+```
+
+Fig 4B = Hierarchical clustering of both human and mouse stellate cells on the basis of genes differentially expressed within human stellate cells and their mouse homologs. Genes highlighting the distinct clusters are displayed in the heatmap
+
+```{r}
+q = c("PDGFRB","SPARC","GJA4","CSPG4","EDNRB","RGS5")
+
+a = c("PDGFRA","COL1A1","FN1","THY1","LUM","MMP2","TIMP1","VCAN")
+
+ia = c("CXCL3","IL33","IL11","FGF2","INHBA")
+
+```
+
+"These cells express known Schwann cell markers such as SOX10, S100B, CRYAB, NGFR, PLP1, and PMP22."
+```{r}
+
+schwann = c("SOX10", "S100B", "CRYAB", "NGFR", "PLP1", "PMP22")
+
+```
+
+
+### Add markers
+
+```{r}
+# endocrine_alpha
+
+incoming_markers = alpha
+compartment = "endocrine_alpha"
+incoming_source = "Baron M, Cell Sys (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# endocrine_beta
+
+incoming_markers = beta
+compartment = "endocrine_beta"
+incoming_source = "Baron M, Cell Sys (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# endocrine_delta
+
+incoming_markers = delta
+compartment = "endocrine_delta"
+incoming_source = "Baron M, Cell Sys (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# endocrine_gamma
+
+incoming_markers = gamma
+compartment = "endocrine_gamma"
+incoming_source = "Baron M, Cell Sys (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# ductal
+
+incoming_markers = ductal
+compartment = "ductal"
+incoming_source = "Baron M, Cell Sys (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# acinar
+
+incoming_markers = acinar
+compartment = "acinar"
+incoming_source = "Baron M, Cell Sys (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# PSCs_A
+
+incoming_markers = a
+compartment = "PSCs_A"
+incoming_source = "Baron M, Cell Sys (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# PSCs_IA
+
+incoming_markers = ia
+compartment = "PSCs_IA"
+incoming_source = "Baron M, Cell Sys (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# PSCs_Q
+
+incoming_markers = q
+compartment = "PSCs_Q"
+incoming_source = "Baron M, Cell Sys (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# schwann
+
+incoming_markers = schwann
+compartment = "schwann"
+incoming_source = "Baron M, Cell Sys (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+
+```
+
+## Elyada E, Cancer Discov (2019)
+
+10.1158/2159-8290.CD-19-0094 
+
+Single cell sequencing sorted cells ("sorting for DAPI-, CD45-, CD31- and EpCAM-negative cells was performed (for ‘fibroblast-enriched’ fraction)")
+
+DAPI-negative: Means you're selecting live cells (since dead cells take up DAPI).
+CD45-negative: Excludes immune cells.
+CD31-negative: Excludes endothelial cells.
+EpCAM-negative: Excludes epithelial cells.
+
+### Get markers 
+
+Fig 3B "Distinct subtypes of cancer-associated fibroblasts are detected in human PDAC."
+
+
+```{r}
+icaf = c("PLA2G2A","MCL1","S100A10","S100A4","LMNA","UAP1","DPT","ABL2","EFEMP1","TNFAIP6","FBLN2","CCDC80","FSTL1","PTX3","UGDH","IL8","CXCL1","CXCL2","ADH1B","CPE","CXCL14","GPX3","DUSP1","GFPT2","TNXB","PI16","PIM1","PNRC1","SGK1","SOD2","APOE","FOSB","HAS1","FBLN1","ADAMTS1")
+
+mycaf= c("HOPX","IGFBP7","COL10A1","INHBA","CALD1","BGN","CTHRC1","TPM2","ACTA2","TAGLN","POSTN","TPM1","GRP","CST1","MYL9","MMP11")
+
+```
+
+
+### Add markers
+
+```{r}
+# iCAF
+
+incoming_markers = icaf
+compartment = "iCAF"
+incoming_source = "Elyada E, Cancer Discov (2019)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# myCAF
+
+incoming_markers = mycaf
+compartment = "myCAF"
+incoming_source = "Elyada E, Cancer Discov (2019)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+```
+
+## Bindea G, Immunity (2013)
+
+10.1016/j.immuni.2013.10.003 
+
+Single cell sequencing, annotation with 2/3 specific markers per cell types. 
+
+
+### Get markers 
+
+"Highly distinctive transcriptional profiles of all cell types were selected (Figure 1A; see also Table S1[...])"
+=> pdf format, copy pasted into csv
+
+```{r}
+bindea = read.csv(("~/projects/pancreas_deconv_data/results/20260206/marker_list/markers_source/Bindea G, Immunity (2013)-suptab1.csv"))
+
+bindea = bindea[!duplicated(bindea), ]
+```
+
+
+### Add markers
+
+```{r}
+# t_cells
+
+incoming_markers =  bindea[bindea$Compartment == "T_Cells",]$Gene
+compartment = "t_cells"
+incoming_source = "Bindea G, Immunity (2013)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# b_cells
+
+incoming_markers =  bindea[bindea$Compartment == "B_Cells",]$Gene
+compartment = "b_cells"
+incoming_source = "Bindea G, Immunity (2013)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# macrophages
+
+incoming_markers =  bindea[bindea$Compartment == "Macrophages",]$Gene
+compartment = "macrophages"
+incoming_source = "Bindea G, Immunity (2013)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# dendritic_cells
+
+incoming_markers =  bindea[bindea$Compartment == "Dendritic_Cells",]$Gene
+compartment = "dendritic_cells"
+incoming_source = "Bindea G, Immunity (2013)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# neutrophils
+
+incoming_markers =  bindea[bindea$Compartment == "Neutrophils",]$Gene
+compartment = "neutrophils"
+incoming_source = "Bindea G, Immunity (2013)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# mast_cells
+
+incoming_markers =  bindea[bindea$Compartment == "Mast cells",]$Gene
+compartment = "mast_cells"
+incoming_source = "Bindea G, Immunity (2013)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# NK
+
+incoming_markers =  bindea[bindea$Compartment == "NK cells",]$Gene
+compartment = "NK"
+incoming_source = "Bindea G, Immunity (2013)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+
+```
+
+## Becht E, Genome Biol (2016)
+
+10.1186/s13059-016-1070-5
+
+Manual selection of highly expressed pure cell populations
+
+### Get markers 
+
+The gene from sup tab 2 are not the one used my the MCPcounter tool cited in the paper 
+
+We will use the gene instead:https://github.com/ebecht/MCPcounter/blob/master/Signatures/genes.txt
+
+```{r}
+mcp_genes = read.csv("~/projects/pancreas_deconv_data/results/20260206/marker_list/markers_source/Becht E, Genome Biol (2016) - MCPcounter_genes.txt", sep = "\t")
+
+# table(mcp_genes$Cell.population)
+
+mcp_genes$Cell.population = gsub("^B lineage$", "b_cells", mcp_genes$Cell.population)
+mcp_genes$Cell.population = gsub("^CD8 T cells$", "t_cells", mcp_genes$Cell.population)
+mcp_genes$Cell.population = gsub("^Cytotoxic lymphocytes$", "t_cells", mcp_genes$Cell.population)
+mcp_genes$Cell.population = gsub("^T cells$", "t_cells", mcp_genes$Cell.population)
+mcp_genes$Cell.population = gsub("^Endothelial cells$", "endothelium", mcp_genes$Cell.population)
+mcp_genes$Cell.population = gsub("^Monocytic lineage$", "monocytes", mcp_genes$Cell.population)
+mcp_genes$Cell.population = gsub("^Myeloid dendritic cells$", "dendritic_cells", mcp_genes$Cell.population) 
+mcp_genes$Cell.population = gsub("^Fibroblasts$", "fibroblasts_stellates", mcp_genes$Cell.population)
+mcp_genes$Cell.population = gsub("^Neutrophils$", "neutrophils", mcp_genes$Cell.population)
+mcp_genes$Cell.population = gsub("^NK cells$", "NK", mcp_genes$Cell.population)
+
+
+#keep wanted ct 
+
+mcp_genes = mcp_genes[mcp_genes$Cell.population %in% c( "b_cells","dendritic_cells","endothelium","fibroblasts_stellates","monocytes","t_cells","neutrophils","NK"),]
+
+mcp_genes[mcp_genes$HUGO.symbols == "C",]$HUGO.symbols = "CAVIN2" # deduced with ENSEMBL.ID
+
+```
+
+
+### Add markers
+
+```{r}
+# b_cells
+
+incoming_markers = mcp_genes[mcp_genes$Cell.population == "b_cells",]$HUGO.symbols
+compartment = "b_cells"
+incoming_source = "Becht E, Genome Biol (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# t_cells
+
+incoming_markers = mcp_genes[mcp_genes$Cell.population == "t_cells",]$HUGO.symbols
+compartment = "t_cells"
+incoming_source = "Becht E, Genome Biol (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# dendritic_cells
+
+incoming_markers =  mcp_genes[mcp_genes$Cell.population == "dendritic_cells",]$HUGO.symbols
+compartment = "dendritic_cells"
+incoming_source = "Becht E, Genome Biol (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# monocytes
+
+incoming_markers = mcp_genes[mcp_genes$Cell.population == "monocytes",]$HUGO.symbols
+compartment = "monocytes"
+incoming_source = "Becht E, Genome Biol (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# fibroblasts_stellates
+
+incoming_markers = mcp_genes[mcp_genes$Cell.population == "fibroblasts_stellates",]$HUGO.symbols
+compartment = "fibroblasts_stellates"
+incoming_source = "Becht E, Genome Biol (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# endothelium
+
+incoming_markers =  mcp_genes[mcp_genes$Cell.population == "endothelium",]$HUGO.symbols
+compartment = "endothelium"
+incoming_source = "Becht E, Genome Biol (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+
+# endothelium
+
+incoming_markers =  mcp_genes[mcp_genes$Cell.population == "endothelium",]$HUGO.symbols
+compartment = "endothelium"
+incoming_source = "Becht E, Genome Biol (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+
+# neutrophils
+
+incoming_markers =  mcp_genes[mcp_genes$Cell.population == "neutrophils",]$HUGO.symbols
+compartment = "neutrophils"
+incoming_source = "Becht E, Genome Biol (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+
+# NK
+
+incoming_markers =  mcp_genes[mcp_genes$Cell.population == "NK",]$HUGO.symbols
+compartment = "NK"
+incoming_source = "Becht E, Genome Biol (2016)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+
+```
+
+
+## Hu C, Nucleic Acids Research (2023)
+
+CellMarker 2.0
+
+https://doi.org/10.1093/nar/gkac947
+
+
+### Get markers 
+
+downloaded from http://bio-bigdata.hrbmu.edu.cn/CellMarker/CellMarker_download.html
+
+Keeping pancreatic cancers cells, except for endocrine and schwann cells that were not available in cancer, we will be taking normal pancreatic cells. 
+
+```{r}
+CM_2.0 = read.csv("/home/lamothlu/projects/pancreas_deconv_data/results/20260206/marker_list/markers_source/Cell_marker_Human.csv")
+
+CM_pdac = CM_2.0[CM_2.0$cancer_type %in% c("Pancreatic Cancer","pancreatic cancer","Pancreatic adenocarcinoma","Pancreatic ductal adenocarcinoma","Pancreatic Ductal Adenocarcinoma"),]
+
+# add endocrine normal 
+
+endocrine = CM_2.0[CM_2.0$cell_name %in% c("Endocrine cell","Alpha cell (α cell)","Beta cell(β cell)","Delta cell","Gamma cell") & CM_2.0$tissue_type == "Pancreas",]
+CM_pdac = rbind(CM_pdac,endocrine)
+
+
+# add schwann normal 
+
+schwann = CM_2.0[CM_2.0$cell_name %in% c("Schwann cell") & CM_2.0$tissue_type == "Pancreas",]
+CM_pdac = rbind(CM_pdac,schwann)
+
+
+# filter markers 
+CM_pdac = CM_pdac[CM_pdac$marker == CM_pdac$Symbol,]
+
+# table(CM_pdac$cell_name)
+# table(CM_pdac$tissue_type)
+
+CM_pdac = CM_pdac[,c("cell_name","marker")]
+
+CM_pdac$cell_name = gsub("^Acinar cell$", "acinar", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Antigen presentation cancer-associated fibroblast$", "apCAF", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Antigen-presenting cell$", "apCAF", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Alpha cell (α cell)$", "endocrine_alpha", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^B cell", "b_cells$", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Beta cell(β cell)$", "endocrine_beta", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Dendritic cell$", "dendritic_cells", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Delta cell$", "endocrine_delta", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Ductal cell$", "ductal", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Endocrine cell$", "endocrine", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Endothelial cell$", "endothelium", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Epithelial cell$", "epithelium", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Fibroblast$", "fibroblasts_stellates", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Gamma cell$", "endocrine_gamma", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Immune cell$", "immune", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Inflammatory cancer-associated fibroblast$", "iCAF", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Inflammatory cancer‐associated fibroblast (iCAF)$", "iCAF", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^M1 macrophage$", "m1_macrophages", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^M2 macrophage$", "m2_macrophages", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Macrophage$", "macrophages", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Monocyte$", "monocytes", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Inflammatory monocyte$", "monocytes", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Monocyte-derived macrophage$", "moMAC", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Tissue resident macrophage$", "trMAC", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Monocyte derived dendritic cell$", "dendritic_cells", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Myofibroblastic cancer-associated fibroblast$", "myCAF", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Myofibroblastic cancer‐associated fibroblast (myCAF)$", "myCAF", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^T cell$$", "t_cells", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^CD4+ T cell$", "t_cells", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^CD8+ T cell$", "t_cells", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Cytotoxic cell$", "t_cells", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Exhausted CD8+ T cell$", "t_cells", CM_pdac$cell_name) 
+CM_pdac$cell_name = gsub("^Stellate cell$", "fibroblasts_stellates", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Pancreatic stellate cell$", "fibroblasts_stellates", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Ductal epithelial cell$", "ductal", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Epithelial ductal cell$", "ductal", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Schwann cell$", "schwann", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Mast cell$", "mast_cells", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Neutrophil$", "neutrophils", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Natural Killer CD56+ dim cell$", "NK", CM_pdac$cell_name)
+CM_pdac$cell_name = gsub("^Natural killer cell$", "NK", CM_pdac$cell_name)
+
+
+keep_ct = c("acinar",
+            "endocrine_alpha", "endocrine_beta", "endocrine_delta", "endocrine_gamma","endocrine", "schwann",
+            "b_cells","t_cells","dendritic_cells","macrophages","monocytes","immune","ductal", "mast_cells","neutrophils", "NK",
+            "moMAC","trMAC","m1_macrophages","m2_macrophages",
+            "endothelium","epithelium","fibroblasts_stellates",
+            "myCAF","apCAF","iCAF",
+            "schwann")
+
+CM_pdac = CM_pdac[CM_pdac$cell_name %in% keep_ct,]
+
+# /!\ supprimer les duplicats
+
+CM_pdac = CM_pdac[!duplicated(CM_pdac), ]
+
+```
+
+
+```{r}
+
+CM_liver = CM_2.0[CM_2.0$tissue_type %in% c("Liver"),]
+
+CM_liver = CM_liver[CM_liver$marker == CM_liver$Symbol,]
+
+
+CM_liver = CM_liver[CM_liver$cell_name %in% c("Kupffer cell","Sinusoidal cell","Sinusoidal endothelial cell","Hepatocyte","Hepatic stellate cell","Activated hepatic stellate cell","Cholangiocyte","Epithelial cell"),]
+
+CM_liver$cell_name = gsub("Kupffer cell", "liver_kupffer", CM_liver$cell_name)
+CM_liver$cell_name = gsub("Sinusoidal cell", "liver_LSECs", CM_liver$cell_name)
+CM_liver$cell_name = gsub("Sinusoidal endothelial cell", "liver_LSECs", CM_liver$cell_name)
+CM_liver$cell_name = gsub("Hepatocyte", "liver_hepatocytes", CM_liver$cell_name)
+CM_liver$cell_name = gsub("Hepatic stellate cell", "liver_stellate", CM_liver$cell_name)
+CM_liver$cell_name = gsub("Activated hepatic stellate cell", "liver_stellate", CM_liver$cell_name)
+CM_liver$cell_name = gsub("Cholangiocyte", "liver_cholangiocytes", CM_liver$cell_name)
+CM_liver$cell_name = gsub("Epithelial cell", "liver_epithelium", CM_liver$cell_name)
+
+CM_liver = CM_liver[,c("cell_name","marker")]
+
+CM_liver = CM_liver[!duplicated(CM_liver), ]
+
+```
+
+
+### Add markers
+
+```{r}
+# liver_cholangiocytes
+
+incoming_markers = CM_liver[CM_liver$cell_name == "liver_cholangiocytes",]$marker
+compartment = "liver_cholangiocytes"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# liver_epithelium
+
+incoming_markers = CM_liver[CM_liver$cell_name == "liver_epithelium",]$marker
+compartment = "liver_epithelium"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# liver_hepatocytes
+
+incoming_markers = CM_liver[CM_liver$cell_name == "liver_hepatocytes",]$marker
+compartment = "liver_hepatocytes"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# liver_kupffer
+
+incoming_markers = CM_liver[CM_liver$cell_name == "liver_kupffer",]$marker
+compartment = "liver_kupffer"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# liver_LSECs
+
+incoming_markers = CM_liver[CM_liver$cell_name == "liver_LSECs",]$marker
+compartment = "liver_LSECs"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# liver_stellate
+
+incoming_markers = CM_liver[CM_liver$cell_name == "liver_stellate",]$marker
+compartment = "liver_stellate"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# acinar
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "acinar",]$marker
+compartment = "acinar"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# apCAF
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "apCAF",]$marker
+compartment = "apCAF"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# b_cells
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "b_cells",]$marker
+compartment = "b_cells"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# dendritic_cells
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "dendritic_cells",]$marker
+compartment = "dendritic_cells"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# ductal
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "ductal",]$marker
+compartment = "ductal"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# endocrine
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "endocrine",]$marker
+compartment = "endocrine"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# endocrine_delta
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "endocrine_delta",]$marker
+compartment = "endocrine_delta"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+
+# endocrine_gamma
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "endocrine_gamma",]$marker
+compartment = "endocrine_gamma"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# endothelium
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "endothelium",]$marker
+compartment = "endothelium"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# epithelium
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "epithelium",]$marker
+compartment = "epithelium"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# fibroblasts_stellates
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "fibroblasts_stellates",]$marker
+compartment = "fibroblasts_stellates"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# iCAF
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "iCAF",]$marker
+compartment = "iCAF"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# immune
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "immune",]$marker
+compartment = "immune"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# macrophages
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "macrophages",]$marker
+compartment = "macrophages"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# monocytes
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "monocytes",]$marker
+compartment = "monocytes"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# myCAF
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "myCAF",]$marker
+compartment = "myCAF"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# stellate
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "stellate",]$marker
+compartment = "stellate"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# t_cells
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "t_cells",]$marker
+compartment = "t_cells"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+
+
+# moMAC
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "moMAC",]$marker
+compartment = "moMAC"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# trMAC
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "trMAC",]$marker
+compartment = "trMAC"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# m1_macrophages
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "m1_macrophages",]$marker
+compartment = "m1_macrophages"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# m2_macrophages
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "m2_macrophages",]$marker
+compartment = "m2_macrophages"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# schwann
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "schwann",]$marker
+compartment = "schwann"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# schwann
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "schwann",]$marker
+compartment = "schwann"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# neutrophils
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "neutrophils",]$marker
+compartment = "neutrophils"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# mast_cells
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "mast_cells",]$marker
+compartment = "mast_cells"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# NK
+
+incoming_markers = CM_pdac[CM_pdac$cell_name == "NK",]$marker
+compartment = "NK"
+incoming_source = "Hu C, Nucleic Acids Research (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+```
+
+
+## Chan-Seng-Yue M, Nat Genet (2020)
+
+10.1038/s41588-019-0566-9 
+
+### Get markers 
+
+Sup table 4 "Supplementary Table 4: Gene list of NMF components."
+This motivated us to perform a de novo reclassification of disease subtypes using our cohort. Non-negative matrix factorization (NMF) was used to extract tumor-specific expression signatures 
+
+Signature 2 : Basal A
+Signature 10 : Basal B
+Signature 1 : Classic A
+Signature 6 : Classic B 
+
+Keeping for each signature the top 20 genes (based on "rank")
+
+```{r}
+input_dir = "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/marker_list/markers_source/"
+
+notta_raw = read.csv(paste0(input_dir,"notta_supdata4_cancer_markers.csv")) # /!\rank column are automatically renamed
+
+notta = notta_raw[,c("Sig..1.genes","rank","Sig..2.genes","rank.1","Sig..6.genes","rank.5","Sig..10.genes","rank.9")]
+colnames(notta) = c("Classic_A_genes","Classic_A_rank","Basal_A_genes","Basal_A_rank","Classic_B_genes","Classic_B_rank","Basal_B_genes","Basal_B_rank")
+
+
+```
+
+
+### Add markers
+
+```{r}
+# classic_type_a
+
+incoming_markers = notta$Classic_A_genes[1:20]
+compartment = "classic_type_a"
+incoming_source = "Chan-Seng-Yue M, Nat Genet (2020)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# classic_type_b
+
+incoming_markers = notta$Classic_B_genes[1:20]
+compartment = "classic_type_b"
+incoming_source = "Chan-Seng-Yue M, Nat Genet (2020)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# basal_type_a
+
+incoming_markers = notta$Basal_A_genes[1:20]
+compartment = "basal_type_a"
+incoming_source = "Chan-Seng-Yue M, Nat Genet (2020)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# basal_type_b
+
+incoming_markers = notta$Basal_B_genes[1:20]
+compartment = "basal_type_b"
+incoming_source = "Chan-Seng-Yue M, Nat Genet (2020)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+```
+
+
+## Puleo F, Gastroenterology (2018) 
+
+10.1053/j.gastro.2018.08.033 
+
+microarray profiles, primary tumor FPE. 
+
+### Get markers 
+
+ICA scores for each compartment, we are keeping the 100 genes with the highest score for each cat (removing duplicated will leave ~50 genes). 
+
+
+```{r}
+puleo_st1 = read.csv("~/projects/pancreas_deconv_data/results/20260206/marker_list/markers_source/Puleo F, Gastroenterology (2018) - suptab1-ICA.csv")
+puleo_st1$Basal.like = as.numeric(gsub(",", ".", puleo_st1$Basal.like ))
+puleo_st1$Classical  = as.numeric(gsub(",", ".", puleo_st1$Classical))
+
+
+n_gene_keep = 100
+
+basal = puleo_st1[,c("GeneSymbol","Basal.like")]
+basal=  basal[order(-basal$Basal.like), ]
+basal = basal[1:n_gene_keep,]
+
+
+
+classic = puleo_st1[,c("GeneSymbol","Classical")]
+classic=  classic[order(-classic$Classical), ]
+classic = classic[1:n_gene_keep,]
+
+#remove deplicates
+basal = basal[!duplicated(basal$GeneSymbol), ]
+classic = classic[!duplicated(classic$GeneSymbol), ]
+
+```
+
+
+### Add markers
+
+```{r}
+# classic 
+
+incoming_markers = classic$GeneSymbol
+compartment = "classic"
+incoming_source = "Puleo F, Gastroenterology (2018)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# basal
+
+incoming_markers = basal$GeneSymbol
+compartment = "basal"
+incoming_source = "Puleo F, Gastroenterology (2018)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+```
+
+
+## Nicolle R, Cell Rep (2017)
+
+10.1016/j.celrep.2017.11.003
+
+PDX and Primary cell cultures were obtained from PDX
+
+### Get markers 
+
+suptable 3 (NIHMS958964-supplement-4.xlsx)  Tumor compartment 
+col : logFC.BasalVsClassical, positive value are basal and negative are classic. 
+We keep the 50 genes with the highest( and respectively lowest) logFC. 
+
+```{r}
+nicole_st3 = read.csv("~/projects/pancreas_deconv_data/results/20260206/marker_list/markers_source/Nicolle R, Cell Rep (2017) - suptable3 - TumorCompartment.csv")
+
+n_gene_keep = 50
+
+classic = nicole_st3[nicole_st3$logFC.BasalVsClassical < 0,c("GeneSymbol","PValue")]
+classic$PValue  = as.numeric(gsub(",", ".", classic$PValue ))
+classic=  classic[order(classic$PValue), ]
+classic = classic[1:n_gene_keep,]
+
+
+basal = nicole_st3[nicole_st3$logFC.BasalVsClassical > 0,c("GeneSymbol","PValue")]
+basal$PValue  = as.numeric(gsub(",", ".", basal$PValue ))
+basal=  basal[order(basal$PValue), ]
+basal = basal[1:n_gene_keep,]
+
+
+
+#remove deplicates
+basal = basal[!duplicated(basal$GeneSymbol), ]
+classic = classic[!duplicated(classic$GeneSymbol), ]
+
+```
+
+
+### Add markers
+
+```{r}
+# classic 
+
+incoming_markers = classic$GeneSymbol
+compartment = "classic"
+incoming_source = "Nicolle R, Cell Rep (2017)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# basal
+
+incoming_markers = basal$GeneSymbol
+compartment = "basal"
+incoming_source = "Nicolle R, Cell Rep (2017)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+```
+
+
+## Wei C, NPJ Precis Oncol (2024)
+
+10.1038/s41698-024-00660-4 
+
+Describing pi_TAM (pro-inflammatory Tumor Associated Macrophages) and pt_TAM (pro-tumor Tumor Associated Macrophages) in pan cancer. Another publication (Werba G, Nat Commun (2022) - 10.1038/s41467-023-36296-4) studies this 2 population in pdac without giving a proper signature so we will be using the pan cancer signature. 
+
+### Get markers 
+
+Fig. 2d "Expression levels, subtype distribution, survival analysis, and immune-related signatures of pro-inflammatory and pro-tumor TAMs across pan-TCGA samples."
+
+```{r}
+pi_tam= c("APOC1","APOE","CD63","CTSB","CTSD","DBI","FN1","GSN","LPL","RGCC","SDC2","TREM2","VIM","SPP1")
+
+pt_tam= c("WARS1","CXCL10","CXCL9","GBP1","GBP4","GBP5","IFIT3","LAP3","MX1","PARP14","PSMB9","RSAD2","SAMD9L","STAT1","TAP1")
+
+```
+
+
+### Add markers
+
+```{r}
+# pi_TAM
+
+incoming_markers = pi_tam
+compartment = "pi_TAM"
+incoming_source = "Wei C, NPJ Precis Oncol (2024)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# pt_TAM
+
+incoming_markers = pt_tam
+compartment = "pt_TAM"
+incoming_source = "Wei C, NPJ Precis Oncol (2024)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+```
+
+
+## Oh K, Nature Com (2023)
+
+### Get markers 
+
+Fig 4c Primary PDAC subtypes show distinct localization within the epithelia -  Expression heatmap shows the average epithelial expression (pseudobulk) for each patient (column) using the top 25 genes for both basal and classical signatures (rows).
+
+```{r}
+classic = c("TFF1","TFF2","TFF3","CEACAM6","LGALS4","ST6GALNAC1","PLA2G10","TSPAN8","LYZ","MYO1A","VSIG2","CLRN3","CDH17","AGR3","AGR2","BTNL8","ANXA10","FAM3D","CTSE","REG4")
+
+basal = c("SPRR3","SERPINB3","SERPINB4","VGLL1","DHRS9","SPRR1B","KRT17","KRT15","TNS4","SCEL","KRT6A","KRT7","CST6","LY6D","FAM83A","AREG","FGFBP1","GPR87","LEMD1","S100A2","SLC2A1")
+```
+
+
+### Add markers
+
+```{r}
+# basal
+
+incoming_markers = basal
+compartment = "basal"
+incoming_source = "Oh K, Nature Com (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+
+# classic
+
+incoming_markers = classic
+compartment = "classic"
+incoming_source = "Oh K, Nature Com (2023)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+```
+
+## Raghavan S, Cell (2021)
+
+10.1016/j.cell.2021.11.017
+
+### Get markers 
+
+From supp fig 2D 
+
+```{r}
+basal = c("TGFB2" , "IFIT3" , "S100A2" , "MT2A" , "CAV1" , "CD44" , "COL6A1" , "TGFBI" , "WNT7B" , "DKK1" , "KRT6A" , "TP63")
+  
+classic = c("FOXA3" , "GATA6" , "PDX1" , "MUC5B" , "MUC5AC" , "CEACAM6" , "LYZ" , "TFF2" , "EPCAM")
+
+```
+
+
+### Add markers
+
+```{r}
+# basal
+
+incoming_markers = basal
+compartment = "basal"
+incoming_source = "Raghavan S, Cell (2021)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# classic
+
+incoming_markers = classic
+compartment = "classic"
+incoming_source = "Raghavan S, Cell (2021)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+```
+
+## Kim S, Genome Med (2024)
+
+10.1186/s13073-024-01287-7
+
+Supp table 2 
+
+### Get markers 
+
+```{r}
+endothelium <- c(  "FLT4", "MYCT1", "ARHGEF15", "CCL14", "GIMAP6",  "FCN3", "F2RL3", "GIMAP8", "PCAT19", "FAM110D")
+
+epithelium <- c("GOLT1A", "KDF1", "FA2H", "CDHR5", "SYTL1", "LEMD1", "NECTIN4", "ADAM8", "TMPRSS3", "EVPL")
+
+fibroblasts_stellates <- c("HHIP", "LRRC15", "COL8A2", "DPEP1", "WNT2","HSD17B6", "OMD", "F13A1", "CPZ", "PODNL1",  "HRH2", "NRIP2", "SSTR2", "KCNMB1", "ENPEP","FHL5", "TRPC6", "AVPR1A", "MYH11", "HIGD1B")
+
+schwann <- c("SOX10", "NRXN1", "S100B", "MYOT", "FOXD3","GFRA3", "DRAXIN", "PLP1", "CRLF1", "KIRREL3")
+
+```
+
+
+### Add markers
+
+```{r}
+
+# endothelium
+
+incoming_markers = endothelium
+compartment = "endothelium"
+incoming_source = "Kim S, Genome Med (2024)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# epithelium
+
+incoming_markers = epithelium
+compartment = "epithelium"
+incoming_source = "Kim S, Genome Med (2024)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# fibroblasts_stellates
+
+incoming_markers = fibroblasts_stellates
+compartment = "fibroblasts_stellates"
+incoming_source = "Kim S, Genome Med (2024)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# schwann
+
+incoming_markers = schwann
+compartment = "schwann"
+incoming_source = "Kim S, Genome Med (2024)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+```
+
+
+
+
+## Azizi E, Cell (2018)
+
+10.1016/j.cell.2018.05.060
+
+From breast cancer but used in Wei C, NPJ Precis Oncol (2024)
+
+table S4  sheet 2&3 => signature m1 & m2
+
+### Get markers 
+
+```{r}
+m1_macrophages = c("NOS2","IL12A","IL12B","FCGR1A","FCGR1B","FCGR1C","CD80","CXCR3","IL23A","CXCL9","CXCL10","CXCL11","CD86","IL1A","IL1B","IL6","TNF","HLA-DRA","HLA-DRB1","CCL5","IRF5","IRF1","CD40","IDO1","KYNU","CCR7")
+m2_macrophages = c("ARG1","ARG2","IL10","FCGR2A","FCGR2B","CD163","FCER2","CD200R1","PDCD1LG2","CD274","MARCO","CSF1R","MRC1","IL1RN","IL1R2","IL4R","CCL4","CCL13","CCL20","CCL17","CCL18","CCL22","CCL24","LYVE1","VEGFA","VEGFB","VEGFC","VEGFD","EGF","CTSA","CTSB","CST3","CTSD","TGFB1","TGFB2","TGFB3","MMP14","MMP19","MMP9","CLEC7A","WNT7B","FASL","TNFSF12","TNFSF8","CD276","VTCN1","MSR1","FN1","IRF4")
+```
+
+
+### Add markers
+
+```{r}
+
+# m1_macrophages
+
+incoming_markers = m1_macrophages
+compartment = "m1_macrophages"
+incoming_source = "Azizi E, Cell (2018)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+# m2_macrophages
+
+incoming_markers = m2_macrophages
+compartment = "m2_macrophages"
+incoming_source = "Azizi E, Cell (2018)"
+
+MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+```
+
+## Paper
+
+### Get markers 
+
+### Add markers
+
+```{r}
+
+# incoming_markers = 
+# compartment = 
+# incoming_source = 
+# 
+# MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+```
+
+
+# Unions into ancestor compartment
+
+## Endocrine  
+
+```{r}
+union_endocrine = MarkerDB[MarkerDB$ancestor_compartment %in% c("endocrine"),]
+
+for(i in 1:dim(union_endocrine)[1]){
+
+    incoming_markers = union_endocrine[i,]$gene
+    compartment = "endocrine"
+    for(source in strsplit(union_endocrine[i,]$source," - ")[[1]] ){ #if several sources, add gene with one source at the time
+      incoming_source = source
+    
+      MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+    }
+}
+
+```
+
+## Macropahes
+
+```{r}
+union_macrophages = MarkerDB[MarkerDB$ancestor_compartment %in% c("macrophages"),]
+
+for(i in 1:dim(union_macrophages)[1]){
+
+    incoming_markers = union_macrophages[i,]$gene
+    compartment = "macrophages"
+    for(source in strsplit(union_macrophages[i,]$source," - ")[[1]] ){ #if several sources, add gene with one source at the time
+      incoming_source = source
+    
+      MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+    }
+}
+```
+
+
+## Fibroblasts 
+
+```{r}
+union_fibroblasts_stellates = MarkerDB[MarkerDB$ancestor_compartment %in% c("fibroblasts_stellates"),]
+
+for(i in 1:dim(union_fibroblasts_stellates)[1]){
+
+    incoming_markers = union_fibroblasts_stellates[i,]$gene
+    compartment = "fibroblasts_stellates"
+    for(source in strsplit(union_fibroblasts_stellates[i,]$source," - ")[[1]] ){ #if several sources, add gene with one source at the time
+      incoming_source = source
+    
+      MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+    }
+}
+```
+
+
+## Immune
+```{r}
+union_immune = MarkerDB[MarkerDB$ancestor_compartment %in% c("immune"),]
+
+for(i in 1:dim(union_immune)[1]){
+
+    incoming_markers = union_immune[i,]$gene
+    compartment = "immune"
+    for(source in strsplit(union_immune[i,]$source," - ")[[1]] ){ #if several sources, add gene with one source at the time
+      incoming_source = source
+    
+      MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+
+    }
+
+}
+
+```
+
+## Liver Epithelium
+
+```{r}
+union_liver_epithelium = MarkerDB[MarkerDB$ancestor_compartment %in% c("liver_epithelium"),]
+
+for(i in 1:dim(union_liver_epithelium)[1]){
+
+    incoming_markers = union_liver_epithelium[i,]$gene
+    compartment = "liver_epithelium"
+    for(source in strsplit(union_liver_epithelium[i,]$source," - ")[[1]] ){ #if several sources, add gene with one source at the time
+      incoming_source = source
+    
+      MarkerDB = add_genes(MarkerDB,incoming_markers,compartment,incoming_source)
+    }
+}
+```
+
+
+# Validation Cancer markers
+
+We validate our cancer markers by keeping only markers that were cited in at least 2 papers.
+
+```{r}
+source_counts = sapply(strsplit(MarkerDB$source, " - "), length)
+
+MarkerDB = MarkerDB[!(MarkerDB$compartment %in% c("basal", "classic") & source_counts == 1), ]
+
+```
+
+
+# Clean up & remove duplicates
+
+```{r}
+print("Dim MarkerDB BEFORE HGNC approuved filter")
+dim(MarkerDB)
+MarkerDB = MarkerDB[!duplicated(MarkerDB), ]
+```
+
+
+=> or just do a check with the hugo data base are remove everything that doesn't fit 
+
+
+Check if gene are HGNC approuved
+
+```{r}
+library(HGNChelper)
+library(DT)
+
+checked_genes = checkGeneSymbols(MarkerDB$gene)
+# print(checked_genes)
+datatable(checked_genes[checked_genes$Approved == FALSE,])
+
+checked_genes = checked_genes[checked_genes$Approved == TRUE,]
+
+
+MarkerDB = MarkerDB[MarkerDB$gene %in% checked_genes$x,]
+
+print("Dim MarkerDB AFTER HGNC approuved filter")
+dim(MarkerDB)
+
+```
+
+
+
+# Remarks
+
+Bailey P, Nature(2016) - https://doi.org/10.1038/nature16965 - will not be used for markers as the subtypes (squamous, progenitor, immunogenic, adex) division does not fit our categories basal and classic. 
+
+Our understanding is that there is a possibility that iCAF and PSCs_IA might be the same population, same for myCAF and PSCs_A. As the signature found in the paper (respectively "Elyada E, Cancer Discov (2019)" and "Baron M, Cell Sys (2016)") have no intersection we are for now keeping it as two separated compartment. 
+
+
+Markers for fibroblasts 
+
+# Save MarkerDB 
+```{r}
+
+tapply(MarkerDB$gene, MarkerDB$compartment, function(x) length(unique(x)))
+
+write.csv(MarkerDB,"/home/lamothlu/projects/pancreas_deconv_data/results/20260206/marker_list/MarkerDB.csv")
+
+```
+

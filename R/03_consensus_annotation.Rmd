@@ -1,0 +1,2218 @@
+---
+title: "03_consensus_annotation"
+author: "Lucie Lamothe"
+date: "2025-06-11"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    code_folding: hide
+params:
+  params_json: ""
+  output_dir: ""
+  tissue_list: ""
+  base_path: ""
+  cell_type_hierarchy: ""
+
+---
+
+# Goals 
+
+From the 02 annotations script the generated 5 cell type labelling we are creating a consensus annotation. This consensus annotation will be associated with several metadata e.g. confidence score and ancestry confirmation (method contributing to the confidense level of the consensus annotation).
+
+This consensus annotation is refined into fine annotation (blue fill) and coarse annotation (pink border).
+
+
+![](/home/lamothlu/projects/pancreas_deconv_data/results/20260206/supp/cell_type_organigram.png)
+
+For each annotation method a final annotation is present. For each cell is corresponds to the "deepest" (in the annotation cell type tree) annotation available. It is Eg is for a given cell there is no annotation for level4, we look at level 3 and so on until we find an annotation or fill NA. 
+
+
+```{r}
+cat("This script concerns tissues ", paste(params$tissue_list, collapse = ", "), "\n")
+```
+# Libraires
+```{r}
+suppressWarnings(library(ggplot2))
+suppressWarnings(library(dplyr))
+suppressWarnings(library(jsonlite))
+suppressWarnings(library(ggupset))
+
+
+```
+
+# Functions 
+
+
+```{r}
+# base_path = "~/projects/pancreas_deconv_data/results/20260206"
+
+base_path = params$base_path
+```
+
+
+## colors 
+
+```{r}
+source(paste0(base_path,"/R_code/cell_type_colors.R"))
+
+```
+
+
+
+```{r}
+quality_type_colors = c(
+  "5_full_consensus" = "#F54927",
+  "4_full_consensus" = "#F58027",
+  "3_full_consensus" = "#F5B727",
+  "2_partial_consensus" = "#D3F527",
+  "1_partial_consensus" = "#87F527",
+  "level4_ancestry_consensus" = "#27F5E0",
+  "level3_ancestry_consensus" = "#27C2F5",
+  "level2_ancestry_consensus" = "#273CF5",
+  "level1_ancestry_consensus" = "#5727F5"
+)
+
+
+ancestry_colors =  c(
+  "5" = "#F54927",
+  "4" = "#F5B727",
+  "3" = "#D3F527",
+  "2" = "#27F5E0",
+  "1" = "#273CF5"
+)
+
+
+consensus_type_colors =  c(
+  "full_consensus" = "#F54927",
+  "partial_consensus" = "#F5B727",
+  "ancestry_consensus" = "#87F527"
+)
+
+
+consensus_score_colors = c(
+  "3.5" = "#F54927",
+  "3.4" = "#F58027",
+  "3.3" = "#F5B727",
+  "2.5" = "#D3F527",
+  "2.4" = "#87F527",
+  "2.3" = "#0AF741",
+  "1.5" = "#27C2F5",
+  "1.4" = "#273CF5",
+  "1.3" = "#5727F5"
+)
+
+
+high_contrast_25 <- c(
+  "#E69F00", "#56B4E9", "#009E73", "#F0E442", 
+  "#0072B2", "#D55E00", "#CC79A7", "#999999",
+  "#A52A2A", "#00008B", "#2E8B57", "#FF1493", 
+  "#4B0082", "#FF8C00", "#7FFFD4", "#8B4513",
+  "#DC143C", "#006400", "#483D8B", "#B8860B", 
+  "#008B8B", "#C71585", "#32CD32", "#FF4500",
+  "#6A5ACD" 
+)
+```
+
+## desired order 
+
+```{r}
+desired_order_ct = c("epithelium", "ductal" ,"acinar", "basal","basal_type_a", "basal_type_b", "classic", "classic_type_a", "classic_type_b", "endocrine", "endocrine_alpha", "endocrine_beta", "endocrine_delta", "endocrine_gamma", 
+                   
+                   "stroma","fibroblasts_stellates","apCAF", "myCAF", "iCAF", "PSCs_A", "PSCs_IA", "PSCs_Q", "endothelium", "immune","b_cells", "t_cells", "dendritic_cells", "monocytes", "macrophages","neutrophils","mast_cells","NK",
+
+                  "moMAC", "trMAC", "m1_macrophages", "m2_macrophages", "pi_TAM", "pt_TAM",
+                   
+                    "schwann", 
+                   
+                    "liver_kupffer",  "liver_lsecs", "liver_stellate","liver_epithelium", "liver_hepatocytes", "liver_cholangiocytes")
+
+
+desired_order_quality = c("5_full_consensus", "4_full_consensus", "3_full_consensus", 
+"2_partial_consensus","1_partial_consensus",
+"level4_ancestry_consensus","level3_ancestry_consensus","level2_ancestry_consensus","level1_ancestry_consensus")
+
+
+desired_order_ancestry = c("5","4","3","2","1")
+
+desired_order_type = c(  "full_consensus","partial_consensus","ancestry_consensus")
+
+desired_order_score = c("3.5", "3.4", "3.3", "2.5", "2.4", "2.3", "1.5", "1.4", "1.3")
+```
+
+## safe read csv 
+
+```{r}
+#check if md file are empty from previous snakemake step
+safe_read_csv = function(f) {
+  if (file.info(f)$size > 5) {
+    read.csv(f, row.names = 1)
+  } else {
+    NULL
+  }
+}
+```
+
+## clean md list 
+if there is not md for a given dataset, still write and output file and supp from list 
+
+```{r}
+clean_md_list = function(md_list, ds_ids){
+  names(md_list) = ds_ids
+  
+  # Remove NULL entries
+  clean_md_list = list()
+  
+  for (ds_id in names(md_list)) {
+    md = md_list[[ds_id]]
+    if (is.null(md)) {
+      write.csv(data.frame(), paste0(output_dir, "/03_consensus_annot_md_", ds_id, "_", paste(tissue_list, collapse = "_"), ".csv"))
+    } else {
+      clean_md_list[[ds_id]] = md
+    }
+  }
+  
+  md_list = clean_md_list
+  
+  return(md_list)
+}
+
+
+```
+
+
+
+# Fine & corase cell types 
+
+```{r}
+  fine_cell_types = c(  "ductal" ,"acinar", "basal_type_a", "basal_type_b", "classic_type_a", "classic_type_b", "endocrine_alpha", "endocrine_beta", "endocrine_delta", "endocrine_gamma", 
+  "apCAF", "myCAF", "iCAF", "PSCs_A", "PSCs_IA", "PSCs_Q",  "endothelium","b_cells", "t_cells", "dendritic_cells", "monocytes", "neutrophils","mast_cells","NK","moMAC", "trMAC", "m1_macrophages", "m2_macrophages", "pi_TAM", "pt_TAM",
+  "schwann")
+
+  
+  coarse_cell_types = c(  "ductal" ,"acinar", "basal", "classic", "endocrine_alpha", "endocrine_beta", "endocrine_delta", "endocrine_gamma", 
+  "apCAF", "myCAF", "iCAF", "PSCs_A", "PSCs_IA", "PSCs_Q",  "endothelium","b_cells", "t_cells", "dendritic_cells", "monocytes", "macrophages","neutrophils","mast_cells","NK",
+  "schwann")
+  
+  # somme cell types need to be "brought up a level" for coarse annotation
+  to_bring_up = c("basal_type_a", "basal_type_b", "classic_type_a", "classic_type_b","moMAC", "trMAC", "m1_macrophages", "m2_macrophages", "pi_TAM", "pt_TAM")
+  
+```
+
+
+
+## Fine annot
+
+```{r}
+add_fine_annot = function (md, md_annot_name, annot_type, cell_types) {
+  
+  
+  fine_annot = ifelse(md[,md_annot_name] %in% cell_types,
+    md[,md_annot_name],
+    NA_character_
+    )
+  
+  new_md_name = paste0("fine_",annot_type,"_annotation")
+  
+  md[[new_md_name]] = fine_annot
+  
+  return(md)
+}
+```
+
+## Coarse annot 
+
+```{r}
+add_coarse_annot = function (md, md_annot_name,annot_type, cell_types) {
+  
+  level_up = ifelse(md[[md_annot_name]] %in% to_bring_up,
+    cell_type_hierarchy$ancestor_compartment[match(md[[md_annot_name]], cell_type_hierarchy$compartment)],
+    md[[md_annot_name]]
+  )
+  
+  coarse_annot = ifelse(level_up %in% cell_types,
+    level_up,
+    NA_character_
+    )
+  
+  new_md_name = paste0("coarse_",annot_type,"_annotation")
+  
+  md[[new_md_name]] = coarse_annot
+  
+  return(md)
+}
+```
+
+## Generate consensus
+    
+```
+> cell_type_hierarchy
+
+level  ancestor_compartment           compartment
+--------------------------------------------------
+level0                  root                  root
+level1                  root            epithelium
+level1                  root                stroma
+level2            epithelium               classic
+level2            epithelium                 basal
+level4             endocrine       endocrine_alpha
+level4             endocrine        endocrine_beta
+level4             endocrine       endocrine_delta
+level4             endocrine       endocrine_gamma
+level4            epithelium                ductal
+level4            epithelium                acinar
+level4 fibroblasts_stellates                PSCs_A
+level4 fibroblasts_stellates               PSCs_IA
+level4 fibroblasts_stellates                PSCs_Q
+level4                  root               schwann
+level4 fibroblasts_stellates                  iCAF
+level4 fibroblasts_stellates                 myCAF
+level4                immune               t_cells
+level4                immune               b_cells
+level4                immune           macrophages
+level4                immune       dendritic_cells
+level4                immune             monocytes
+level3	              immune	         neutrophils
+level3	              immune	          mast_cells
+level3	              immune	                  NK
+level2                stroma fibroblasts_stellates
+level4                stroma           endothelium
+level4 fibroblasts_stellates                 apCAF
+level2            epithelium             endocrine
+level2                stroma                immune
+level4           macrophages                 moMAC
+level4           macrophages                 trMAC
+level4           macrophages        m1_macrophages
+level4           macrophages        m2_macrophages
+level4               classic        classic_type_a
+level4               classic        classic_type_b
+level4                 basal          basal_type_a
+level4                 basal          basal_type_b
+level4           macrophages                pi_TAM
+level4           macrophages                pt_TAM
+
+```
+
+- consensus_type in "full_consensus", "partial_consensus", "ancestry_consensus"
+
+"full_consensus": more than 3 annotations exactly agree
+"partial_consensus": other annotation are in the ancestry path of the most lowest annotation
+"ancestry_consensus": 2 most lowest annotation and same level, consensus to last common ancestor 
+"no_consensus"
+
+- consensus_quality in 
+"3_full_consensus", "4_full_consensus", "5_full_consensus", 
+"1_partial_consensus","2_partial_consensus"
+"level1_ancestry_consensus","level2_ancestry_consensus","level3_ancestry_consensus", "level4_ancestry_consensus"
+
+- consensus_annot in any cell type 
+- consensus_methods in methods used for this consensus ()
+- ancestry_confirmation in 3 to 5, number of methods in consensus_methods + method in ancestry path of consensus
+- consensus score in 3.5, 3.4, 3.3, 2.5, 2.4, 2.3, 1.5, 1.4, 1.3? First num is 3 if full_consensus, 2 if partial consensus and 1 if ancestry consensus. Second num is ancestry confirmation 
+
+Exception for Dutal & cancer (basal + classic cell types). If the potential consensus annotation is cancer then ductal is added to their ancestry path. It can help a data get annotated in case of partial consensus. 
+
+
+### Ancestry path 
+
+```{r}
+get_ancestry_path = function(compartment, cell_type_hierarchy) {
+  path = compartment
+  current = compartment
+  
+  while (TRUE) {
+    parent_row = cell_type_hierarchy[cell_type_hierarchy$compartment == current, ]
+    
+    if (parent_row$ancestor_compartment == "root") {
+      break
+    }
+    current = parent_row$ancestor_compartment
+    path = c(current, path)
+  }
+   path = c("root",path)
+  return(path)
+}
+
+get_last_common_ancestor = function(annots){ 
+  
+  ancestries = lapply(annots, function(a) {
+    get_ancestry_path(a, cell_type_hierarchy)
+  })
+  common = Reduce(intersect, ancestries)
+  lca = tail(common, 1)
+  return(lca)
+}
+
+```
+
+### Add consensus
+
+```{r}
+
+add_consensus_annot = function(md, methods, cell_type_hierarchy) {
+  
+  # consensus is generated sequently for each cell (each row of the md df)
+  consensus_md = lapply(split(md, seq_len(nrow(md))), function(cell_md) {
+  
+  #store final annotation in a vector named with the method actual name (for metadata)
+  final_annot = sapply(methods, function(m) cell_md[, paste0("final_", m, "_annotation")])
+  
+  # remove NA annotation 
+  final_annot = final_annot[!is.na(final_annot) ]
+  
+  consensus_type = NA_character_
+  consensus_quality = NA_character_
+  consensus_annot = NA_character_
+  consensus_methods= NA_character_
+  ancestry_confirmation = NA_character_
+  consensus_score = NA_character_
+  
+  table_final_annot = table(final_annot)
+  table_final_annot
+  level_final_annot = cell_type_hierarchy$level[
+    match(names(table_final_annot), cell_type_hierarchy$compartment)
+  ]
+  names(level_final_annot) = names(table_final_annot)
+  lowest_annot = names(level_final_annot)[level_final_annot == max(level_final_annot)]
+  table_lowest_annot = table_final_annot[names(table_final_annot) %in% lowest_annot]
+  most_lowest_annot = names(table_lowest_annot)[table_lowest_annot == max(table_lowest_annot)]
+  
+  
+  # full consensus 
+  if (length(most_lowest_annot) ==1 & any(table_final_annot[most_lowest_annot] > 2) ){
+    consensus_type = "full_consensus" 
+    consensus_quality = paste0(table_final_annot[most_lowest_annot],"_full_consensus")
+    consensus_annot = most_lowest_annot
+    consensus_methods = names(final_annot[final_annot == consensus_annot])
+    
+    # ancestry confirmation
+    ancestry_path = get_ancestry_path(consensus_annot,cell_type_hierarchy) 
+    ancestry_confirmation = sum(final_annot %in% ancestry_path)
+    #END
+    }
+    
+  
+  
+  # ancestor consensus 2 diff annot same level 
+  if(length(most_lowest_annot) == 2 
+     ){
+    table_most_lowest_annot = table_final_annot[names(table_final_annot) %in% most_lowest_annot]
+    
+    if (sum(table_most_lowest_annot) == 2){ # if it is only a tie between 2 methods, if no confirmation by common ancestor, not consensus 
+      consensus_type = "ancestry_consensus" 
+      lca = get_last_common_ancestor(most_lowest_annot)
+      consensus_quality = paste0( max(level_final_annot),"_ancestry_consensus")
+      consensus_annot = lca
+      consensus_methods = names(final_annot[final_annot %in% most_lowest_annot])
+      ancestry_path = get_ancestry_path(consensus_annot,cell_type_hierarchy) 
+      if (sum(final_annot %in% ancestry_path) > 0){
+        # ancestry confirmation
+        ancestry_confirmation = sum(table_most_lowest_annot)+sum(final_annot %in% ancestry_path) # nb of annotation in the tie + the confirmation by ancestries     
+      } else {
+        consensus_type = NA_character_
+        consensus_quality = NA_character_
+        consensus_annot = NA_character_
+        consensus_methods= NA_character_
+        ancestry_confirmation = NA_character_
+      }
+    }
+    if (sum(table_most_lowest_annot) == 4){
+    consensus_type = "ancestry_consensus" 
+    lca = get_last_common_ancestor(most_lowest_annot)
+    consensus_quality = paste0( max(level_final_annot),"_ancestry_consensus")
+    consensus_annot = lca
+    consensus_methods = names(final_annot[final_annot %in% most_lowest_annot])
+    # ancestry confirmation
+    ancestry_path = get_ancestry_path(consensus_annot,cell_type_hierarchy) 
+    ancestry_confirmation = sum(table_most_lowest_annot)+sum(final_annot %in% ancestry_path) # nb of annotation in the tie + the confirmation by ancestries     
+    }
+    #END
+  }
+  
+  # partial consensus 
+  
+  if (length(most_lowest_annot) ==1 & any(table_final_annot[most_lowest_annot] <= 2) ){
+    ancestry_path = get_ancestry_path(most_lowest_annot,cell_type_hierarchy) 
+    sum_in_ancestry_path = sum(final_annot %in% ancestry_path)
+    if(sum_in_ancestry_path > 2){
+      consensus_type = "partial_consensus" 
+      consensus_quality = paste0(table_final_annot[most_lowest_annot],"_partial_consensus")
+      consensus_annot = most_lowest_annot
+      consensus_methods =  names(final_annot[final_annot %in% most_lowest_annot])
+      # ancestry confirmation
+      ancestry_confirmation = sum(final_annot %in% ancestry_path)
+      #END
+    }}
+  
+  if (!is.na(consensus_type)){
+    if(consensus_type == "full_consensus"){consensus_score = 3} 
+    if(consensus_type == "partial_consensus"){consensus_score = 2} 
+    if(consensus_type == "ancestry_consensus"){consensus_score = 1} 
+    consensus_score = paste0(consensus_score,".",ancestry_confirmation)
+  }
+  consensus_md = c(consensus_type = consensus_type, consensus_quality = consensus_quality, consensus_annot = consensus_annot, consensus_methods = paste(consensus_methods, collapse = ";"), ancestry_confirmation = ancestry_confirmation, consensus_score = consensus_score)
+      return(consensus_md)
+  
+  })
+    consensus_df = do.call(rbind, lapply(consensus_md, function(x) {
+      as.data.frame(as.list(x), stringsAsFactors = FALSE)        }))
+    md = cbind(md,consensus_df)
+    return(md)
+}
+
+```
+
+## Plot method contribution 
+
+=> plot how many time sctype in the consensus annot because of partial consensus 
+and how many like that have NA fgsea 
+
+a lot of 2 partial consensus it seems! 
+
+maybe could plot a contengency table of the most likely combinaitions. 
+
+```{r}
+plot_consensus_md = function(md, md_to_plot, ds_colors){
+  
+  # colors for ds 
+  ds_id = unique(md$ds_id)
+  ds_color = ds_colors[ds_id]
+    
+    md_counts = md %>% 
+      count(.data[[md_to_plot]])
+    
+    pct_NA = round(md_counts[is.na(md_counts[[md_to_plot]]),]$n / sum(md_counts$n)*100, digits = 2)
+    
+      # ggplot(md_counts, aes(x = .data[[col]], y = n)) +
+      plot = ggplot(md_counts, aes(x = .data[[md_to_plot]], y = n)) +
+        geom_col(fill = ds_color) +
+        geom_text(aes(label = n), vjust = -0.5) +     # value on top of each bar
+        # labs(title = paste("Value counts for", col, "\n(ds_id:", ds_id, ")"),
+        labs(title = paste("Value counts for", md_to_plot, "\n(ds_id:", ds_id, ") - NA: ",pct_NA,"%"),
+             x = md_to_plot,
+             y = "Count") +
+        theme_minimal() +
+        theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  return(plot)
+}
+```
+
+
+```{r}
+plot_consensus_score_cumulative = function(md, md_to_plot = "consensus_score", ds_colors){
+  
+  # colors for ds 
+  ds_id = unique(md$ds_id)
+  ds_color = ds_colors[ds_id]
+    
+    md_counts = md %>% 
+      count(.data[[md_to_plot]])
+    md_counts = md_counts[!is.na(md_counts$consensus_score),]
+    md_counts$n_cumulative = rev(cumsum(rev(md_counts$n)))
+    
+      # ggplot(md_counts, aes(x = .data[[col]], y = n)) +
+      plot = ggplot(md_counts, aes(x = .data[[md_to_plot]], y = n_cumulative)) +
+        geom_col(fill = ds_color) +
+        geom_text(aes(label = n), vjust = -0.5) +     # value on top of each bar
+        # labs(title = paste("Value counts for", col, "\n(ds_id:", ds_id, ")"),
+        labs(title = paste("Value counts for", md_to_plot, "\n(ds_id:", ds_id, ") "),
+             x = md_to_plot,
+             y = "Count cumulative") +
+        theme_minimal() +
+        theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  return(plot)
+}
+```
+
+
+```{r}
+plot_unique_consensus_method = function(md, ds_colors){
+
+  
+  # colors for ds 
+  ds_id = unique(md$ds_id)
+  ds_color = ds_colors[ds_id]
+    
+  
+  method_list = strsplit(md$consensus_methods, ";")
+  all_methods = unlist(method_list)
+  all_methods = all_methods[!is.na(all_methods) & all_methods != "NA"]
+  method_table = table(all_methods)
+
+  # Convert to data.frame for ggplot
+  method_counts = as.data.frame(method_table)
+  colnames(method_counts) = c("method", "n")
+  
+  # Plot
+  plot = ggplot(method_counts, aes(x = reorder(method, n), y = n)) +
+    geom_col(fill = ds_color) +
+    geom_text(aes(label = n), vjust = -0.5) +
+    theme_minimal() +
+    labs(
+      title = paste("Value counts for consensus methods\n(ds_id:", ds_id, ")"),
+      x = "Method",
+      y = "Count"
+    ) +
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  
+  return(plot)
+}
+```
+
+```{r}
+
+plot_unique_consensus_method_pool = function(md){
+
+  method_list = strsplit(md$consensus_methods, ";")
+  all_methods = unlist(method_list)
+  all_methods = all_methods[!is.na(all_methods) & all_methods != "NA"]
+  method_table = table(all_methods)
+
+  # Convert to data.frame for ggplot
+  method_counts = as.data.frame(method_table)
+  colnames(method_counts) = c("method", "n")
+  
+  # Plot
+ plot = ggplot(method_counts, aes(x = reorder(method, n), y = n)) +
+    geom_col(fill = "purple") +
+    geom_text(aes(label = n), vjust = -0.5) +
+    theme_minimal() +
+    labs(
+      title = paste("Value counts usage per consensus methods"),
+      x = "Method",
+      y = "Count"
+    ) +
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  
+ return(plot)
+}
+
+```
+
+
+## Bar plot
+
+```{r}
+bar_plot = function(annot_df, md_to_plot, ds_id, desired_order_ct){
+  
+  annot_df_clean = annot_df[!is.na(annot_df[[md_to_plot]]),]  # remove NAs
+  
+  annot_df_clean[[md_to_plot]] = factor(annot_df_clean[[md_to_plot]], levels = desired_order_ct)
+  
+  total_counts = as.data.frame(table(annot_df_clean[[md_to_plot]]))
+  colnames(total_counts) = c(md_to_plot, "total")
+  
+  total_counts[[md_to_plot]] = factor(total_counts[[md_to_plot]], levels = desired_order_ct)
+
+  plot = ggplot(annot_df_clean, aes_string(x = md_to_plot, fill = md_to_plot)) +
+    geom_bar(position = "stack") +
+    coord_flip() +  
+    scale_fill_manual(values = cell_type_colors) +
+    geom_text(
+      data = subset(total_counts, total > 0), 
+      aes_string(x = md_to_plot, y = "total + 5", label = "total"),
+      position = position_identity(),
+      hjust = 0,
+      inherit.aes = FALSE,
+      size = 3
+    ) +
+    labs(
+      title = paste(md_to_plot, ds_id),
+      x = md_to_plot,
+      y = "Nombre d'occurrences",
+      fill = md_to_plot
+    ) +
+    theme_minimal()
+
+  return(plot)
+}
+
+```
+
+## Bar plot all ct 
+
+```{r}
+bar_plot_all = function(annot_df, md_to_plot, ds_id, cell_types, desired_order_ct){
+  
+  annot_df_clean = annot_df[!is.na(annot_df[[md_to_plot]]),]  # remove NAs
+  
+  annot_df_clean[[md_to_plot]] = factor(annot_df_clean[[md_to_plot]], levels = desired_order_ct)
+  
+    
+  total_counts = as.data.frame(table(annot_df_clean[[md_to_plot]]))
+  colnames(total_counts) = c(md_to_plot, "total")
+
+  total_counts[[md_to_plot]] = factor(total_counts[[md_to_plot]], levels = desired_order_ct)
+
+   missing_levels = setdiff(cell_types, unique(annot_df_clean[[md_to_plot]]))
+  
+  #create empty bar for missing cell types
+  if(length(missing_levels) > 0){
+    filler_df = data.frame(
+      ds_id = factor(rep(NA, length(missing_levels)), levels = unique(annot_df$ds_id)),
+      stringsAsFactors = FALSE
+    )
+    filler_df[[md_to_plot]] = factor(missing_levels, levels = cell_types)
+    
+    annot_df_clean = rbind(annot_df_clean[, c("ds_id", md_to_plot)], filler_df)
+  }
+
+   
+  plot = ggplot(annot_df_clean, aes_string(x = md_to_plot, fill = md_to_plot)) +
+    geom_bar(position = "stack") +
+    coord_flip() +  
+    scale_fill_manual(values = cell_type_colors) +
+    geom_text(
+      data = subset(total_counts, total > 0), 
+      aes_string(x = md_to_plot, y = "total + 5", label = "total"),
+      position = position_identity(),
+      hjust = 0,
+      inherit.aes = FALSE,
+      size = 3
+    ) +
+    labs(
+      title = paste(md_to_plot, ds_id),
+      x = md_to_plot,
+      y = "Nombre d'occurrences",
+      fill = md_to_plot
+    ) +
+    theme_minimal()+
+    theme(legend.position = "none")
+
+  return(plot)
+}
+```
+
+## Stack bar plot ct
+
+```{r}
+stack_bar_plot_pool_ct = function(annot_df,  md_to_plot, desired_order_ct, ds_colors){
+  
+  annot_df_clean = annot_df[!is.na(annot_df[[md_to_plot]]),] # plot without NAs
+  
+  annot_df_clean[[md_to_plot]] = factor(annot_df_clean[[md_to_plot]], levels = desired_order_ct)
+  
+  total_counts = as.data.frame(table(annot_df_clean[[md_to_plot]]))
+  colnames(total_counts) = c(md_to_plot, "total")
+
+  total_counts[[md_to_plot]] = factor(total_counts[[md_to_plot]], levels = desired_order_ct)
+   
+  plot = ggplot(annot_df_clean, aes_string(x = md_to_plot, fill = "ds_id")) +
+    geom_bar(position = "stack") +
+    scale_fill_manual(values = ds_colors) +
+    coord_flip() +  
+    geom_text(
+      data = subset(total_counts, total > 0), 
+      aes_string(x = md_to_plot, y = "total + 5", label = "total"),
+      position = position_identity(),
+      hjust = 0,
+      inherit.aes = FALSE,
+      size = 3
+    ) +
+    labs(
+      x = md_to_plot,
+      y = "Nombre d'occurrences",
+      fill = "ds_id"
+    ) +
+    theme_minimal()
+
+  return(plot)
+}
+```
+
+## Stack bar plot all ct 
+
+same function but with all cell types even if not presents 
+
+```{r}
+stack_bar_plot_pool_ct_all = function(annot_df, md_to_plot, cell_types, desired_order_ct, ds_colors){
+  
+  annot_df_clean = annot_df[!is.na(annot_df[[md_to_plot]]), ]
+  
+  annot_df_clean[[md_to_plot]] = factor(annot_df_clean[[md_to_plot]], levels = desired_order_ct)
+  
+  total_counts = as.data.frame(table(annot_df_clean[[md_to_plot]]))
+  colnames(total_counts) = c(md_to_plot, "total")
+
+  total_counts[[md_to_plot]] = factor(total_counts[[md_to_plot]], levels = desired_order_ct)
+  
+  missing_levels = setdiff(cell_types, unique(annot_df_clean[[md_to_plot]]))
+  
+  #create empty bar for missing cell types
+  if(length(missing_levels) > 0){
+    filler_df = data.frame(
+      ds_id = factor(rep(NA, length(missing_levels)), levels = unique(annot_df$ds_id)),
+      stringsAsFactors = FALSE
+    )
+    filler_df[[md_to_plot]] = factor(missing_levels, levels = cell_types)
+    
+    annot_df_clean = rbind(annot_df_clean[, c("ds_id", md_to_plot)], filler_df)
+  }
+  
+
+  plot = ggplot(annot_df_clean, aes_string(x = md_to_plot, fill = "ds_id")) +
+    geom_bar(position = "stack", na.rm = TRUE) +
+    scale_fill_manual(values = ds_colors) +
+    coord_flip() +
+    geom_text(
+      data = subset(total_counts, total > 0), 
+      aes_string(x = md_to_plot, y = "total + 5", label = "total"),
+      position = position_identity(),
+      hjust = 0,
+      inherit.aes = FALSE,
+      size = 3
+    ) +
+    labs(
+      x = md_to_plot,
+      y = "Nombre d'occurrences",
+      fill = "ds_id"
+    ) +
+    theme_minimal()
+
+  return(plot)
+}
+
+
+```
+
+## Contentgency table new vs published annot
+
+```{r}
+contengency = function (consensus_md_list, annot_to_compare){
+  plots = list()
+    for (ds_id in names(consensus_md_list)){
+      md = consensus_md_list[[ds_id]]
+      annotation_tab = data.frame(pub = md$published_annotation, annot= md[[annot_to_compare]])
+
+        if(  length(levels(as.factor(annotation_tab$pub))) > 1 &&
+  !is.na(levels(as.factor(annotation_tab$pub))[1]) &&
+  !is.na(levels(as.factor(as.character(annotation_tab$annot)))[1])) { # test if published annotation available in metadata and if annotation to compare is not empty
+        
+          contingency_df = as.data.frame(table(annotation_tab))
+          contingency_df = contingency_df[contingency_df$Freq != 0,] # remove row with not contingency 
+          
+          # # plot without counts 
+          # ggplot(contingency_df, aes(x = pub, y = annot, fill = Freq)) +
+          #   geom_tile(color = "white") +
+          #     scale_fill_gradientn(colors = c("khaki","darkorange2", "red4")) +
+          #   labs(
+          #     x = "Published Cell Type Labels",
+          #     y = "Final annot Annotations",
+          #     title = "Comparison of Published vs annot Annotations",
+          #     fill = "Count"
+          #   ) +
+          #   theme_minimal() +
+          #   theme(
+          #     axis.text.x = element_text(angle = 45, hjust = 1),
+          #     panel.grid = element_blank()
+          #   )
+          
+          # plot with counts
+            plot = ggplot(contingency_df, aes(x = pub, y = annot, fill = Freq)) +
+            geom_tile(color = "white") +
+              geom_text(aes(label = Freq), size = 3) +
+              scale_fill_gradientn(colors = c("khaki","darkorange2", "red4")) +
+            labs(
+              x = "Published Cell Type Labels",
+              y = annot_to_compare,
+              title = paste0("Comparison of Published vs consensus Annotations - ", ds_id),
+              fill = "Count"
+            ) +
+            theme_minimal() +
+            theme(
+              axis.text.x = element_text(angle = 45, hjust = 1),
+              panel.grid = element_blank()
+            )
+            
+            plots[[ds_id]] = plot
+        
+        }
+    
+    }
+      return(plots)
+}
+
+```
+
+## Buble plot
+
+```{r}
+
+buble = function(annot_df, md_to_plot, desired_order_ct) {
+  
+  plot_data = annot_df %>%
+    filter(!is.na(.data[[md_to_plot]])) %>%
+    group_by(ds_id, .data[[md_to_plot]]) %>%
+    summarise(n = n(), .groups = "drop") %>%
+    group_by(.data[[md_to_plot]]) %>%
+    mutate(percent = 100 * n / sum(n)) %>%
+    ungroup()
+  
+  # Apply desired order
+  plot_data[[md_to_plot]] = factor(plot_data[[md_to_plot]], levels = desired_order_ct)
+  
+  ggplot(plot_data, aes(x = ds_id, y = .data[[md_to_plot]])) +
+    geom_point(aes(size = percent, color = n), alpha = 0.8) +
+    scale_color_gradientn(
+    colors = c("darkolivegreen4","gold2", "orange","orangered"),   
+    values = scales::rescale(c(0, 20, 50, 100))  
+    )+
+    theme_bw() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+    labs(
+      x = "Dataset",
+      y = md_to_plot,
+      size = "% contribution of dataset to cell type",
+      color = "# of cells"
+    )
+}
+
+
+```
+
+## Stack bar plot quality per ds 
+
+```{r}
+stack_bar_plot_pool_quality_ds = function(annot_df,  md_to_plot, desired_order_quality = NULL, ds_colors){
+  
+  annot_df_clean = annot_df[!is.na(annot_df[[md_to_plot]]),] # plot without NAs
+  annot_df_clean = annot_df_clean[annot_df_clean[[md_to_plot]] != "NA",] # plot without NAs character
+  
+  if (!is.null(desired_order_quality)){
+    annot_df_clean[[md_to_plot]] = factor(annot_df_clean[[md_to_plot]], levels = desired_order_quality)
+  }
+  
+  total_counts = as.data.frame(table(annot_df_clean[[md_to_plot]]))
+  colnames(total_counts) = c(md_to_plot, "total")
+  
+  if (!is.null(desired_order_quality)){
+  total_counts[[md_to_plot]] = factor(total_counts[[md_to_plot]], levels = desired_order_quality)
+  }
+  
+  plot = ggplot(annot_df_clean, aes_string(x = md_to_plot, fill = "ds_id")) +
+    geom_bar(position = "stack") +
+    scale_fill_manual(values = ds_colors) +
+    coord_flip() +  
+    geom_text(
+      data = subset(total_counts, total > 0), 
+      aes_string(x = md_to_plot, y = "total + 5", label = "total"),
+      position = position_identity(),
+      hjust = 0,
+      inherit.aes = FALSE,
+      size = 3
+    ) +
+    labs(
+      x = md_to_plot,
+      y = "Nombre d'occurrences",
+      fill = "ds_id"
+    ) +
+    theme_minimal()
+
+  return(plot)
+}
+```
+
+## Stack bar plot quality per ct 
+
+```{r}
+stack_bar_plot_pool_quality_ct = function(annot_df,  md_to_plot,consensus_to_plot, desired_order_ct, quality_type_colors = NULL ,desired_order_quality = NULL){
+  
+  annot_df_clean = annot_df[!is.na(annot_df[[consensus_to_plot]]),] # plot without NAs
+  
+  annot_df_clean[[consensus_to_plot]] = factor(annot_df_clean[[consensus_to_plot]], levels = desired_order_ct)
+  if (!is.null(desired_order_quality)){
+      annot_df_clean[[md_to_plot]] = factor(annot_df_clean[[md_to_plot]], levels = desired_order_quality)
+  }
+  
+  total_counts = as.data.frame(table(annot_df_clean[[consensus_to_plot]]))
+  colnames(total_counts) = c(consensus_to_plot, "total")
+
+  total_counts[[consensus_to_plot]] = factor(total_counts[[consensus_to_plot]], levels = desired_order_ct)
+   
+  plot = ggplot(annot_df_clean, aes_string(x = consensus_to_plot, fill = md_to_plot)) +
+    geom_bar(position = "stack") +
+    coord_flip() +  
+    geom_text(
+      data = subset(total_counts, total > 0), 
+      aes_string(x = consensus_to_plot, y = "total + 5", label = "total"),
+      position = position_identity(),
+      hjust = 0,
+      inherit.aes = FALSE,
+      size = 3
+    ) +
+    labs(
+      x = consensus_to_plot,
+      y = "Nombre d'occurrences",
+      fill = md_to_plot
+    ) +
+    theme_minimal()
+
+    if (!is.null(quality_type_colors)){
+      plot = plot + scale_fill_manual(values = quality_type_colors)
+  }
+
+  
+  return(plot)
+}
+```
+
+
+## Method annot per ds
+
+```{r}
+
+method_annot_per_ds = function(df , title){
+  
+  long_df <- do.call(rbind, lapply(methods, function(m) {
+    data.frame(
+      ds_id  = df$ds_id,
+      method = m,
+      pct    = df[[m]]
+    )
+  }))
+  
+  # keep ds_id order
+  long_df$ds_id  <- factor(long_df$ds_id,  levels =ds_ids)
+  long_df$method <- factor(long_df$method, levels = methods)
+  
+ plot =  ggplot(long_df, aes(x = method, y = ds_id, fill = pct)) +
+    geom_tile(color = "white") +
+    geom_text(aes(label = paste0(pct, "%")), size = 3) +
+    scale_fill_gradientn(
+      colors = c("cadetblue1", "cyan4","darkorange2", "red4"),
+      limits = c(0, 100),
+      name   = "Annotated (%)"
+    ) +
+    labs(
+      x     = "Annotation method",
+      y     = "Dataset",
+      title = title
+    ) +
+    theme_minimal() +
+    theme(
+      axis.text.x  = element_text(angle = 45, hjust = 1),
+      panel.grid   = element_blank()
+    )
+  
+  return(plot)
+}
+```
+
+
+# Datas
+
+
+```{r}
+
+# base_path = "~/projects/pancreas_deconv_data/results/20260206"
+# cell_type_hierarchy = read.csv("/home/lamothlu/projects/pancreas_deconv_data/results/20260206/supp/cell_type_hierarchy.csv")
+# 
+# 
+# tissue_list = c("pt","h","adj")
+# output_dir="/home/lamothlu/projects/pancreas_deconv_data/results/20260206/03_consensus_annotation_output"
+# 
+# 
+# method_1_files <- c(
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.1_fgsea_annot_md_peng_k_2019_pt_h_adj.csv",
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.1_fgsea_annot_md_werba_g_2023_pt_h_adj.csv",
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.1_fgsea_annot_md_steele_n_2020_pt_h_adj.csv",
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.1_fgsea_annot_md_zhang_s_2023_pt_h_adj.csv"
+# )
+# 
+# method_2_files <- c(
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.2_sctype_annot_md_peng_k_2019_pt_h_adj.csv",
+# "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.2_sctype_annot_md_werba_g_2023_pt_h_adj.csv",
+# "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.2_sctype_annot_md_steele_n_2020_pt_h_adj.csv",
+# "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.2_sctype_annot_md_zhang_s_2023_pt_h_adj.csv"
+# )
+# 
+# method_3_files <- c(
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.3_jasmine_annot_md_peng_k_2019_pt_h_adj.csv",
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.3_jasmine_annot_md_werba_g_2023_pt_h_adj.csv",
+#     "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.3_jasmine_annot_md_steele_n_2020_pt_h_adj.csv",
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.3_jasmine_annot_md_zhang_s_2023_pt_h_adj.csv"
+# )
+# 
+# method_4_files <- c(
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.4_scsorter_annot_md_peng_k_2019_pt_h_adj.csv",
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.4_scsorter_annot_md_werba_g_2023_pt_h_adj.csv",
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.4_scsorter_annot_md_steele_n_2020_pt_h_adj.csv",
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.4_scsorter_annot_md_zhang_s_2023_pt_h_adj.csv"
+# )
+# 
+# method_5_files <- c(
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.5_aucell_annot_md_peng_k_2019_pt_h_adj.csv",
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.5_aucell_annot_md_werba_g_2023_pt_h_adj.csv",
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.5_aucell_annot_md_steele_n_2020_pt_h_adj.csv",
+#   "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.5_aucell_annot_md_zhang_s_2023_pt_h_adj.csv"
+# )
+
+```
+
+```{r}
+
+cell_type_hierarchy = read.csv(params$cell_type_hierarchy)
+
+params_json = jsonlite::fromJSON(params$params_json)
+method_1_files = params_json$method_1_files
+method_2_files = params_json$method_2_files
+method_3_files = params_json$method_3_files
+method_4_files = params_json$method_4_files
+method_5_files = params_json$method_5_files
+
+output_dir=params$output_dir
+tissue_list=params$tissue_list
+
+# get ds_ids from file names of method 1 
+ds_ids = sub("^.*_annot_md_(.+?)_([a-z]+(?:_[a-z]+)*)\\.csv$", "\\1", basename(method_1_files))
+
+# set ds_id colors for script
+ds_colors <- high_contrast_25[(seq_along(ds_ids) - 1) %% length(high_contrast_25) + 1]
+names(ds_colors) <- ds_ids
+
+# get methods name from first file names 
+
+method_files_sample <- c(
+  method_1_files[1],
+  method_2_files[1],
+  method_3_files[1],
+  method_4_files[1],
+  method_5_files[1]
+)
+
+methods <- gsub(".*[0-9][._](.*?)_annot.*", "\\1", method_files_sample)
+
+#read and clean all files
+# if there is not md for a given dataset, still write and output file and supp from list 
+
+
+method_1_list = lapply(method_1_files, safe_read_csv)
+method_1_list = clean_md_list(method_1_list,ds_ids)
+
+method_2_list = lapply(method_2_files, safe_read_csv)
+method_2_list = clean_md_list(method_2_list, ds_ids)
+
+method_3_list = lapply(method_3_files, safe_read_csv)
+method_3_list = clean_md_list(method_3_list, ds_ids)
+
+method_4_list = lapply(method_4_files, safe_read_csv)
+method_4_list = clean_md_list(method_4_list, ds_ids)
+
+method_5_list = lapply(method_5_files, safe_read_csv)
+method_5_list = clean_md_list(method_5_list, ds_ids)
+
+
+```
+
+
+# Main
+
+
+## Combine annotations
+
+```{r}
+
+annotation_lists = list(
+  method_1  = method_1_list,
+  method_2 = method_2_list,
+  method_3 = method_3_list,
+  method_4 = method_4_list,
+  method_5 = method_5_list
+)
+
+combined_md_list = list() # will store one metadata df per dataset/ds_id 
+
+for (ds_id in ds_ids) {
+  
+  # keep md from method_1 and add the annotation col for the other methods
+  md_df = method_1_list[[ds_id]]
+  
+  #remove cluster info, specific to the method
+  cluster_col_idx = grep("^cluster_", colnames(md_df))
+  md_df = md_df[,-cluster_col_idx]
+  
+  # add to the md of method 1 the annotation cols of the other methods
+  
+  for (method in names(annotation_lists)[-1]) {
+  
+  ann_df = annotation_lists[[method]][[ds_id]]
+    
+  cols_to_keep = grep("^annot_", colnames(ann_df), value = TRUE)
+  final_annot = grep("^final_", colnames(ann_df), value = TRUE)
+  cols_to_keep = c(cols_to_keep,final_annot)
+  
+  add_df = ann_df[, cols_to_keep, drop = FALSE]
+  
+  md_df = cbind(md_df,add_df)
+  
+  }
+  
+  #add md_df of each dataset to the list
+  combined_md_list[[ds_id]] = md_df
+  
+}
+
+
+```
+
+
+
+### Method annotation per ds 
+
+```{r}
+annot_pct_table <- do.call(rbind, lapply(combined_md_list, function(df) {
+  sapply(methods, function(m) {
+    col <- paste0("final_", m, "_annotation")
+    round(sum(!is.na(df[[col]])) / nrow(df) * 100, 1)
+  })
+}))
+annot_pct_df <- as.data.frame(annot_pct_table)
+annot_pct_df$ds_id <- ds_ids
+
+method_annot_per_ds(annot_pct_df,"Annotation coverage per dataset and method - all level annot")
+
+```
+
+
+```{r}
+fine_annot_pct_table <- do.call(rbind, lapply(combined_md_list, function(df) {
+  sapply(methods, function(m) {
+    col <- paste0("final_", m, "_annotation")
+    round(sum(df[[col]] %in% fine_cell_types) / nrow(df) * 100, 1)
+  })
+}))
+fine_annot_pct_df <- as.data.frame(fine_annot_pct_table)
+fine_annot_pct_df$ds_id <- ds_ids
+
+method_annot_per_ds(fine_annot_pct_df, "Annotation coverage per dataset and method - fine annot")
+
+```
+
+## Add consensus annotations 
+
+```{r}
+
+consensus_md_list = lapply(names(combined_md_list), function(ds_id) {
+  print(ds_id)
+  md = combined_md_list[[ds_id]]
+  md = add_consensus_annot(md, methods, cell_type_hierarchy)
+  md = add_fine_annot(md, paste0("final_",methods[1],"_annotation"),methods[1], fine_cell_types)
+  md = add_fine_annot(md, paste0("final_",methods[2],"_annotation"),methods[2],fine_cell_types)
+  md = add_fine_annot(md, paste0("final_",methods[3],"_annotation"),methods[3],fine_cell_types)
+  md = add_fine_annot(md, paste0("final_",methods[4],"_annotation"),methods[4],fine_cell_types)
+  md = add_fine_annot(md, paste0("final_",methods[5],"_annotation"),methods[5],fine_cell_types)
+  md = add_fine_annot(md, "consensus_annot","consensus",fine_cell_types)
+  md = add_coarse_annot(md, paste0("final_",methods[1],"_annotation"),methods[1],coarse_cell_types)
+  md = add_coarse_annot(md, paste0("final_",methods[2],"_annotation"),methods[2],coarse_cell_types)
+  md = add_coarse_annot(md, paste0("final_",methods[3],"_annotation"),methods[3],coarse_cell_types)
+  md = add_coarse_annot(md, paste0("final_",methods[4],"_annotation"),methods[4],coarse_cell_types)
+  md = add_coarse_annot(md, paste0("final_",methods[5],"_annotation"),methods[5],coarse_cell_types)
+  md = add_coarse_annot(md, "consensus_annot","consensus",coarse_cell_types)
+  return(md)
+})
+
+names(consensus_md_list) = names(combined_md_list)
+
+```
+
+## Plot consensus per ds  {.tabset}
+
+### fine_consensus_annotation
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(bar_plot(md,"fine_consensus_annotation",ds_id, desired_order_ct))
+}
+
+```
+
+### coarse_consensus_annotation
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(bar_plot(md,"coarse_consensus_annotation",ds_id, desired_order_ct))
+}
+
+```
+
+
+### fine_consensus_annotation all ct
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(bar_plot_all(md,"fine_consensus_annotation",ds_id,fine_cell_types, desired_order_ct))
+}
+```
+
+### coarse_consensus_annotation all ct
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(bar_plot_all(md,"coarse_consensus_annotation",ds_id,fine_cell_types, desired_order_ct))
+}
+```
+
+## Plot consensus md {.tabset}
+
+  
+###  consensus_type
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(plot_consensus_md(md, "consensus_type", ds_colors))
+}
+```
+
+###  consensus_quality
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(plot_consensus_md(md, "consensus_quality", ds_colors))
+}
+```
+
+
+
+###  consensus_methods
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(plot_consensus_md(md, "consensus_methods", ds_colors))
+}
+```
+
+
+
+###  ancestry_confirmation
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(plot_consensus_md(md, "ancestry_confirmation", ds_colors))
+}
+```
+
+###  consensus_score
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(plot_consensus_md(md, "consensus_score", ds_colors))
+}
+```
+
+###  consensus_score cumulative
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(plot_consensus_score_cumulative(md, "consensus_score", ds_colors))
+}
+```
+
+
+###  final_method_1_annotation
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(plot_consensus_md(md, paste0("final_", methods[1], "_annotation"), ds_colors))
+}
+```
+
+
+
+###  final_method_2_annotation
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(plot_consensus_md(md,  paste0("final_", methods[2], "_annotation"), ds_colors))
+}
+```
+
+
+
+###  final_method_3_annotation
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(plot_consensus_md(md,  paste0("final_", methods[3], "_annotation"), ds_colors))
+}
+```
+
+
+###  final_method_4_annotation
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(plot_consensus_md(md,  paste0("final_", methods[4], "_annotation"), ds_colors))
+}
+```
+
+
+
+###  final_method_5_annotation
+
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(plot_consensus_md(md,  paste0("final_", methods[5], "_annotation"), ds_colors))
+}
+```
+
+###  Unique consensus method
+
+Plots each time a method contributed to the consensus annotation 
+
+```{r}
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  print(plot_unique_consensus_method(md, ds_colors))
+}
+
+```
+
+## Ds size
+
+```{r}
+ds_size = lapply(consensus_md_list, function(x) dim(x)[1])
+df = data.frame(
+  dataset = names(ds_size),
+  size = as.numeric(unlist(ds_size))
+)
+
+
+ggplot(df, aes(x = factor(dataset, levels = sort(unique(dataset))), y = size, fill = dataset)) +
+  geom_col(show.legend = FALSE) +
+  geom_col(fill = ds_colors) +
+ geom_text(aes(label = size), vjust = -0.5, size = 4) +
+  labs(
+    title = "Dataset Sizes",
+    x = "Dataset",
+    y = "Number of cells"
+  ) +
+  theme_minimal(base_size = 14) +
+  expand_limits(y = max(df$size) * 1.1) +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5),
+    axis.text.x = element_text(angle = 45, hjust = 1, face = "italic")  # rotate labels
+  )
+
+```
+
+
+## Stack bar annotated (fine consensus)
+
+```{r}
+ds_size = lapply(consensus_md_list, function(ds) dim(ds)[1])
+n_annotated = lapply(consensus_md_list, function(ds) {sum(!is.na(ds$fine_consensus_annotation))})
+df = data.frame(
+  dataset = names(ds_size),
+  size = as.numeric(unlist(ds_size)),
+  n_annotated = as.numeric(unlist(n_annotated))
+)
+
+df_long <- data.frame(
+  dataset = rep(df$dataset, 2),
+  annotation_status = rep(c("n_annotated", "n_unannotated"), each = nrow(df)),
+  count = c(df$n_annotated, df$size - df$n_annotated),
+  pct_annotated = rep(round(df$n_annotated / df$size * 100, 1), 2) 
+)
+df_long$annotation_status <- factor(df_long$annotation_status, 
+                                     levels = c("n_unannotated", "n_annotated"))
+
+
+ggplot(df_long, aes(x = factor(dataset, levels = sort(unique(dataset))),
+                    y = count,
+                    fill = interaction(annotation_status, dataset))) +
+  geom_col(show.legend = FALSE) +
+  geom_text(aes(x = factor(dataset, levels = sort(unique(dataset))), 
+                y = size,                                               
+                label = paste0(size, "\n(", pct_annotated, "%)")),
+            vjust = -0.5, size = 3.5,
+            inherit.aes = FALSE,
+            data = cbind(df, pct_annotated = round(df$n_annotated / df$size * 100, 1))) +
+  labs(
+    title = "Fine annotated cells per dataset (pct of annotated)",
+    x = "Dataset",
+    y = "Number of cells"
+  ) +
+  scale_fill_manual(values = c(
+    setNames(ds_colors, paste0("n_annotated.", names(ds_colors))),
+    setNames(rep("#616161", length(ds_colors)), paste0("n_unannotated.", names(ds_colors)))
+  )) +
+  scale_x_discrete(limits = sort(unique(df_long$dataset))) +           
+  theme_minimal(base_size = 14) +
+  expand_limits(y = max(df$size) * 1.15) +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5),
+    axis.text.x = element_text(angle = 45, hjust = 1, face = "italic")
+  )
+
+
+```
+
+## Stack bar annotated (coarse consensus)
+
+```{r}
+ds_size = lapply(consensus_md_list, function(ds) dim(ds)[1])
+n_annotated = lapply(consensus_md_list, function(ds) {sum(!is.na(ds$coarse_consensus_annotation))})
+df = data.frame(
+  dataset = names(ds_size),
+  size = as.numeric(unlist(ds_size)),
+  n_annotated = as.numeric(unlist(n_annotated))
+)
+
+df_long <- data.frame(
+  dataset = rep(df$dataset, 2),
+  annotation_status = rep(c("n_annotated", "n_unannotated"), each = nrow(df)),
+  count = c(df$n_annotated, df$size - df$n_annotated),
+  pct_annotated = rep(round(df$n_annotated / df$size * 100, 1), 2) 
+)
+df_long$annotation_status <- factor(df_long$annotation_status, 
+                                     levels = c("n_unannotated", "n_annotated"))
+
+
+ggplot(df_long, aes(x = factor(dataset, levels = sort(unique(dataset))),
+                    y = count,
+                    fill = interaction(annotation_status, dataset))) +
+  geom_col(show.legend = FALSE) +
+  geom_text(aes(x = factor(dataset, levels = sort(unique(dataset))),  
+                y = size,                                              
+                label = paste0(size, "\n(", pct_annotated, "%)")),
+            vjust = -0.5, size = 3.5,
+            inherit.aes = FALSE,
+            data = cbind(df, pct_annotated = round(df$n_annotated / df$size * 100, 1))) +
+  labs(
+    title = "Coarse annotated cells per dataset (pct of annotated)",
+    x = "Dataset",
+    y = "Number of cells"
+  ) +
+  scale_fill_manual(values = c(
+    setNames(ds_colors, paste0("n_annotated.", names(ds_colors))),
+    setNames(rep("#616161", length(ds_colors)), paste0("n_unannotated.", names(ds_colors)))
+  )) +
+  scale_x_discrete(limits = sort(unique(df_long$dataset))) +           
+  theme_minimal(base_size = 14) +
+  expand_limits(y = max(df$size) * 1.15) +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5),
+    axis.text.x = element_text(angle = 45, hjust = 1, face = "italic")
+  )
+
+
+```
+
+## Stack bar annotated (all consensus)
+
+```{r}
+ds_size = lapply(consensus_md_list, function(ds) dim(ds)[1])
+n_annotated = lapply(consensus_md_list, function(ds) {sum(!is.na(ds$consensus_annot))})
+df = data.frame(
+  dataset = names(ds_size),
+  size = as.numeric(unlist(ds_size)),
+  n_annotated = as.numeric(unlist(n_annotated))
+)
+
+df_long <- data.frame(
+  dataset = rep(df$dataset, 2),
+  annotation_status = rep(c("n_annotated", "n_unannotated"), each = nrow(df)),
+  count = c(df$n_annotated, df$size - df$n_annotated),
+  pct_annotated = rep(round(df$n_annotated / df$size * 100, 1), 2) 
+)
+df_long$annotation_status <- factor(df_long$annotation_status, 
+                                     levels = c("n_unannotated", "n_annotated"))
+
+
+ggplot(df_long, aes(x = factor(dataset, levels = sort(unique(dataset))),
+                    y = count,
+                    fill = interaction(annotation_status, dataset))) +
+  geom_col(show.legend = FALSE) +
+  geom_text(aes(x = factor(dataset, levels = sort(unique(dataset))), 
+                y = size,                                              
+                label = paste0(size, "\n(", pct_annotated, "%)")),
+            vjust = -0.5, size = 3.5,
+            inherit.aes = FALSE,
+            data = cbind(df, pct_annotated = round(df$n_annotated / df$size * 100, 1))) +
+  labs(
+    title = "All annotated cells per dataset (pct of annotated)",
+    x = "Dataset",
+    y = "Number of cells"
+  ) +
+  scale_fill_manual(values = c(
+    setNames(ds_colors, paste0("n_annotated.", names(ds_colors))),
+    setNames(rep("#616161", length(ds_colors)), paste0("n_unannotated.", names(ds_colors)))
+  )) +
+  scale_x_discrete(limits = sort(unique(df_long$dataset))) +           
+  theme_minimal(base_size = 14) +
+  expand_limits(y = max(df$size) * 1.15) +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5),
+    axis.text.x = element_text(angle = 45, hjust = 1, face = "italic")
+  )
+
+
+```
+
+
+
+
+## Pool all ds
+
+
+```{r}
+# define empty dataframe to store annotation of all ds
+
+annot_cols = c(
+  "ds_id", "tissue",
+
+  # consensus
+  "consensus_annot",
+  "fine_consensus_annotation",
+  "coarse_consensus_annotation",
+  "consensus_type",
+  "consensus_quality",
+  "consensus_methods",
+  "ancestry_confirmation",
+  "consensus_score",
+
+
+paste0("final_", methods[1], "_annotation"),
+paste0("fine_", methods[1], "_annotation"),
+paste0("coarse_", methods[1], "_annotation"),
+
+paste0("final_", methods[2], "_annotation"),
+paste0("fine_", methods[2], "_annotation"),
+paste0("coarse_", methods[2], "_annotation"),
+
+paste0("final_", methods[3], "_annotation"),
+paste0("fine_", methods[3], "_annotation"),
+paste0("coarse_", methods[3], "_annotation"),
+
+paste0("final_", methods[4], "_annotation"),
+paste0("fine_", methods[4], "_annotation"),
+paste0("coarse_", methods[4], "_annotation"),
+
+paste0("final_", methods[5], "_annotation"),
+paste0("fine_", methods[5], "_annotation"),
+paste0("coarse_", methods[5], "_annotation")
+
+)
+
+pool_annot = data.frame(matrix(ncol = length(annot_cols), nrow = 0))
+colnames(pool_annot) = annot_cols
+
+
+for (ds_id in names(consensus_md_list)){
+  md = consensus_md_list[[ds_id]]
+  add = md[,annot_cols]
+  pool_annot = rbind(pool_annot,add)
+}
+
+```
+
+
+```{r}
+tot_fine_cell_consensus = sum(!is.na(pool_annot$fine_consensus_annotation))
+tot_coarse_cell_consensus = sum(!is.na(pool_annot$coarse_consensus_annotation))
+
+print(paste0("Total cell annotated with fine consensus: ",tot_fine_cell_consensus))
+print(paste0("Total cell annotated with coarse consensus: ",tot_coarse_cell_consensus))
+
+tissue_all = table(pool_annot$tissue)
+print("Cell per tissue, all : ")
+print(tissue_all)
+
+tissue_fine = table(pool_annot[!is.na(pool_annot$fine_consensus_annotation),]$tissue)
+print("Cell per tissue, fine consensus : ")
+print(tissue_fine)
+
+tissue_coarse = table(pool_annot[!is.na(pool_annot$coarse_consensus_annotation),]$tissue)
+print("Cell per tissue, coarse consensus : ")
+print(tissue_coarse)
+
+```
+## Plot ds contribution  {.tabset}
+
+### consensus_annot
+
+```{r}
+stack_bar_plot_pool_ct(annot_df = pool_annot, md_to_plot = "consensus_annot", desired_order_ct, ds_colors)
+```
+
+### fine_consensus_annotation
+
+```{r}
+stack_bar_plot_pool_ct(annot_df = pool_annot, md_to_plot = "fine_consensus_annotation", desired_order_ct, ds_colors)
+```
+
+### fine_method_1_annotation
+
+```{r}
+stack_bar_plot_pool_ct(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[1], "_annotation"), desired_order_ct, ds_colors)
+```
+
+### fine_method_2_annotation
+
+```{r}
+stack_bar_plot_pool_ct(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[2], "_annotation"), desired_order_ct, ds_colors)
+```
+
+### fine_method_3_annotation
+
+```{r}
+stack_bar_plot_pool_ct(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[3], "_annotation"), desired_order_ct, ds_colors)
+```
+
+### fine_method_4_annotation
+
+```{r}
+stack_bar_plot_pool_ct(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[4], "_annotation"), desired_order_ct, ds_colors)
+```
+
+### fine_method_5_annotation
+
+```{r}
+stack_bar_plot_pool_ct(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[5], "_annotation"), desired_order_ct, ds_colors)
+```
+
+### coarse_consensus_annotation
+
+```{r}
+stack_bar_plot_pool_ct(annot_df = pool_annot, md_to_plot = "coarse_consensus_annotation", desired_order_ct, ds_colors)
+```
+
+### coarse_method_1_annotation
+
+```{r}
+stack_bar_plot_pool_ct(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[1], "_annotation"), desired_order_ct, ds_colors)
+```
+
+### coarse_method_2_annotation
+
+```{r}
+stack_bar_plot_pool_ct(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[2], "_annotation"), desired_order_ct, ds_colors)
+```
+
+### coarse_method_3_annotation
+
+```{r}
+stack_bar_plot_pool_ct(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[3], "_annotation"), desired_order_ct, ds_colors)
+```
+
+### coarse_method_4_annotation
+
+```{r}
+stack_bar_plot_pool_ct(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[4], "_annotation"), desired_order_ct, ds_colors)
+```
+
+### coarse_method_5_annotation
+
+```{r}
+stack_bar_plot_pool_ct(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[5], "_annotation"), desired_order_ct, ds_colors)
+```
+
+## Plot ds contribution  , all ct {.tabset}
+
+### consensus_annot all ct
+
+```{r}
+stack_bar_plot_pool_ct_all(annot_df = pool_annot, md_to_plot = "consensus_annot", fine_cell_types, desired_order_ct, ds_colors)
+```
+
+### fine_consensus_annotation all ct
+
+```{r}
+stack_bar_plot_pool_ct_all(annot_df = pool_annot, md_to_plot = "fine_consensus_annotation", fine_cell_types, desired_order_ct, ds_colors)
+```
+
+### fine_method_1_annotation all ct
+
+```{r}
+stack_bar_plot_pool_ct_all(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[1], "_annotation"), fine_cell_types, desired_order_ct, ds_colors)
+```
+
+### fine_method_2_annotation all ct
+
+```{r}
+stack_bar_plot_pool_ct_all(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[2], "_annotation"), fine_cell_types, desired_order_ct, ds_colors)
+```
+
+### fine_method_3_annotation all ct
+
+```{r}
+stack_bar_plot_pool_ct_all(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[3], "_annotation"), fine_cell_types, desired_order_ct, ds_colors)
+```
+
+### fine_method_4_annotation all ct
+
+```{r}
+stack_bar_plot_pool_ct_all(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[4], "_annotation"), fine_cell_types, desired_order_ct, ds_colors)
+```
+
+### fine_method_5_annotation all ct
+
+```{r}
+stack_bar_plot_pool_ct_all(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[5], "_annotation"), fine_cell_types, desired_order_ct, ds_colors)
+```
+
+### coarse_consensus_annotation all ct
+
+```{r}
+stack_bar_plot_pool_ct_all(annot_df = pool_annot, md_to_plot = "coarse_consensus_annotation", coarse_cell_types, desired_order_ct, ds_colors)
+```
+
+### coarse_method_1_annotation all ct
+
+```{r}
+stack_bar_plot_pool_ct_all(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[1], "_annotation"), coarse_cell_types, desired_order_ct, ds_colors)
+```
+
+### coarse_method_2_annotation all ct
+
+```{r}
+stack_bar_plot_pool_ct_all(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[2], "_annotation"), coarse_cell_types, desired_order_ct, ds_colors)
+```
+
+### coarse_method_3_annotation all ct
+
+```{r}
+stack_bar_plot_pool_ct_all(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[3], "_annotation"), coarse_cell_types, desired_order_ct, ds_colors)
+```
+
+### coarse_method_4_annotation all ct
+
+```{r}
+stack_bar_plot_pool_ct_all(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[4], "_annotation"), coarse_cell_types, desired_order_ct, ds_colors)
+```
+
+### coarse_method_5_annotation all ct
+
+```{r}
+stack_bar_plot_pool_ct_all(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[5], "_annotation"), coarse_cell_types, desired_order_ct, ds_colors)
+```
+
+
+## Buble plot ds contribution {.tabset}
+
+### consensus_annot
+
+```{r}
+buble(annot_df = pool_annot, md_to_plot = "consensus_annot", desired_order_ct)
+```
+
+### fine_consensus_annotation
+
+```{r}
+buble(annot_df = pool_annot, md_to_plot = "fine_consensus_annotation", desired_order_ct)
+```
+
+### fine_method_1_annotation
+
+```{r}
+buble(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[1], "_annotation"), desired_order_ct)
+```
+
+### fine_method_2_annotation
+
+```{r}
+buble(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[2], "_annotation"), desired_order_ct)
+```
+
+### fine_method_3_annotation
+
+```{r}
+buble(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[3], "_annotation"), desired_order_ct)
+```
+
+### fine_method_4_annotation
+
+```{r}
+buble(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[4], "_annotation"), desired_order_ct)
+```
+
+### fine_method_5_annotation
+
+```{r}
+buble(annot_df = pool_annot, md_to_plot = paste0("fine_", methods[5], "_annotation"), desired_order_ct)
+```
+
+### coarse_consensus_annotation
+
+```{r}
+buble(annot_df = pool_annot, md_to_plot = "coarse_consensus_annotation", desired_order_ct)
+```
+
+### coarse_method_1_annotation
+
+```{r}
+buble(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[1], "_annotation"), desired_order_ct)
+```
+
+### coarse_method_2_annotation
+
+```{r}
+buble(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[2], "_annotation"), desired_order_ct)
+```
+
+### coarse_method_3_annotation
+
+```{r}
+buble(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[3], "_annotation"), desired_order_ct)
+```
+
+### coarse_method_4_annotation
+
+```{r}
+buble(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[4], "_annotation"), desired_order_ct)
+```
+
+### coarse_method_5_annotation
+
+```{r}
+buble(annot_df = pool_annot, md_to_plot = paste0("coarse_", methods[5], "_annotation"), desired_order_ct)
+```
+
+## Consensus quality per ct - fine consensus {.tabset}
+
+
+### consensus_type
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "consensus_type", consensus_to_plot = "fine_consensus_annotation", desired_order_ct,quality_type_colors = consensus_type_colors ,desired_order_quality = desired_order_type)
+
+```
+
+### consensus_quality
+
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "consensus_quality", consensus_to_plot = "fine_consensus_annotation", desired_order_ct,quality_type_colors = quality_type_colors ,desired_order_quality = desired_order_quality)
+
+```
+
+
+### consensus_methods
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "consensus_methods", consensus_to_plot = "fine_consensus_annotation", desired_order_ct)
+
+```
+
+### ancestry_confirmation
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "ancestry_confirmation", consensus_to_plot = "fine_consensus_annotation", desired_order_ct,quality_type_colors = ancestry_colors ,desired_order_quality = desired_order_ancestry)
+
+```
+
+
+
+### consensus_score
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "consensus_score", consensus_to_plot = "fine_consensus_annotation", desired_order_ct,quality_type_colors = consensus_score_colors ,desired_order_quality = desired_order_score)
+
+```
+
+
+
+
+## Consensus quality per ct - coarse consensus {.tabset}
+
+
+### consensus_type
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "consensus_type", consensus_to_plot = "coarse_consensus_annotation", desired_order_ct,quality_type_colors = consensus_type_colors ,desired_order_quality = desired_order_type)
+
+```
+
+### consensus_quality
+
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "consensus_quality", consensus_to_plot = "coarse_consensus_annotation", desired_order_ct,quality_type_colors = quality_type_colors ,desired_order_quality = desired_order_quality)
+
+```
+
+
+### consensus_methods
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "consensus_methods", consensus_to_plot = "coarse_consensus_annotation", desired_order_ct)
+
+```
+
+### ancestry_confirmation
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "ancestry_confirmation", consensus_to_plot = "coarse_consensus_annotation", desired_order_ct,quality_type_colors = ancestry_colors ,desired_order_quality = desired_order_ancestry)
+
+```
+
+### consensus_score
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "consensus_score", consensus_to_plot = "coarse_consensus_annotation", desired_order_ct,quality_type_colors = consensus_score_colors ,desired_order_quality = desired_order_score)
+
+```
+
+
+## Consensus quality per ct - consensus (all) {.tabset}
+
+
+### consensus_type
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "consensus_type", consensus_to_plot = "consensus_annot", desired_order_ct,quality_type_colors = consensus_type_colors ,desired_order_quality = desired_order_type)
+
+```
+
+### consensus_quality
+
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "consensus_quality", consensus_to_plot = "consensus_annot", desired_order_ct,quality_type_colors = quality_type_colors ,desired_order_quality = desired_order_quality)
+
+```
+
+
+### consensus_methods
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "consensus_methods", consensus_to_plot = "consensus_annot", desired_order_ct)
+
+```
+
+### ancestry_confirmation
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "ancestry_confirmation", consensus_to_plot = "consensus_annot", desired_order_ct,quality_type_colors = ancestry_colors ,desired_order_quality = desired_order_ancestry)
+
+```
+
+
+### consensus_score
+
+```{r}
+stack_bar_plot_pool_quality_ct(annot_df = pool_annot, md_to_plot = "consensus_score", consensus_to_plot = "consensus_annot", desired_order_ct,quality_type_colors = consensus_score_colors ,desired_order_quality = desired_order_score)
+
+```
+
+## Consensus quality per ds {.tabset}
+
+
+### consensus_type
+
+```{r}
+stack_bar_plot_pool_quality_ds(annot_df = pool_annot, md_to_plot = "consensus_type",desired_order_type, ds_colors)
+
+```
+
+### consensus_quality
+
+
+```{r}
+stack_bar_plot_pool_quality_ds(annot_df = pool_annot, md_to_plot = "consensus_quality",desired_order_quality, ds_colors)
+```
+
+
+### consensus_methods
+
+```{r}
+stack_bar_plot_pool_quality_ds(annot_df = pool_annot, md_to_plot = "consensus_methods",ds_colors = ds_colors)
+```
+
+### ancestry_confirmation
+
+```{r}
+stack_bar_plot_pool_quality_ds(annot_df = pool_annot, md_to_plot = "ancestry_confirmation",desired_order_ancestry, ds_colors)
+
+```
+
+### consensus_score
+
+```{r}
+stack_bar_plot_pool_quality_ds(annot_df = pool_annot, md_to_plot = "consensus_score",desired_order_score, ds_colors)
+
+```
+
+## Upset plot method usage 
+
+```{r}
+#Remove NAs
+valid <- pool_annot$consensus_methods != "NA"
+
+method_lists <- strsplit(pool_annot$consensus_methods[valid], ";")
+
+df <- data.frame(id = seq_along(method_lists))
+df$methods <- method_lists
+str(df)
+
+# UpSet plot
+ggplot(df, aes(x = methods)) +
+  geom_bar(fill = "black", width = 0.6) +
+  geom_text(stat = "count", aes(label = after_stat(count)), vjust = -0.5, size = 3) +
+  scale_x_upset(order_by = "freq") +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
+  labs(
+    title = "UpSet Plot of Consensus Methods",
+    x = NULL,
+    y = "Cell count"
+  ) +
+  theme_bw() +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    plot.subtitle = element_text(color = "grey40", size = 10),
+    axis.text.y = element_text(size = 10),
+    panel.grid.major.y = element_line(color = "grey90"),
+    panel.grid.major.x = element_blank()
+  )
+
+```
+
+
+## Methode usage {.tabset}
+
+In pool annot, how many time each method is used for consensus annotation.
+
+### Fine
+
+```{r}
+md = pool_annot[!is.na(pool_annot$fine_consensus_annotation),] # remove non fine annotations
+
+plot_unique_consensus_method_pool(md)
+
+```
+
+### Coarse
+
+```{r}
+md = pool_annot[!is.na(pool_annot$coarse_consensus_annotation),] # remove non coarse annotations
+
+plot_unique_consensus_method_pool(md)
+```
+
+
+### All 
+
+```{r}
+md = pool_annot[!is.na(pool_annot$consensus_annot),] # remove non consensus annotations
+
+plot_unique_consensus_method_pool(md)
+```
+
+
+
+## Contengency table fine consensus annot vs published annot
+
+```{r}
+contengency(consensus_md_list, "fine_consensus_annotation")
+
+```
+
+
+
+## Contengency table coarse consensus annot vs published annot
+
+```{r}
+contengency(consensus_md_list, "coarse_consensus_annotation")
+
+```
+
+
+
+## Contengency table all consensus annot vs published annot
+
+```{r}
+contengency(consensus_md_list, "consensus_annot")
+
+```
+
+
+## Contengency table method_1 annot vs published annot
+
+```{r}
+contengency(consensus_md_list, paste0("fine_", methods[1], "_annotation"))
+```
+
+## Contengency table method_2 annot vs published annot
+
+```{r}
+contengency(consensus_md_list, paste0("fine_", methods[2], "_annotation"))
+```
+
+## Contengency table method_3 annot vs published annot
+
+```{r}
+contengency(consensus_md_list, paste0("fine_", methods[3], "_annotation"))
+```
+
+## Contengency table method_4 annot vs published annot
+
+```{r}
+contengency(consensus_md_list, paste0("fine_", methods[4], "_annotation"))
+```
+
+## Contengency table method_5 annot vs published annot
+
+```{r}
+contengency(consensus_md_list, paste0("fine_", methods[5], "_annotation"))
+```
+
+## Sumarry table
+
+```{r}
+summary_table = table(pool_annot$ds_id, pool_annot$fine_consensus_annotation)
+
+summary_table = as.data.frame.matrix(summary_table)
+
+summary_table$total = rowSums(summary_table)
+
+summary_table = summary_table[, c("total", setdiff(names(summary_table), "total"))] # move total to 1st row
+
+summary_table["total", ] = colSums(summary_table)
+
+summary_table = summary_table[c("total", setdiff(rownames(summary_table), "total")), ] # move total to 1st col
+
+summary_table
+```
+
+
+# Save
+
+```{r}
+
+lapply(ds_ids, function(ds_id){
+  md = consensus_md_list[[ds_id]]
+  write.csv(md,paste0(output_dir,"/03_consensus_annot_md_",ds_id,"_",paste(tissue_list, collapse = "_"),".csv"))
+  })
+
+  write.csv(pool_annot,paste0(output_dir,"/03_pooled_consensus_annot_md_",paste(tissue_list, collapse = "_"),".csv"))
+
+```
+
+
+# Session info
+
+```{r}
+pander::pander( sessionInfo())
+```
+
+
+

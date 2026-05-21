@@ -1,0 +1,32 @@
+gene,ct ,source  ,commentaire
+TYROBP,myeloid,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+IFI30,myeloid,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+CCL5,TNK,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+NKG7,TNK,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+STNM1,cycling_TNK,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+HMGB2,cycling_TNK,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+MS4A1,b_cells,"Loveless I et al., Clin Cancer Res, 2025 - Oh K et al., Nat Commun, 2023",Fig. S1E - Fig. 1C
+IGHM,b_cells,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+PLVAP,endothelium,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+RAMP2,endothelium,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+COL1A1,fibroblast,"Loveless I et al., Clin Cancer Res, 2025 - Oh K et al., Nat Commun, 2023",Fig. S1E - Fig. 1C
+COL1A2,fibroblast,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+ERO1B,endocrine,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+TTR,endocrine,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+PRSS1,acinar,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+CPA1,acinar,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+KRT19,ductal,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+ELF3,ductal,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+CENPF,cycling_ductal,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+MKI67,cycling_ductal,"Loveless I et al., Clin Cancer Res, 2025",Fig. S1E
+AIF1,myeloid,"Oh K et al., Nat Commun, 2023",Fig. 1C
+CD3D,t_cells,"Oh K et al., Nat Commun, 2023",Fig. 1C
+PECAM1,endothelium,"Oh K et al., Nat Commun, 2023",Fig. 1C
+RGS5,fibroblast,"Oh K et al., Nat Commun, 2023",Fig. 1C
+KRT17,basal,custom,
+KRT6A,basal,custom,
+S100A2,basal,custom,
+TFF1,classic,custom,
+CTSE,classic,custom,
+GATA6,classic,custom,
+KRT7,basal,custom,

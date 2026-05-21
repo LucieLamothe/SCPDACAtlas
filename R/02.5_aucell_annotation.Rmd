@@ -1,0 +1,807 @@
+---
+title: "AUCell"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    code_folding: hide
+date: "2025-11-19"
+params:
+  ds_id: ""
+  input_ds: ""
+  output_seurat: ""
+  output_md: ""
+  output_html: ""
+  tissue_list: ""
+  markerdb_file: ""
+  base_path: ""
+---
+
+# Goal 
+
+
+The goal of this script is to run AUCell ( (GitHub)[https://github.com/aertslab/AUCell] ) annotation on each datasest separately before integration
+The dataset have already gone through preprocessing
+
+
+```{r}
+cat("This script will run on ds_id '", params$ds_id, "' and tissues ", paste(params$tissue_list, collapse = ", "), "\n")
+
+```
+
+![](/home/lamothlu/projects/pancreas_deconv_data/results/20260206/supp/cell_type_organigram.png)
+
+
+# Libraries 
+
+```{r}
+suppressMessages(library(AUCell))
+suppressMessages(library(Seurat))
+suppressMessages(library(ggplot2))
+
+#for visualization 
+suppressMessages(library(dplyr))
+suppressMessages(library(tidyr))
+suppressMessages(library(data.tree))
+suppressMessages(library(DiagrammeR))
+suppressMessages(library(ggalluvial))
+
+
+#for cluster resolution choice
+suppressMessages(library(aricode))
+suppressMessages(library(mcclust))
+suppressMessages(library(clustree))
+
+#integration
+suppressMessages(library(harmony))
+
+#session info 
+suppressMessages(library(pander))
+
+set.seed(2025)
+
+```
+
+
+# Scripts Parameters
+
+```{r, message=FALSE, echo=FALSE, warning=FALSE}
+
+cell_labelling_method = "aucell"
+
+resolutions= c(0, 0.05, 0.2, 0.4, 0.6, 0.8, 1.0, 2.0) # for clustering function
+
+```
+
+# Functions
+
+```{r}
+base_path = params$base_path
+```
+
+
+## cluster
+
+```{r}
+# Import chunks from source files
+source(paste0(base_path,"/R_code/clustering.R"))
+```
+
+
+## Run annot 
+
+```{r}
+run_annot = function(level,ds,ancestor_compartment, main_ds, MarkerDB,cluster_name){
+  
+  # prepare markers
+  ct = unique(MarkerDB[MarkerDB$ancestor_compartment == ancestor_compartment,]$compartment)
+  gene_sets = lapply(ct, function(x) {
+    MarkerDB[MarkerDB$compartment == x, "gene"]
+  })
+  names(gene_sets) = ct
+  
+  # run AUCell
+  cells_AUC = AUCell_run(ds@assays$RNA$data, gene_sets)
+  cells_assignment = AUCell_exploreThresholds(cells_AUC, plotHist=TRUE, nCores=1, assign=TRUE)
+  cells_assignment$stroma$aucThr$thresholds
+
+  #update ds metadata
+  md_name = paste0("annot_aucell_",level)
+  ds@meta.data[[md_name]] = "not_assigned"
+
+  for (celltype in ct) {
+      ds@meta.data[[md_name]][
+          colnames(ds) %in% cells_assignment[[celltype]]$assignment
+      ] <- celltype
+  }
+  
+  #Update metadata in main_ds
+  modified_cells = rownames(ds@meta.data) #get cells UMI
+  main_ds@meta.data[modified_cells, md_name] = ds@meta.data[modified_cells, md_name] 
+  
+ if ("tsne" %in% names(ds@reductions)){
+    plot_tsne_annot(ds,level,ancestor_compartment,cell_labelling_method)
+  }
+  
+  plot_umap_annot(ds,level,ancestor_compartment,cell_labelling_method)
+  
+  
+  return(main_ds)
+
+}
+
+```
+
+
+## plots
+
+
+```{r}
+# Import chunks from source files
+source(paste0(base_path,"/R_code/plots_cell_labelling.R"))
+source(paste0(base_path,"/R_code/cell_type_colors.R"))
+
+
+```
+
+# Datas
+
+
+```{r}
+
+# ds_id = "lin_w_2020"
+# ds_id= "peng_k_2019"
+# ds_id = "baron_m_2016"
+# tissue_list = c("pt","h","adj")
+# input_dir = "~/projects/pancreas_deconv_data/results/20260206/SUBSET_01_preprocessing_output/"
+# main_ds = readRDS(paste0(input_dir,"01_",ds_id,"_subset.rds"))
+# MarkerDB = read.csv("~/projects/pancreas_deconv_data/results/20260206/marker_list/MarkerDB.csv")
+# base_path = "~/projects/pancreas_deconv_data/results/20260206"
+
+
+# SNAKEMAKE, dataset id is passed as arguments of the script
+ds_id=params$ds_id
+input_ds=params$input_ds
+output_seurat=params$output_seurat
+output_md=params$output_md
+tissue_list = params$tissue_list
+markerdb_file = params$markerdb_file
+main_ds = readRDS(input_ds)
+MarkerDB = read.csv(markerdb_file)
+
+# FILTER BASED ON TISSUES OF INTREST (passed as argument of snakemake)
+
+if(!"met" %in% tissue_list){
+  liver_idx = which(stringr::str_detect(MarkerDB$compartment, "liver"))
+  MarkerDB = MarkerDB[-liver_idx,]
+}
+
+ # Check if there are matching tissues
+if (!any(main_ds$tissue %in% tissue_list)) {
+  # Create minimal HTML output to satisfy Snakemake
+  cat(
+    "<html><body>",
+    "<h2>No matching tissues found in dataset.</h2>",
+    "<p>Dataset: <b>", ds_id, "</b></p>",
+    "<p>Tissues requested: <b>", paste(tissue_list, collapse = ", "), "</b></p>",
+    "<p>Script exited, no rds output created</p>",
+    "</body></html>",
+    file = params$output_html, 
+    sep = "\n"
+  )
+  # Create empty placeholder files
+  saveRDS(NULL, file = params$output_seurat)
+  write.csv(data.frame(), file = params$output_md, row.names = FALSE)
+
+
+  # Exit gracefully
+  quit(save = "no", status = 0)
+}
+
+
+main_ds = subset(main_ds, subset = tissue %in% tissue_list)
+
+
+```
+
+# Main 
+
+
+## level 1
+
+```{r, echo=TRUE, warning=FALSE}
+level = "level1"
+
+ancestor_compartment = "root"
+
+ds = main_ds #not subset needed for level 1
+
+# run clustering
+
+cluster_name = paste0("cluster_",level)
+
+ds = cluster_harmony(ds,level,ancestor_compartment,resolutions,cluster_name)
+
+
+# save level cluster into main_ds
+clusters = ds@meta.data[[cluster_name]]
+names(clusters) = colnames(ds)
+main_ds = AddMetaData(main_ds, metadata = clusters, col.name = paste0(cluster_name,"_",ancestor_compartment))
+
+# PLot clusters
+
+  plot_title = paste("UMAP -",ds_id," - ", level," - clusters")
+
+ p = DimPlot(ds, reduction = "umap", group.by = cluster_name, label = TRUE) + 
+    ggtitle(plot_title)
+  print(p)
+ 
+# plot samples
+  
+plot_umap_sample(ds)
+
+main_ds = run_annot(level,ds,ancestor_compartment, main_ds, MarkerDB,cluster_name)
+
+```
+
+```{r, echo=TRUE}
+table_level1 = table(main_ds[[paste0("annot_aucell_",level)]])
+
+paste0("Annotation ",level," ",ds_id,": stroma (", ifelse("stroma" %in% names(table_level1), table_level1[["stroma"]], 0),
+           "), epithelium (", ifelse("epithelium" %in% names(table_level1), table_level1[["epithelium"]], 0),
+           "),liver_kupffer (", ifelse("liver_kupffer" %in% names(table_level1), table_level1[["liver_kupffer"]], 0),
+           "),liver_LSECs (", ifelse("liver_LSECs" %in% names(table_level1), table_level1[["liver_LSECs"]], 0),
+           "),liver_stellate (", ifelse("liver_stellate" %in% names(table_level1), table_level1[["liver_stellate"]], 0),
+           "),liver_epithelium (", ifelse("liver_epithelium" %in% names(table_level1), table_level1[["liver_epithelium"]], 0),
+           "),schwann (", ifelse("schwann" %in% names(table_level1), table_level1[["schwann"]], 0),
+           ")"
+)
+
+if(!"met" %in% levels(as.factor((main_ds$tissue)))){
+  print("No metastases in this ds")
+}
+
+```
+
+
+
+## level 2
+
+```{r, echo = FALSE}
+level = "level2"
+```
+
+### stroma
+
+```{r, warning=FALSE}
+if("stroma"%in% names(table_level1)){
+  
+  ancestor_compartment = "stroma"
+  
+  ds = subset(main_ds, subset = annot_aucell_level1 == ancestor_compartment)
+  
+  cluster_name = paste0("cluster_",level)
+  
+  if(dim(ds)[2]>70){ # if less than 50 cells, no clustering, no annotation
+    
+    ds = cluster_harmony(ds,level,ancestor_compartment,resolutions,cluster_name)
+    
+    # save level cluster into main_ds
+    clusters = ds@meta.data[[cluster_name]]
+    names(clusters) = colnames(ds)
+    main_ds = AddMetaData(main_ds, metadata = clusters, col.name = paste0(cluster_name,"_",ancestor_compartment))
+    
+    main_ds = run_annot(level,ds,ancestor_compartment, main_ds, MarkerDB,cluster_name)
+    
+    
+  }
+}
+```
+
+
+### epithelium
+
+```{r, warning=FALSE}
+if("epithelium"%in% names(table_level1)){
+  
+  ancestor_compartment = "epithelium"
+  
+  ds = subset(main_ds, subset = annot_aucell_level1 == ancestor_compartment)
+  
+  cluster_name = paste0("cluster_",level)
+  
+  if(dim(ds)[2]>70){ # if less than 50 cells, no clustering, no annotation
+    
+    ds = cluster_harmony(ds,level,ancestor_compartment,resolutions,cluster_name)
+    
+    # save level cluster into main_ds
+    clusters = ds@meta.data[[cluster_name]]
+    names(clusters) = colnames(ds)
+    main_ds = AddMetaData(main_ds, metadata = clusters, col.name = paste0(cluster_name,"_",ancestor_compartment))
+    
+    main_ds = run_annot(level,ds,ancestor_compartment, main_ds, MarkerDB,cluster_name)
+    
+    
+  }
+}
+
+```
+
+
+### liver_epithelium
+
+```{r, warning=FALSE}
+
+if("liver_epithelium"%in% names(table_level1)){
+  
+  ancestor_compartment = "liver_epithelium"
+  
+  ds = subset(main_ds, subset = annot_aucell_level1 == ancestor_compartment)
+  
+  cluster_name = paste0("cluster_",level)
+  
+  if(dim(ds)[2]>70){ # if less than 50 cells, no clustering, no annotation
+    
+    ds = cluster_harmony(ds,level,ancestor_compartment,resolutions,cluster_name)
+    
+    # save level cluster into main_ds
+    clusters = ds@meta.data[[cluster_name]]
+    names(clusters) = colnames(ds)
+    main_ds = AddMetaData(main_ds, metadata = clusters, col.name = paste0(cluster_name,"_",ancestor_compartment))
+    
+    main_ds = run_annot(level,ds,ancestor_compartment, main_ds, MarkerDB,cluster_name)
+    
+    
+  }
+}
+
+
+```
+
+
+```{r, warning=FALSE}
+if (!"annot_aucell_level2" %in% colnames(main_ds@meta.data)){
+  main_ds$annot_aucell_level2 = NA
+}
+
+table_level2 = table(main_ds[[paste0("annot_aucell_",level)]])
+
+cat(paste0("\n\nAnnotation ",level," ",ds_id,": \n\nfibroblasts_stellates (", ifelse("fibroblasts_stellates" %in% names(table_level2), table_level2[["fibroblasts_stellates"]], 0),
+           "), immune (", ifelse("immune" %in% names(table_level2), table_level2[["immune"]], 0),
+           "), endothelium (", ifelse("endothelium" %in% names(table_level2), table_level2[["endothelium"]], 0),
+           "), acinar (", ifelse("acinar" %in% names(table_level2), table_level2[["acinar"]], 0),
+           "), ductal (", ifelse("ductal" %in% names(table_level2), table_level2[["ductal"]], 0),
+           "), classic (", ifelse("classic" %in% names(table_level2), table_level2[["classic"]], 0),
+           "), basal (", ifelse("basal" %in% names(table_level2), table_level2[["basal"]], 0),
+           "), endocrine (", ifelse("endocrine" %in% names(table_level2), table_level2[["endocrine"]], 0),
+           "), liver_hepatocytes (", ifelse("liver_hepatocytes" %in% names(table_level2), table_level2[["liver_hepatocytes"]], 0),
+           "), liver_cholangiocytes (", ifelse("liver_cholangiocytes" %in% names(table_level2), table_level2[["liver_cholangiocytes"]], 0),")\n\n"
+))
+
+```
+
+## level 3
+
+```{r}
+level = "level3"
+
+```
+
+
+### fibroblasts_stellates
+
+```{r, warning=FALSE}
+
+if("fibroblasts_stellates"%in% names(table_level2)){
+  
+  ancestor_compartment = "fibroblasts_stellates"
+  
+  ds = subset(main_ds, subset = annot_aucell_level2 == ancestor_compartment)
+  
+  cluster_name = paste0("cluster_",level)
+  
+  if(dim(ds)[2]>70){ # if less than 50 cells, no clustering, no annotation
+    
+    ds = cluster_harmony(ds,level,ancestor_compartment,resolutions,cluster_name)
+    
+    # save level cluster into main_ds
+    clusters = ds@meta.data[[cluster_name]]
+    names(clusters) = colnames(ds)
+    main_ds = AddMetaData(main_ds, metadata = clusters, col.name = paste0(cluster_name,"_",ancestor_compartment))
+    
+    main_ds = run_annot(level,ds,ancestor_compartment, main_ds, MarkerDB,cluster_name)
+    
+    
+  }
+}
+
+```
+
+### immune
+
+```{r, warning=FALSE}
+
+if("immune"%in% names(table_level2)){
+  
+  ancestor_compartment = "immune"
+  
+  ds = subset(main_ds, subset = annot_aucell_level2 == ancestor_compartment)
+  
+  cluster_name = paste0("cluster_",level)
+  
+  if(dim(ds)[2]>70){ # if less than 50 cells, no clustering, no annotation
+    
+    ds = cluster_harmony(ds,level,ancestor_compartment,resolutions,cluster_name)
+    
+    # save level cluster into main_ds
+    clusters = ds@meta.data[[cluster_name]]
+    names(clusters) = colnames(ds)
+    main_ds = AddMetaData(main_ds, metadata = clusters, col.name = paste0(cluster_name,"_",ancestor_compartment))
+    
+    main_ds = run_annot(level,ds,ancestor_compartment, main_ds, MarkerDB,cluster_name)
+    
+    
+  }
+}
+
+```
+
+### classic
+
+```{r, warning=FALSE}
+
+
+if("classic"%in% names(table_level2)){
+  
+  ancestor_compartment = "classic"
+  
+  ds = subset(main_ds, subset = annot_aucell_level2 == ancestor_compartment)
+  
+  cluster_name = paste0("cluster_",level)
+  
+  if(dim(ds)[2]>70){ # if less than 50 cells, no clustering, no annotation
+    
+    ds = cluster_harmony(ds,level,ancestor_compartment,resolutions,cluster_name)
+    
+    # save level cluster into main_ds
+    clusters = ds@meta.data[[cluster_name]]
+    names(clusters) = colnames(ds)
+    main_ds = AddMetaData(main_ds, metadata = clusters, col.name = paste0(cluster_name,"_",ancestor_compartment))
+    
+    
+    
+    main_ds = run_annot(level,ds,ancestor_compartment, main_ds, MarkerDB,cluster_name)
+    
+  }  
+}
+
+```
+
+### basal
+
+```{r, warning=FALSE}
+
+
+
+if("basal"%in% names(table_level2)){
+  
+  ancestor_compartment = "basal"
+  
+  ds = subset(main_ds, subset = annot_aucell_level2 == ancestor_compartment)
+  
+  cluster_name = paste0("cluster_",level)
+  
+  if(dim(ds)[2]>70){ # if less than 50 cells, no clustering, no annotation
+    
+    ds = cluster_harmony(ds,level,ancestor_compartment,resolutions,cluster_name)
+    
+    # save level cluster into main_ds
+    clusters = ds@meta.data[[cluster_name]]
+    names(clusters) = colnames(ds)
+    main_ds = AddMetaData(main_ds, metadata = clusters, col.name = paste0(cluster_name,"_",ancestor_compartment))
+    
+    
+    
+    main_ds = run_annot(level,ds,ancestor_compartment, main_ds, MarkerDB,cluster_name)
+    
+  }  
+}
+```
+
+### endocrine
+
+```{r, warning=FALSE}
+
+if("endocrine"%in% names(table_level2)){
+  
+  ancestor_compartment = "endocrine"
+  
+  ds = subset(main_ds, subset = annot_aucell_level2 == ancestor_compartment)
+  
+  cluster_name = paste0("cluster_",level)
+  
+  if(dim(ds)[2]>70){ # if less than 50 cells, no clustering, no annotation
+    
+    ds = cluster_harmony(ds,level,ancestor_compartment,resolutions,cluster_name)
+    
+    # save level cluster into main_ds
+    clusters = ds@meta.data[[cluster_name]]
+    names(clusters) = colnames(ds)
+    main_ds = AddMetaData(main_ds, metadata = clusters, col.name = paste0(cluster_name,"_",ancestor_compartment))
+    
+    main_ds = run_annot(level,ds,ancestor_compartment, main_ds, MarkerDB,cluster_name)
+    
+    
+  }
+}
+
+```
+
+```{r}
+
+if (!"annot_aucell_level3" %in% colnames(main_ds@meta.data)){
+  main_ds$annot_aucell_level3 = NA
+}
+
+
+table_level3 = table(main_ds[[paste0("annot_aucell_",level)]])
+
+cat(paste0("\n\n Annotation ",level," ",ds_id,": \n\nmyCAF (", ifelse("myCAF" %in% names(table_level3), table_level3[["myCAF"]], 0),
+           "), iCAF (", ifelse("iCAF" %in% names(table_level3), table_level3[["iCAF"]], 0),
+           "), apCAF (", ifelse("apCAF" %in% names(table_level3), table_level3[["apCAF"]], 0),
+           "), b_cells (", ifelse("b_cells" %in% names(table_level3), table_level3[["b_cells"]], 0),
+           "), t_cells (", ifelse("t_cells" %in% names(table_level3), table_level3[["t_cells"]], 0),
+           "), dendritic_cells (", ifelse("dendritic_cells" %in% names(table_level3), table_level3[["dendritic_cells"]], 0),
+           "), monocytes (", ifelse("monocytes" %in% names(table_level3), table_level3[["monocytes"]], 0),
+           "), macrophages (", ifelse("macrophages" %in% names(table_level3), table_level3[["macrophages"]], 0),
+           "), endocrine_alpha (", ifelse("endocrine_alpha" %in% names(table_level3), table_level3[["endocrine_alpha"]], 0),
+           "), endocrine_beta (", ifelse("endocrine_beta" %in% names(table_level3), table_level3[["endocrine_beta"]], 0),
+           "), endocrine_delta (", ifelse("endocrine_delta" %in% names(table_level3), table_level3[["endocrine_delta"]], 0),
+           "), endocrine_gamma (", ifelse("endocrine_gamma" %in% names(table_level3), table_level3[["endocrine_gamma"]], 0),
+           "), classic_type_a (", ifelse("classic_type_a" %in% names(table_level3), table_level3[["classic_type_a"]], 0),
+           "), classic_type_b (", ifelse("classic_type_b" %in% names(table_level3), table_level3[["classic_type_b"]], 0),
+           "), basal_type_a (", ifelse("basal_type_a" %in% names(table_level3), table_level3[["basal_type_a"]], 0),
+           "), basal_type_b (", ifelse("basal_type_b" %in% names(table_level3), table_level3[["basal_type_b"]], 0),
+           ")\n\n"
+))
+
+```
+
+## level 4
+
+```{r}
+level = "level4"
+
+```
+
+### macrophages
+
+```{r, warning=FALSE}
+
+
+if("macrophages"%in% names(table_level3)){
+  
+  ancestor_compartment = "macrophages"
+  
+  ds = subset(main_ds, subset = annot_aucell_level3 == ancestor_compartment)
+  
+  cluster_name = paste0("cluster_",level)
+  
+  if(dim(ds)[2]>70){ # if less than 50 cells, no clustering, no annotation
+    
+    ds = cluster_harmony(ds,level,ancestor_compartment,resolutions,cluster_name)
+    
+    # save level cluster into main_ds
+    clusters = ds@meta.data[[cluster_name]]
+    names(clusters) = colnames(ds)
+    main_ds = AddMetaData(main_ds, metadata = clusters, col.name = paste0(cluster_name,"_",ancestor_compartment))
+    
+    
+    
+    main_ds = run_annot(level,ds,ancestor_compartment, main_ds, MarkerDB,cluster_name)
+    
+  }  
+}
+```
+
+```{r}
+
+
+if (!"annot_aucell_level4" %in% colnames(main_ds@meta.data)){
+  main_ds$annot_aucell_level4 = NA
+}
+
+
+table_level4 = table(main_ds[[paste0("annot_aucell_",level)]])
+
+cat(paste0("\n\n Annotation ",level," ",ds_id,": \n\nmoMAC (", ifelse("moMAC" %in% names(table_level4), table_level4[["moMAC"]], 0),
+           "), trMAC (", ifelse("trMAC" %in% names(table_level4), table_level4[["trMAC"]], 0),
+           "), m1_macrophages (", ifelse("m1_macrophages" %in% names(table_level4), table_level4[["m1_macrophages"]], 0),
+           "), m2_macrophages (", ifelse("m2_macrophages" %in% names(table_level4), table_level4[["m2_macrophages"]], 0),
+           "), pi_TAM (", ifelse("pi_TAM" %in% names(table_level4), table_level4[["pi_TAM"]], 0),
+           "), pt_TAM (", ifelse("pt_TAM" %in% names(table_level4), table_level4[["pt_TAM"]], 0),
+           ")\n\n"
+))
+
+```
+
+# Add final annot
+
+```{r}
+is_good_annot = function(x) {
+  !is.na(x) & x != "" & !(x %in% c("not_assigned", "ambiguity",NA))
+}
+add_final_annotation_aucell = function(ds) {
+  meta = ds@meta.data
+  meta$final_aucell_annotation = with(meta, ifelse(
+    is_good_annot(annot_aucell_level4),
+    annot_aucell_level4,
+    ifelse(
+      is_good_annot(annot_aucell_level3),
+      annot_aucell_level3,
+      ifelse(
+        is_good_annot(annot_aucell_level2),
+        annot_aucell_level2,
+        ifelse(
+          is_good_annot(annot_aucell_level1),
+          annot_aucell_level1,
+          NA
+        )
+      )
+    )
+  ))
+  ds@meta.data = meta
+  return(ds)
+}
+
+main_ds = add_final_annotation_aucell(main_ds)
+
+
+main_ds@meta.data$sample_tissue = paste(main_ds@meta.data$sample, main_ds@meta.data$tissue, sep = "_")
+
+
+
+```
+
+
+# Vizualisation 
+
+
+## Heatmap annotation by sample
+
+```{r}
+plot_celltype_heatmap(
+  main_ds,
+  annotation_col = paste0("final_",cell_labelling_method,"_annotation"),
+  desired_order = desired_order,
+  show_counts = FALSE
+)
+
+plot_celltype_heatmap(
+  main_ds,
+  annotation_col = paste0("final_",cell_labelling_method,"_annotation"),
+  desired_order = desired_order,
+  show_counts = TRUE
+)
+
+```
+
+
+
+## Comparison new annotation and published (if available)
+
+
+```{r}
+if(
+    length(levels(as.factor(main_ds$published_annotation))) > 1 &
+    levels(as.factor(main_ds$published_annotation))[1] != "NA" &
+    !all(is.na(main_ds[[paste0("final_",cell_labelling_method,"_annotation")]]))) 
+  { # test if published annotation available in metadata
+ 
+   p = plot_annotation_contingency(
+    main_ds,
+    published_col  = "published_annotation",
+    annotation_col = paste0("final_",cell_labelling_method,"_annotation")
+  )
+
+  p
+}
+
+```
+
+## Full annotation process 
+
+```{r}
+annot_cols = c(
+  paste0("annot_",cell_labelling_method,"_level1"),
+  paste0("annot_",cell_labelling_method,"_level2"),
+  paste0("annot_",cell_labelling_method,"_level3"),
+  paste0("annot_",cell_labelling_method,"_level4")
+)
+```
+
+
+### Alluvial plot (chat gpt)
+
+```{r}
+
+plot_stepwise_alluvial(
+  main_ds,
+  annot_cols,
+  desired_order, # defined in same sourced R scripts as function
+  cell_type_colors, # defined sourced in R script
+  show_counts = FALSE,
+  show_not_assigned = FALSE
+)
+
+
+plot_stepwise_alluvial(
+  main_ds,
+  annot_cols,
+  desired_order, # defined in same sourced R scripts as function
+  cell_type_colors, # defined sourced in R script
+  show_counts = TRUE,
+  show_not_assigned = FALSE
+)
+
+
+
+plot_stepwise_alluvial(
+  main_ds,
+  annot_cols,
+  desired_order, # defined in same sourced R scripts as function
+  cell_type_colors, # defined sourced in R script
+  show_counts = FALSE,
+  show_not_assigned = TRUE
+)
+
+
+plot_stepwise_alluvial(
+  main_ds,
+  annot_cols,
+  desired_order, # defined in same sourced R scripts as function
+  cell_type_colors, # defined sourced in R script
+  show_counts = TRUE,
+  show_not_assigned = TRUE
+)
+```
+
+
+
+
+
+### Dendrogram
+
+```{r}
+tree = build_annotation_tree(
+  main_ds,
+  annot_cols,
+  cell_type_colors)
+
+graph = ToDiagrammeRGraph(tree)
+DiagrammeR::render_graph(graph)
+```
+
+
+
+
+
+# Save
+
+```{r}
+
+saveRDS(main_ds, output_seurat)
+write.csv(main_ds@meta.data, output_md)
+
+```
+
+
+
+# Session info
+
+```{r}
+pander::pander( sessionInfo())
+```
+
+

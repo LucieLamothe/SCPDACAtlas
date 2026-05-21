@@ -1,0 +1,213 @@
+---
+title: "04_pool"
+author: "Lucie Lamothe"
+date: "2026-04-24"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    code_folding: hide
+params:
+  params_json: ""
+  output_dir: ""
+  tissue_list: ""
+  base_path: ""
+  md_to_pool: ""
+  reduced_pooled_ds_output: ""
+  
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Goals 
+
+Goal is to pool all ds and their annotation and generate z score for plot on script 06
+
+
+```{r}
+cat("This script concerns tissues ", paste(params$tissue_list, collapse = ", "), "\n")
+```
+
+
+# Libraires
+
+```{r}
+suppressMessages(library(Seurat))
+suppressWarnings(library(jsonlite))
+
+```
+
+
+
+# Function
+
+
+# Datas
+
+
+
+```{r}
+# md_to_pool = "fine_consensus_annotation"
+# tissue_list = c("pt","h","adj")
+# output_dir = "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output"
+# params_json = jsonlite::fromJSON("/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/04_pool_params.json")
+
+# seurat_rds_files = c(
+# 
+# 
+#    "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.1_fgsea_annot_kim_s_2024_pt_h_adj.rds",
+#     "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.1_fgsea_annot_lin_w_2020_pt_h_adj.rds",
+#     "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.1_fgsea_annot_peng_k_2019_pt_h_adj.rds",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.1_fgsea_annot_moncada_r_2020_pt_h_adj.rds",
+#        "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_02_cell_labelling_output/SUBSET_02.1_fgsea_annot_werba_g_2023_pt_h_adj.rds"
+# )
+# 
+# consensus_md_files = c(
+# 
+#     "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_03_consensus_annotation_output/SUBSET_03_consensus_annot_md_kim_s_2024_pt_h_adj.csv",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_03_consensus_annotation_output/SUBSET_03_consensus_annot_md_lin_w_2020_pt_h_adj.csv",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_03_consensus_annotation_output/SUBSET_03_consensus_annot_md_peng_k_2019_pt_h_adj.csv",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_03_consensus_annotation_output/SUBSET_03_consensus_annot_md_moncada_r_2020_pt_h_adj.csv",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_03_consensus_annotation_output/SUBSET_03_consensus_annot_md_werba_g_2023_pt_h_adj.csv"
+# )
+# 
+# counts_output = c(
+# 
+#     "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_counts_fine_consensus_annot_md_kim_s_2024_pt_h_adj.csv",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_counts_fine_consensus_annot_md_lin_w_2020_pt_h_adj.csv",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_counts_fine_consensus_annot_md_peng_k_2019_pt_h_adj.csv",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_counts_fine_consensus_annot_md_moncada_r_2020_pt_h_adj.csv",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_counts_fine_consensus_annot_md_werba_g_2023_pt_h_adj.csv"
+# )
+# 
+# md_output = c(
+# 
+#     "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_md_fine_consensus_annot_md_kim_s_2024_pt_h_adj.csv",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_md_fine_consensus_annot_md_lin_w_2020_pt_h_adj.csv",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_md_fine_consensus_annot_md_peng_k_2019_pt_h_adj.csv",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_md_fine_consensus_annot_md_moncada_r_2020_pt_h_adj.csv",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_md_fine_consensus_annot_md_werba_g_2023_pt_h_adj.csv"
+# )
+# 
+# reduced_ds_output = c(
+# 
+#     "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_fine_consensus_annot_md_kim_s_2024_pt_h_adj.rds",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_fine_consensus_annot_md_lin_w_2020_pt_h_adj.rds",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_fine_consensus_annot_md_peng_k_2019_pt_h_adj.rds",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_fine_consensus_annot_md_moncada_r_2020_pt_h_adj.rds",
+#      "/home/lamothlu/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_fine_consensus_annot_md_werba_g_2023_pt_h_adj.rds"
+# )
+
+```
+
+```{r}
+params_json = jsonlite::fromJSON(params$params_json)
+consensus_md_files = params_json$consensus_md_files
+seurat_rds_files = params_json$seurat_rds_files
+reduced_ds_output = params_json$reduced_ds_output
+counts_output = params_json$counts_output
+md_output = params_json$md_output
+md_to_pool = params$md_to_pool
+output_dir = params$output_dir
+reduced_pooled_ds_output = params$reduced_pooled_ds_output
+
+```
+
+
+# Main
+
+## Initialize with first ds 
+
+```{r}
+annot = read.csv(consensus_md_files[1], row.names = 1)
+ds = readRDS(seurat_rds_files[1])
+ds_id = ds$ds_id[1]
+ds@meta.data = annot
+cells_keep = rownames(ds@meta.data)[!is.na(ds[[md_to_pool]])] # only keep annotated cells
+ds = subset(ds, cells = cells_keep)
+
+write.csv(as.matrix(ds@assays$RNA$counts), counts_output[1])
+write.csv(ds@meta.data, md_output[1])
+
+saveRDS(ds, reduced_ds_output[1])
+
+reduced_pooled_ds = ds
+
+  rm(ds,cells_keep)
+  gc()
+  
+```
+
+## Loop over all ds 
+
+```{r}
+
+for (i in 2:length(seurat_rds_files)) {
+  annot = read.csv(consensus_md_files[i], row.names = 1)
+  
+  ds = readRDS(seurat_rds_files[i])
+  ds_id = ds$ds_id[1]
+  
+  print(ds_id)
+  
+  ds@meta.data = annot
+  cells_keep = rownames(ds@meta.data)[!is.na(ds[[md_to_pool]])] # only keep annotated cells
+  
+  if(length(cells_keep) > 0){
+
+  
+  ds = subset(ds, cells = cells_keep)
+  
+  # save counts metadat and rds 
+  
+  write.csv(as.matrix(ds@assays$RNA$counts), counts_output[i])
+  write.csv(ds@meta.data, md_output[i])
+  
+  saveRDS(ds, reduced_ds_output[i])
+  
+  # merge all ds
+  reduced_pooled_ds = merge(x = reduced_pooled_ds, y = ds, project = "pooled")
+  
+  # remove ds from memory
+  
+  rm(ds,cells_keep)
+  gc()
+  } else {
+    
+  write.csv(NULL, counts_output[i])
+  write.csv(NULL, md_output[i])
+  
+  saveRDS(NULL, reduced_ds_output[i])
+    
+  }
+}
+
+```
+
+
+
+# Save
+
+```{r}
+
+
+saveRDS(reduced_pooled_ds,reduced_pooled_ds_output)
+
+
+```
+
+
+
+
+# Session info
+
+```{r}
+pander::pander( sessionInfo())
+```
+
+
+

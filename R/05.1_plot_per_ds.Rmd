@@ -1,0 +1,269 @@
+---
+title: "05 Plot per ds "
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    code_folding: hide
+date: "2025-11-12"
+params:
+  ds_file: ""
+  md_to_pool: ""
+  violin_plot_markers_file: ""
+  ds_id: ""
+  base_path: ""
+---
+
+# Goal 
+
+# Libraries 
+
+```{r}
+suppressMessages(library(Seurat))
+suppressMessages(library(ggplot2))
+
+
+
+#for cluster resolution choice
+suppressMessages(library(aricode))
+suppressMessages(library(mcclust))
+suppressMessages(library(clustree))
+
+#integration
+suppressMessages(library(harmony))
+
+
+```
+
+
+# Scripts Parameters
+
+```{r, message=FALSE, echo=FALSE, warning=FALSE}
+
+resolutions= c(0, 0.05, 0.2, 0.4, 0.6, 0.8, 1.0, 2.0) # for clustering function
+
+```
+
+# Functions
+base_path = "~/projects/pancreas_deconv_data/results/20260206"
+
+```{r}
+base_path = params$base_path
+```
+
+
+## cluster
+
+```{r}
+# Import chunks from source files
+source(paste0(base_path,"/R_code/clustering.R")) # for clustering resolution choice functions 
+```
+
+
+
+
+## Cluster and plot UMAP
+
+```{r}
+
+cluster_and_plot = function(ds, resolutions, md_to_pool){
+  
+    ds = suppressMessages(FindVariableFeatures(ds, nfeatures = 2000, selection.method = "vst"))
+    ds = suppressMessages(RunPCA(object = ds, assay = "RNA", npcs = 50))
+  if(length(unique(ds$sample)) > 1 ){  # integration if only one sample in tge ds
+    # Run harmony
+    suppressMessages(
+      ds <- RunHarmony(object = ds,
+                       assay.use = "RNA",
+                       dims = 1:50, 
+                       group.by.vars = "sample", 
+                       plot_convergence = FALSE  # change??
+      ) )
+    reduction = "harmony"
+  } else {
+    reduction = "pca"
+  }
+  
+  
+  
+  ds = suppressMessages(FindNeighbors(ds, reduction = reduction, dims = 1:30)) 
+  invisible(capture.output({
+    ds = FindClusters(ds, resolution =resolutions)  #generates a new metadata field seurat_clusters, and RNA_snn_res.1 (when resolution = 1), active ident is changed to the cluster number. 
+  }))
+  
+  print(clustree(ds, prefix = "RNA_snn_res."))
+  
+  # Choice of resolution 
+  result = find_best_resolution_vi_ami(ds, resolutions)
+  
+  cat("Best resolution (AMI + VI):", result$best_resolution, "\n")
+  print(result$comparison_table)
+  
+  chosen_res = result$best_resolution
+  chosen_ident = paste0("RNA_snn_res.", chosen_res)
+  
+  
+  # if only one cluster with best resolution chose the next resolution
+  
+  if (length(levels(ds[[chosen_ident]][, 1])) == 1) {
+    chosen_res = resolutions[which(resolutions == chosen_res)+1] # here not testing if out of bounds /!\ 
+    chosen_ident = paste0("RNA_snn_res.", chosen_res)
+  }
+  
+  Idents(ds) = ds[[chosen_ident]][, 1]
+  
+  ds = suppressMessages(suppressWarnings(RunUMAP(ds, reduction = reduction, dims = 1:30, min.dist = 0.8, local.connectivity = 80, assay="RNA")))
+
+  ds_id = ds$ds_id[1]
+  plot_title = paste("UMAP -",ds_id," - ", md_to_pool)
+  
+  present_labels = unique(as.character(ds[[md_to_pool]][, 1]))
+  color_subset = cell_type_colors[names(cell_type_colors) %in% present_labels]
+  
+  p = DimPlot(ds, reduction = "umap", group.by = md_to_pool, label = TRUE, cols = color_subset) + 
+    ggtitle(plot_title)
+  print(p)
+
+}
+
+```
+
+## colors
+
+
+```{r}
+# Import chunks from source files
+source(paste0(base_path,"/R_code/cell_type_colors.R"))
+
+
+```
+
+
+# Datas
+
+```{r}
+# ds_file = "~/projects/pancreas_deconv_data/results/20260206/SUBSET_04_pool_output/SUBSET_04_fine_consensus_annot_md_peng_k_2019_pt_h_adj.rds"
+# ds_id = as.character(unique(ds$ds_id))
+# 
+# 
+# 
+# md_to_pool = "fine_consensus_annotation"
+# 
+# violin_plot_markers_file = "~/projects/pancreas_deconv_data/results/20260206/supp/violin_plot_markers.csv"
+
+```
+
+
+```{r}
+ds_file =  params$ds_file
+md_to_pool =  params$md_to_pool
+violin_plot_markers_file = params$violin_plot_markers_file
+ds_id = params$ds_id
+
+ds = readRDS(ds_file)
+violin_plot_markers = read.csv(violin_plot_markers_file)
+
+
+```
+
+# Main 
+
+## UMAP consensus labelling
+
+```{r}
+
+cluster_and_plot(ds, resolutions, md_to_pool)
+
+```
+
+
+## Violin plots 
+
+
+```{r, results='asis'}
+
+present_genes = violin_plot_markers$gene[
+  violin_plot_markers$gene %in% Features(ds)
+]
+
+filtered_markers = violin_plot_markers[violin_plot_markers$gene %in% present_genes, ]
+
+for(ct in unique(filtered_markers$ct)) {
+  
+  cat("### ", ct, "\n\n")
+
+  genes_ct = filtered_markers$gene[filtered_markers$ct == ct]
+
+  lapply(genes_ct, function(gene) {
+
+    print(VlnPlot(
+      ds,
+      features = gene,
+      group.by = "coarse_consensus_annotation",
+      pt.size = 0,
+      log = TRUE
+    ) + ggtitle(paste0(gene, " (", ct, ")"))
+  )
+  })
+
+
+  cat("\n\n")
+
+}
+    
+```
+
+
+## Contengency table consensus vs published annot 
+
+```{r}
+      md = ds@meta.data
+      annotation_tab = data.frame(pub = md$published_annotation, annot= md[[md_to_pool]])
+
+        if(  length(levels(as.factor(annotation_tab$pub))) > 1 &&
+  !is.na(levels(as.factor(annotation_tab$pub))[1]) &&
+  !is.na(levels(as.factor(as.character(annotation_tab$annot)))[1])) { # test if published annotation available in metadata and if annotation to compare is not empty
+        
+          contingency_df = as.data.frame(table(annotation_tab))
+          contingency_df = contingency_df[contingency_df$Freq != 0,] # remove row with not contingency 
+          
+          # plot with counts
+            plot = ggplot(contingency_df, aes(x = pub, y = annot, fill = Freq)) +
+            geom_tile(color = "white") +
+              geom_text(aes(label = Freq), size = 3) +
+              scale_fill_gradientn(colors = c("khaki","darkorange2", "red4")) +
+            labs(
+              x = "Published Cell Type Labels",
+              y = md_to_pool,
+              title = paste0("Comparison of Published vs consensus Annotations - ", ds_id),
+              fill = "Count"
+            ) +
+            theme_minimal() +
+            theme(
+              axis.text.x = element_text(angle = 45, hjust = 1),
+              panel.grid = element_blank()
+            )
+            
+
+        }
+    
+print(plot)
+
+
+```
+
+
+# Save
+
+
+
+
+# Session info
+
+```{r}
+pander::pander( sessionInfo())
+```
+
+
+

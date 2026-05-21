@@ -1,0 +1,1551 @@
+"","X","Level","Ancestor_Compartment","Gene","Compartment","Source","Confirmed_source"
+"1",1,"Level1","Root","DCN","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"2",2,"Level1","Root","PCOLCE","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"3",3,"Level1","Root","TIMP3","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"4",4,"Level1","Root","GAS7","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"5",5,"Level1","Root","MMP2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"6",6,"Level1","Root","COL1A1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"7",7,"Level1","Root","IGFBP5","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"8",8,"Level1","Root","BASP1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"9",9,"Level1","Root","GPNMB","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"10",10,"Level1","Root","TAGLN","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"11",11,"Level1","Root","MGP","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"12",12,"Level1","Root","CYR61","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"13",13,"Level1","Root","FBLN5","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"14",14,"Level1","Root","SPARC","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"15",15,"Level1","Root","NTM","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"16",16,"Level1","Root","ENG","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"17",17,"Level1","Root","IGFBP7","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"18",18,"Level1","Root","PLXDC2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"19",19,"Level1","Root","ARHGEF6","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"20",20,"Level1","Root","FGFR1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"21",21,"Level1","Root","CRISPLD2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"22",22,"Level1","Root","THBS1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"23",23,"Level1","Root","CTGF","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"24",24,"Level1","Root","COL12A1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"25",25,"Level1","Root","FN1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"26",26,"Level1","Root","C1S","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"27",27,"Level1","Root","TCF4","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"28",28,"Level1","Root","CALD1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"29",29,"Level1","Root","DKK3","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"30",30,"Level1","Root","MPEG1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"31",31,"Level1","Root","EGR2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"32",32,"Level1","Root","COL6A2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"33",33,"Level1","Root","C1R","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"34",34,"Level1","Root","RGS1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"35",35,"Level1","Root","SDC2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"36",36,"Level1","Root","DLC1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"37",37,"Level1","Root","FCGR2A","Stroma","Hu C, Nucleic Acids Research (2023) - Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"38",38,"Level1","Root","HTRA1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"39",39,"Level1","Root","ZEB2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"40",40,"Level1","Root","VIM","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"41",41,"Level1","Root","FCGR3A","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"42",42,"Level1","Root","FMNL3","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"43",43,"Level1","Root","LGALS1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"44",44,"Level1","Root","NUAK1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"45",45,"Level1","Root","PXDN","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"46",46,"Level1","Root","MSR1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"47",47,"Level1","Root","CST1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"48",48,"Level1","Root","GEM","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"49",49,"Level1","Root","SERPINE1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"50",50,"Level1","Root","MYLK","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"51",51,"Level1","Root","PLXNC1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"52",52,"Level1","Root","FSTL1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"53",53,"Level1","Root","PMP22","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"54",54,"Level1","Root","OLR1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"55",55,"Level1","Root","HEG1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"56",56,"Level1","Root","RAB31","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"57",57,"Level1","Root","WIPF1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"58",58,"Level1","Root","A2M","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"59",59,"Level1","Root","IGFBP3","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"60",60,"Level1","Root","IL1R1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"61",61,"Level1","Root","GNB4","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"62",62,"Level1","Root","EFEMP1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"63",63,"Level1","Root","VCAN","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"64",64,"Level1","Root","PTPRC","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"65",65,"Level1","Root","COL6A1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"66",66,"Level1","Root","FGL2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"67",67,"Level1","Root","NDNF","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"68",68,"Level1","Root","LAPTM5","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"69",69,"Level1","Root","CCND2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"70",70,"Level1","Root","CYBB","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"71",71,"Level1","Root","EVI2B","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"72",72,"Level1","Root","MXRA7","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"73",73,"Level1","Root","TPM2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"74",74,"Level1","Root","PDE3A","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"75",75,"Level1","Root","LTBP1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"76",76,"Level1","Root","TNS1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"77",77,"Level1","Root","TSHZ2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"78",78,"Level1","Root","NID1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"79",79,"Level1","Root","PECAM1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"80",80,"Level1","Root","CD93","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"81",81,"Level1","Root","ENTPD1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"82",82,"Level1","Root","STC1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"83",83,"Level1","Root","SLC2A3","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"84",84,"Level1","Root","SRGN","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"85",85,"Level1","Root","PRSS23","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"86",86,"Level1","Root","PTGIS","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"87",87,"Level1","Root","MAP1B","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"88",88,"Level1","Root","FBXO32","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"89",89,"Level1","Root","ABCA1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"90",90,"Level1","Root","RUNX2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"91",91,"Level1","Root","SERPINH1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"92",92,"Level1","Root","GPX8","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"93",93,"Level1","Root","DAB2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"94",94,"Level1","Root","MEF2C","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"95",95,"Level1","Root","EPB41L2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"96",96,"Level1","Root","TLR4","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"97",97,"Level1","Root","CYBRD1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"98",98,"Level1","Root","TIMP2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"99",99,"Level1","Root","PRDM1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"100",100,"Level1","Root","FLNA","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"101",101,"Level1","Root","CHST11","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"102",102,"Level1","Root","IGFBP4","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"103",103,"Level1","Root","NOTCH3","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"104",104,"Level1","Root","CNN3","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"105",105,"Level1","Root","FRMD6","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"106",106,"Level1","Root","SYNE1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"107",107,"Level1","Root","GUCY1A3","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"108",108,"Level1","Root","PKD2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"109",109,"Level1","Root","FAM198B","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"110",110,"Level1","Root","SERPING1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"111",111,"Level1","Root","AKAP12","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"112",112,"Level1","Root","ABI3BP","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"113",113,"Level1","Root","SPSB1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"114",114,"Level1","Root","LAMB1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"115",115,"Level1","Root","AXL","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"116",116,"Level1","Root","TIMP1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"117",117,"Level1","Root","SNAI2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"118",118,"Level1","Root","HLA-DPB1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"119",119,"Level1","Root","PLOD2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"120",120,"Level1","Root","HLA-DPA1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"121",121,"Level1","Root","ITGA1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"122",122,"Level1","Root","MYO5A","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"123",123,"Level1","Root","SAMHD1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"124",124,"Level1","Root","CDKN2B","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"125",125,"Level1","Root","GJA1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"126",126,"Level1","Root","CXCR4","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"127",127,"Level1","Root","TMEM47","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"128",128,"Level1","Root","SYNPO","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"129",129,"Level1","Root","HLA-DQA1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"130",130,"Level1","Root","AMOTL1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"131",131,"Level1","Root","PEAK1","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"132",132,"Level1","Root","RSAD2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"133",133,"Level1","Root","GPX3","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"134",134,"Level1","Root","FAM129A","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"135",135,"Level1","Root","CITED2","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"136",136,"Level1","Root","MXRA5","Stroma","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"137",137,"Level1","Root","FAM46C","Stroma","Maurer C, Gut (2019)",""
+"138",138,"Level1","Root","LCP1","Stroma","Maurer C, Gut (2019)",""
+"139",139,"Level1","Root","SEMA3C","Stroma","Maurer C, Gut (2019)",""
+"140",140,"Level1","Root","CDC42EP3","Stroma","Maurer C, Gut (2019)",""
+"141",141,"Level1","Root","SASH1","Stroma","Maurer C, Gut (2019)",""
+"142",142,"Level1","Root","CDK14","Stroma","Maurer C, Gut (2019)",""
+"143",143,"Level1","Root","HSPG2","Stroma","Maurer C, Gut (2019)",""
+"144",144,"Level1","Root","SOCS3","Stroma","Maurer C, Gut (2019)",""
+"145",145,"Level1","Root","TGFBI","Stroma","Maurer C, Gut (2019)",""
+"146",146,"Level1","Root","MMP14","Stroma","Maurer C, Gut (2019)",""
+"147",147,"Level1","Root","SLC46A3","Stroma","Maurer C, Gut (2019)",""
+"148",148,"Level1","Root","CDH6","Stroma","Maurer C, Gut (2019)",""
+"149",149,"Level1","Root","ITPR1","Stroma","Maurer C, Gut (2019)",""
+"150",150,"Level1","Root","CD276","Stroma","Maurer C, Gut (2019)",""
+"151",151,"Level1","Root","KCTD12","Stroma","Maurer C, Gut (2019)",""
+"152",152,"Level1","Root","FOXO1","Stroma","Maurer C, Gut (2019)",""
+"153",153,"Level1","Root","NR4A2","Stroma","Maurer C, Gut (2019)",""
+"154",154,"Level1","Root","TSPYL4","Stroma","Maurer C, Gut (2019)",""
+"155",155,"Level1","Root","RAI14","Stroma","Maurer C, Gut (2019)",""
+"156",156,"Level1","Root","TPM1","Stroma","Maurer C, Gut (2019)",""
+"157",157,"Level1","Root","HLA-DRA","Stroma","Maurer C, Gut (2019)",""
+"158",158,"Level1","Root","CHSY1","Stroma","Maurer C, Gut (2019)",""
+"159",159,"Level1","Root","RGS2","Stroma","Maurer C, Gut (2019)",""
+"160",160,"Level1","Root","ARL4C","Stroma","Maurer C, Gut (2019)",""
+"161",161,"Level1","Root","NNMT","Stroma","Maurer C, Gut (2019)",""
+"162",162,"Level1","Root","CAV1","Stroma","Maurer C, Gut (2019)",""
+"163",163,"Level1","Root","DSEL","Stroma","Maurer C, Gut (2019)",""
+"164",164,"Level1","Root","GBP1","Stroma","Maurer C, Gut (2019)",""
+"165",165,"Level1","Root","PAG1","Stroma","Maurer C, Gut (2019)",""
+"166",166,"Level1","Root","ICAM1","Stroma","Maurer C, Gut (2019)",""
+"167",167,"Level1","Root","ETS1","Stroma","Maurer C, Gut (2019)",""
+"168",168,"Level1","Root","PAM","Stroma","Maurer C, Gut (2019)",""
+"169",169,"Level1","Root","PRCP","Stroma","Maurer C, Gut (2019)",""
+"170",170,"Level1","Root","CYB5R3","Stroma","Maurer C, Gut (2019)",""
+"171",171,"Level1","Root","STOM","Stroma","Maurer C, Gut (2019)",""
+"172",172,"Level1","Root","MICAL2","Stroma","Maurer C, Gut (2019)",""
+"173",173,"Level1","Root","BCAT1","Stroma","Maurer C, Gut (2019)",""
+"174",174,"Level1","Root","CTSB","Stroma","Maurer C, Gut (2019)",""
+"175",175,"Level1","Root","ABL2","Stroma","Maurer C, Gut (2019)",""
+"176",176,"Level1","Root","LHFPL2","Stroma","Maurer C, Gut (2019)",""
+"177",177,"Level1","Root","ATP6V1B2","Stroma","Maurer C, Gut (2019)",""
+"178",178,"Level1","Root","FTL","Stroma","Maurer C, Gut (2019)",""
+"179",179,"Level1","Root","HLA-DRB1","Stroma","Maurer C, Gut (2019)",""
+"180",180,"Level1","Root","VAT1","Stroma","Maurer C, Gut (2019)",""
+"181",181,"Level1","Root","GM2A","Stroma","Maurer C, Gut (2019)",""
+"182",182,"Level1","Root","SGK1","Stroma","Maurer C, Gut (2019)",""
+"183",183,"Level1","Root","CD74","Stroma","Maurer C, Gut (2019)",""
+"184",184,"Level1","Root","C3","Stroma","Maurer C, Gut (2019)",""
+"185",185,"Level1","Root","PSAP","Stroma","Maurer C, Gut (2019)",""
+"186",186,"Level1","Root","BICC1","Stroma","Maurer C, Gut (2019)",""
+"187",187,"Level1","Root","RHOBTB3","Stroma","Maurer C, Gut (2019)",""
+"188",188,"Level1","Root","GAB1","Stroma","Maurer C, Gut (2019)",""
+"189",189,"Level1","Root","ARHGDIB","Stroma","Maurer C, Gut (2019)",""
+"190",190,"Level1","Root","VCAM1","Stroma","Maurer C, Gut (2019)",""
+"191",191,"Level1","Root","MYADM","Stroma","Maurer C, Gut (2019)",""
+"192",192,"Level1","Root","RBMS1","Stroma","Maurer C, Gut (2019)",""
+"193",193,"Level1","Root","CRIM1","Stroma","Maurer C, Gut (2019)",""
+"194",194,"Level1","Root","ARID5B","Stroma","Maurer C, Gut (2019)",""
+"195",195,"Level1","Root","SEC14L1","Stroma","Maurer C, Gut (2019)",""
+"196",196,"Level1","Root","MSN","Stroma","Maurer C, Gut (2019)",""
+"197",197,"Level1","Root","FRY","Stroma","Maurer C, Gut (2019)",""
+"198",198,"Level1","Root","LDHB","Stroma","Maurer C, Gut (2019)",""
+"199",199,"Level1","Root","ZFHX3","Stroma","Maurer C, Gut (2019)",""
+"200",200,"Level1","Root","CRTC3","Stroma","Maurer C, Gut (2019)",""
+"201",201,"Level1","Root","BMP2K","Stroma","Maurer C, Gut (2019)",""
+"202",202,"Level1","Root","LIMS1","Stroma","Maurer C, Gut (2019)",""
+"203",203,"Level1","Root","SOD2","Stroma","Maurer C, Gut (2019)",""
+"204",204,"Level1","Root","SPRY1","Stroma","Maurer C, Gut (2019)",""
+"205",205,"Level1","Root","IL6ST","Stroma","Maurer C, Gut (2019)",""
+"206",206,"Level1","Root","EMP1","Stroma","Maurer C, Gut (2019)",""
+"207",207,"Level1","Root","GSN","Stroma","Maurer C, Gut (2019)",""
+"208",208,"Level1","Root","STK17B","Stroma","Maurer C, Gut (2019)",""
+"209",209,"Level1","Root","HERPUD1","Stroma","Maurer C, Gut (2019)",""
+"210",210,"Level1","Root","CD68","Stroma","Hu C, Nucleic Acids Research (2023) - Maurer C, Gut (2019)",""
+"211",211,"Level1","Root","FTO","Stroma","Maurer C, Gut (2019)",""
+"212",212,"Level1","Root","EGR1","Stroma","Maurer C, Gut (2019)",""
+"213",213,"Level1","Root","SIK1","Stroma","Maurer C, Gut (2019)",""
+"214",214,"Level1","Root","RSU1","Stroma","Maurer C, Gut (2019)",""
+"215",215,"Level1","Root","H2AFZ","Epithelium","Maurer C, Gut (2019)",""
+"216",216,"Level1","Root","GNE","Epithelium","Maurer C, Gut (2019)",""
+"217",217,"Level1","Root","ATAD2","Epithelium","Maurer C, Gut (2019)",""
+"218",218,"Level1","Root","NFE2L3","Epithelium","Maurer C, Gut (2019)",""
+"219",219,"Level1","Root","ATP9A","Epithelium","Maurer C, Gut (2019)",""
+"220",220,"Level1","Root","LMO7","Epithelium","Maurer C, Gut (2019)",""
+"221",221,"Level1","Root","WEE1","Epithelium","Maurer C, Gut (2019)",""
+"222",222,"Level1","Root","NET1","Epithelium","Maurer C, Gut (2019)",""
+"223",223,"Level1","Root","PMEPA1","Epithelium","Maurer C, Gut (2019)",""
+"224",224,"Level1","Root","PKP4","Epithelium","Maurer C, Gut (2019)",""
+"225",225,"Level1","Root","CSTB","Epithelium","Maurer C, Gut (2019)",""
+"226",226,"Level1","Root","FXYD5","Epithelium","Maurer C, Gut (2019)",""
+"227",227,"Level1","Root","MKI67","Epithelium","Maurer C, Gut (2019)",""
+"228",228,"Level1","Root","FLNB","Epithelium","Maurer C, Gut (2019)",""
+"229",229,"Level1","Root","ASAP2","Epithelium","Maurer C, Gut (2019)",""
+"230",230,"Level1","Root","TNFSF10","Epithelium","Maurer C, Gut (2019)",""
+"231",231,"Level1","Root","CERS6","Epithelium","Maurer C, Gut (2019)",""
+"232",232,"Level1","Root","TFRC","Epithelium","Maurer C, Gut (2019)",""
+"233",233,"Level1","Root","CLDN1","Epithelium","Maurer C, Gut (2019)",""
+"234",234,"Level1","Root","HSPD1","Epithelium","Maurer C, Gut (2019)",""
+"235",235,"Level1","Root","KIF20B","Epithelium","Maurer C, Gut (2019)",""
+"236",236,"Level1","Root","TRIM29","Epithelium","Maurer C, Gut (2019)",""
+"237",237,"Level1","Root","MBOAT2","Epithelium","Maurer C, Gut (2019)",""
+"238",238,"Level1","Root","NTN4","Epithelium","Maurer C, Gut (2019)",""
+"239",239,"Level1","Root","SLC2A1","Epithelium","Maurer C, Gut (2019)",""
+"240",240,"Level1","Root","MCCC2","Epithelium","Maurer C, Gut (2019)",""
+"241",241,"Level1","Root","IDI1","Epithelium","Maurer C, Gut (2019)",""
+"242",242,"Level1","Root","OSBPL3","Epithelium","Maurer C, Gut (2019)",""
+"243",243,"Level1","Root","S100A6","Epithelium","Maurer C, Gut (2019)",""
+"244",244,"Level1","Root","SSFA2","Epithelium","Maurer C, Gut (2019)",""
+"245",245,"Level1","Root","HMGCS1","Epithelium","Maurer C, Gut (2019)",""
+"246",246,"Level1","Root","AHNAK2","Epithelium","Maurer C, Gut (2019)",""
+"247",247,"Level1","Root","PTGS2","Epithelium","Maurer C, Gut (2019)",""
+"248",248,"Level1","Root","CENPF","Epithelium","Maurer C, Gut (2019)",""
+"249",249,"Level1","Root","SRD5A3","Epithelium","Maurer C, Gut (2019)",""
+"250",250,"Level1","Root","OAS1","Epithelium","Maurer C, Gut (2019)",""
+"251",251,"Level1","Root","SLC7A1","Epithelium","Maurer C, Gut (2019)",""
+"252",252,"Level1","Root","ARL6IP1","Epithelium","Maurer C, Gut (2019)",""
+"253",253,"Level1","Root","DPP4","Epithelium","Maurer C, Gut (2019)",""
+"254",254,"Level1","Root","GALNT5","Epithelium","Maurer C, Gut (2019)",""
+"255",255,"Level1","Root","MSMO1","Epithelium","Maurer C, Gut (2019)",""
+"256",256,"Level1","Root","HMGCR","Epithelium","Maurer C, Gut (2019)",""
+"257",257,"Level1","Root","IFI27","Epithelium","Maurer C, Gut (2019)",""
+"258",258,"Level1","Root","DUSP6","Epithelium","Maurer C, Gut (2019)",""
+"259",259,"Level1","Root","EFNB2","Epithelium","Maurer C, Gut (2019)",""
+"260",260,"Level1","Root","LYZ","Epithelium","Maurer C, Gut (2019)",""
+"261",261,"Level1","Root","JUP","Epithelium","Maurer C, Gut (2019)",""
+"262",262,"Level1","Root","RAB11FIP1","Epithelium","Maurer C, Gut (2019)",""
+"263",263,"Level1","Root","DSC2","Epithelium","Maurer C, Gut (2019)",""
+"264",264,"Level1","Root","INPP4B","Epithelium","Maurer C, Gut (2019)",""
+"265",265,"Level1","Root","PKP2","Epithelium","Maurer C, Gut (2019)",""
+"266",266,"Level1","Root","GATM","Epithelium","Maurer C, Gut (2019)",""
+"267",267,"Level1","Root","ITGB8","Epithelium","Maurer C, Gut (2019)",""
+"268",268,"Level1","Root","TOP2A","Epithelium","Maurer C, Gut (2019)",""
+"269",269,"Level1","Root","SQLE","Epithelium","Maurer C, Gut (2019)",""
+"270",270,"Level1","Root","TNFRSF21","Epithelium","Maurer C, Gut (2019)",""
+"271",271,"Level1","Root","TOB1","Epithelium","Maurer C, Gut (2019)",""
+"272",272,"Level1","Root","TM4SF1","Epithelium","Maurer C, Gut (2019)",""
+"273",273,"Level1","Root","ASPM","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"274",274,"Level1","Root","SERPINA1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"275",275,"Level1","Root","SCD","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"276",276,"Level1","Root","LAMB3","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"277",277,"Level1","Root","HMGA1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"278",278,"Level1","Root","RAB27B","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"279",279,"Level1","Root","LDLR","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"280",280,"Level1","Root","ANLN","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"281",281,"Level1","Root","SLC4A4","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"282",282,"Level1","Root","KRT7","Epithelium","Hu C, Nucleic Acids Research (2023) - Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"283",283,"Level1","Root","LAMC2","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"284",284,"Level1","Root","ITGA6","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"285",285,"Level1","Root","CFTR","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"286",286,"Level1","Root","MECOM","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"287",287,"Level1","Root","MUC16","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"288",288,"Level1","Root","REG1A","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"289",289,"Level1","Root","ECT2","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"290",290,"Level1","Root","SDC4","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"291",291,"Level1","Root","TNFRSF11B","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"292",292,"Level1","Root","WFDC2","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"293",293,"Level1","Root","MMP7","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"294",294,"Level1","Root","MMP1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"295",295,"Level1","Root","LAMA3","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"296",296,"Level1","Root","FERMT1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"297",297,"Level1","Root","PCDH1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"298",298,"Level1","Root","MACC1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"299",299,"Level1","Root","TACSTD2","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"300",300,"Level1","Root","CP","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"301",301,"Level1","Root","GPRC5A","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"302",302,"Level1","Root","ITGB6","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"303",303,"Level1","Root","KLK10","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"304",304,"Level1","Root","TNS4","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"305",305,"Level1","Root","ITGB4","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"306",306,"Level1","Root","S100A14","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"307",307,"Level1","Root","VNN1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"308",308,"Level1","Root","TSPAN1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"309",309,"Level1","Root","NQO1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"310",310,"Level1","Root","F5","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"311",311,"Level1","Root","CLDN4","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"312",312,"Level1","Root","COL17A1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"313",313,"Level1","Root","SLC12A2","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"314",314,"Level1","Root","FXYD3","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"315",315,"Level1","Root","DUOX2","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"316",316,"Level1","Root","SOX9","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"317",317,"Level1","Root","MAL2","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"318",318,"Level1","Root","C1orf116","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"319",319,"Level1","Root","ESRP1","Epithelium","Hu C, Nucleic Acids Research (2023) - Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"320",320,"Level1","Root","CLDN18","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"321",321,"Level1","Root","GDA","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"322",322,"Level1","Root","MUC3A","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"323",323,"Level1","Root","MUC6","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"324",324,"Level1","Root","ATP10B","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"325",325,"Level1","Root","CTSE","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"326",326,"Level1","Root","FLRT3","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"327",327,"Level1","Root","SERPINB5","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"328",328,"Level1","Root","PIGR","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"329",329,"Level1","Root","SLC7A11","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"330",330,"Level1","Root","CXCL5","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"331",331,"Level1","Root","LCN2","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"332",332,"Level1","Root","CEACAM1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"333",333,"Level1","Root","CLDN2","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"334",334,"Level1","Root","CEACAM6","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"335",335,"Level1","Root","TMPRSS4","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"336",336,"Level1","Root","DPCR1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"337",337,"Level1","Root","MUC5B","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"338",338,"Level1","Root","SLC6A14","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"339",339,"Level1","Root","CXCL17","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"340",340,"Level1","Root","AGR2","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"341",341,"Level1","Root","TCN1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"342",342,"Level1","Root","GCNT3","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"343",343,"Level1","Root","MUC4","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"344",344,"Level1","Root","CDH17","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"345",345,"Level1","Root","CEACAM5","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"346",346,"Level1","Root","WDR72","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"347",347,"Level1","Root","CYP3A5","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"348",348,"Level1","Root","VSIG1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"349",349,"Level1","Root","TSPAN8","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"350",350,"Level1","Root","TFF2","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"351",351,"Level1","Root","SPINK1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"352",352,"Level1","Root","TFF1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"353",353,"Level1","Root","MUC5AC","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"354",354,"Level1","Root","GABRP","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"355",355,"Level1","Root","OLFM4","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"356",356,"Level1","Root","DMBT1","Epithelium","Maurer C, Gut (2019)","Maurer C, Gut (2019) "
+"389",389,"Level2","Stroma","ACVRL1","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"390",390,"Level2","Stroma","APLN","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"391",391,"Level2","Stroma","BCL6B","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"392",392,"Level2","Stroma","BMP6","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"393",393,"Level2","Stroma","BMX","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"394",394,"Level2","Stroma","CDH5","Endothelium","Hu C, Nucleic Acids Research (2023) - Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"395",395,"Level2","Stroma","CLEC14A","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"396",396,"Level2","Stroma","CXorf36","Endothelium","Becht E, Genome Biol (2016)",""
+"397",397,"Level2","Stroma","EDN1","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"398",398,"Level2","Stroma","ELTD1","Endothelium","Becht E, Genome Biol (2016)",""
+"399",399,"Level2","Stroma","EMCN","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"400",400,"Level2","Stroma","ESAM","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"401",401,"Level2","Stroma","ESM1","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"402",402,"Level2","Stroma","FAM124B","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"403",403,"Level2","Stroma","HECW2","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"404",404,"Level2","Stroma","HHIP","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"405",405,"Level2","Stroma","KDR","Endothelium","Hu C, Nucleic Acids Research (2023) - Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"406",406,"Level2","Stroma","MMRN1","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"407",407,"Level2","Stroma","MMRN2","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"408",408,"Level2","Stroma","MYCT1","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"409",409,"Level2","Stroma","PALMD","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"410",410,"Level2","Stroma","PEAR1","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"411",411,"Level2","Stroma","PGF","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"412",412,"Level2","Stroma","PLXNA2","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"413",413,"Level2","Stroma","PTPRB","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"414",414,"Level2","Stroma","ROBO4","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"415",415,"Level2","Stroma","SDPR","Endothelium","Becht E, Genome Biol (2016)",""
+"416",416,"Level2","Stroma","SHANK3","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"417",417,"Level2","Stroma","SHE","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"418",418,"Level2","Stroma","TEK","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"419",419,"Level2","Stroma","TIE1","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"420",420,"Level2","Stroma","VEPH1","Endothelium","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"421",421,"Level2","Stroma","VWF","Endothelium","Hu C, Nucleic Acids Research (2023) - Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"422",422,"Level2","Stroma","COL1A1","Fibroblasts_Stellates","Hu C, Nucleic Acids Research (2023) - Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"423",423,"Level2","Stroma","COL3A1","Fibroblasts_Stellates","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"424",424,"Level2","Stroma","COL6A1","Fibroblasts_Stellates","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"425",425,"Level2","Stroma","COL6A2","Fibroblasts_Stellates","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"426",426,"Level2","Stroma","DCN","Fibroblasts_Stellates","Hu C, Nucleic Acids Research (2023) - Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"427",427,"Level2","Stroma","GREM1","Fibroblasts_Stellates","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"428",428,"Level2","Stroma","PAMR1","Fibroblasts_Stellates","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"429",429,"Level2","Stroma","TAGLN","Fibroblasts_Stellates","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"430",430,"Level2","Stroma","CD28","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"431",431,"Level2","Stroma","CD3D","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"432",432,"Level2","Stroma","CD3G","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"433",433,"Level2","Stroma","CD5","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"434",434,"Level2","Stroma","CD6","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"435",435,"Level2","Stroma","CHRM3-AS2","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"436",436,"Level2","Stroma","CTLA4","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"437",437,"Level2","Stroma","FLT3LG","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"438",438,"Level2","Stroma","ICOS","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"439",439,"Level2","Stroma","MAL","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"440",440,"Level2","Stroma","MGC40069","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"441",441,"Level2","Stroma","PBX4","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"442",442,"Level2","Stroma","SIRPG","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"443",443,"Level2","Stroma","THEMIS","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"444",444,"Level2","Stroma","TNFRSF25","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"445",445,"Level2","Stroma","TRAT1","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"446",446,"Level2","Stroma","BANK1","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"447",447,"Level2","Stroma","CD19","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"448",448,"Level2","Stroma","CD22","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"449",449,"Level2","Stroma","CD79A","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"450",450,"Level2","Stroma","CR2","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"451",451,"Level2","Stroma","FCRL2","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"452",452,"Level2","Stroma","IGKC","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"453",453,"Level2","Stroma","MS4A1","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"454",454,"Level2","Stroma","PAX5","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"455",455,"Level2","Stroma","CD160","Immune","Becht E, Genome Biol (2016)",""
+"456",456,"Level2","Stroma","KIR2DL1","Immune","Becht E, Genome Biol (2016)",""
+"457",457,"Level2","Stroma","KIR2DL3","Immune","Becht E, Genome Biol (2016)",""
+"458",458,"Level2","Stroma","KIR2DL4","Immune","Becht E, Genome Biol (2016)",""
+"459",459,"Level2","Stroma","KIR3DL1","Immune","Becht E, Genome Biol (2016)",""
+"460",460,"Level2","Stroma","KIR3DS1","Immune","Becht E, Genome Biol (2016)",""
+"461",461,"Level2","Stroma","NCR1","Immune","Becht E, Genome Biol (2016)",""
+"462",462,"Level2","Stroma","PTGDR","Immune","Becht E, Genome Biol (2016)",""
+"463",463,"Level2","Stroma","SH2D1B","Immune","Becht E, Genome Biol (2016)",""
+"464",464,"Level2","Stroma","ADAP2","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"465",465,"Level2","Stroma","CSF1R","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"466",466,"Level2","Stroma","FPR3","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"467",467,"Level2","Stroma","KYNU","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"468",468,"Level2","Stroma","PLA2G7","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"469",469,"Level2","Stroma","RASSF4","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"470",470,"Level2","Stroma","TFEC","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"471",471,"Level2","Stroma","CD1A","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"472",472,"Level2","Stroma","CD1B","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"473",473,"Level2","Stroma","CD1E","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"474",474,"Level2","Stroma","CLEC10A","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"475",475,"Level2","Stroma","CLIC2","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"476",476,"Level2","Stroma","WFDC21P","Immune","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"477",477,"Level2","Stroma","CA4","Immune","Becht E, Genome Biol (2016)",""
+"478",478,"Level2","Stroma","CEACAM3","Immune","Becht E, Genome Biol (2016)",""
+"479",479,"Level2","Stroma","CXCR1","Immune","Becht E, Genome Biol (2016)",""
+"480",480,"Level2","Stroma","CXCR2","Immune","Becht E, Genome Biol (2016)",""
+"481",481,"Level2","Stroma","CYP4F3","Immune","Becht E, Genome Biol (2016)",""
+"482",482,"Level2","Stroma","FCGR3B","Immune","Becht E, Genome Biol (2016)",""
+"483",483,"Level2","Stroma","HAL","Immune","Becht E, Genome Biol (2016)",""
+"484",484,"Level2","Stroma","KCNJ15","Immune","Becht E, Genome Biol (2016)",""
+"485",485,"Level2","Stroma","MEGF9","Immune","Becht E, Genome Biol (2016)",""
+"486",486,"Level2","Stroma","SLC25A37","Immune","Becht E, Genome Biol (2016)",""
+"487",487,"Level2","Stroma","STEAP4","Immune","Becht E, Genome Biol (2016)",""
+"488",488,"Level2","Stroma","TECPR2","Immune","Becht E, Genome Biol (2016)",""
+"489",489,"Level2","Stroma","TLE3","Immune","Becht E, Genome Biol (2016)",""
+"490",490,"Level2","Stroma","TNFRSF10C","Immune","Becht E, Genome Biol (2016)",""
+"491",491,"Level2","Stroma","VNN3","Immune","Becht E, Genome Biol (2016)",""
+"517",517,"Level2","Epithelium","PRSS1","Acinar","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"518",518,"Level2","Epithelium","CTRB1","Acinar","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"519",519,"Level2","Epithelium","CTRB2","Acinar","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"520",520,"Level2","Epithelium","REG1B","Acinar","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)",""
+"521",521,"Level2","Epithelium","CELA3A","Acinar","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"522",522,"Level2","Epithelium","CELA3B","Acinar","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"523",523,"Level2","Epithelium","PLA2G1B","Acinar","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"524",524,"Level2","Epithelium","PRSS2","Acinar","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"525",525,"Level2","Epithelium","SPINK1","Acinar","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"526",526,"Level2","Epithelium","CLPS","Acinar","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"527",527,"Level2","Epithelium","CPA1","Acinar","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"528",528,"Level2","Epithelium","CPA2","Acinar","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"529",529,"Level2","Epithelium","REG1A","Acinar","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"530",530,"Level2","Epithelium","PNLIP","Acinar","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"531",531,"Level2","Epithelium","SYCN","Acinar","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"532",532,"Level2","Epithelium","PNLIPRP1","Acinar","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"533",533,"Level2","Epithelium","CTRC","Acinar","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"534",534,"Level2","Epithelium","KLK1","Acinar","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"535",535,"Level2","Epithelium","CELA2A","Acinar","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"536",536,"Level2","Epithelium","CPB1","Acinar","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"537",537,"Level2","Epithelium","KRT19","Ductal","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"538",538,"Level2","Epithelium","KRT7","Ductal","Hu C, Nucleic Acids Research (2023) - Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"539",539,"Level2","Epithelium","TSPAN8","Ductal","Collisson E, Nat Med (2011) - Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017) - Baron M, Cell Sys (2016)",""
+"540",540,"Level2","Epithelium","SLPI","Ductal","Baron M, Cell Sys (2016)",""
+"541",541,"Level2","Epithelium","TACSTD2","Ductal","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"542",542,"Level2","Epithelium","ANXA2","Ductal","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"543",543,"Level2","Epithelium","S100A10","Ductal","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"544",544,"Level2","Epithelium","S100A11","Ductal","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"545",545,"Level2","Epithelium","KRT17","Ductal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"546",546,"Level2","Epithelium","KRT18","Ductal","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"547",547,"Level2","Epithelium","S100A16","Ductal","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"548",548,"Level2","Epithelium","S100A14","Ductal","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"549",549,"Level2","Epithelium","TPM1","Ductal","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"550",550,"Level2","Epithelium","UCA1","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"551",551,"Level2","Epithelium","S100A2","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"552",552,"Level2","Epithelium","LY6D","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"553",553,"Level2","Epithelium","SPRR3","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"554",554,"Level2","Epithelium","SPRR1B","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"555",555,"Level2","Epithelium","KRT15","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"556",556,"Level2","Epithelium","CST6","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"557",557,"Level2","Epithelium","SERPINB3","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"558",558,"Level2","Epithelium","KRT6A","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"559",559,"Level2","Epithelium","FAM83A","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"560",560,"Level2","Epithelium","SCEL","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"561",561,"Level2","Epithelium","FGFBP1","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"562",562,"Level2","Epithelium","GPR87","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"563",563,"Level2","Epithelium","MIR205HG","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"564",564,"Level2","Epithelium","GJB6","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"565",565,"Level2","Epithelium","A2ML1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"566",566,"Level2","Epithelium","CAV1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"567",567,"Level2","Epithelium","LDLRAD3","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"568",568,"Level2","Epithelium","HMGA2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"569",569,"Level2","Epithelium","ZBED2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"570",570,"Level2","Epithelium","EREG","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"571",571,"Level2","Epithelium","PTHLH","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"572",572,"Level2","Epithelium","KRT5","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"573",573,"Level2","Epithelium","IL1A","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"574",574,"Level2","Epithelium","TP63","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"575",575,"Level2","Epithelium","DSC3","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"576",576,"Level2","Epithelium","LYPD3","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"577",577,"Level2","Epithelium","IL20RB","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"578",578,"Level2","Epithelium","ARL4D","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"579",579,"Level2","Epithelium","FSCN1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"580",580,"Level2","Epithelium","PYGL","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"581",581,"Level2","Epithelium","PLEKHG5","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"582",582,"Level2","Epithelium","SNAI2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"583",583,"Level2","Epithelium","COL7A1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"584",584,"Level2","Epithelium","BNIP2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"585",585,"Level2","Epithelium","CD44","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"586",586,"Level2","Epithelium","DSG3","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"587",587,"Level2","Epithelium","FZD6","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"588",588,"Level2","Epithelium","KRT14","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"589",589,"Level2","Epithelium","TBC1D2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"590",590,"Level2","Epithelium","AMPD3","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"591",591,"Level2","Epithelium","CYP24A1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"592",592,"Level2","Epithelium","DCBLD2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"593",593,"Level2","Epithelium","MTSS1L","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"594",594,"Level2","Epithelium","KCNMB4","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"595",595,"Level2","Epithelium","ARNTL2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"596",596,"Level2","Epithelium","KIF18A","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"597",597,"Level2","Epithelium","ELK3","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"598",598,"Level2","Epithelium","NRP2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"599",599,"Level2","Epithelium","PMAIP1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"600",600,"Level2","Epithelium","CDA","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"601",601,"Level2","Epithelium","WNT7B","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"602",602,"Level2","Epithelium","KRT16","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"603",603,"Level2","Epithelium","SEMA3A","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"604",604,"Level2","Epithelium","BCAR3","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"605",605,"Level2","Epithelium","KLF7","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"606",606,"Level2","Epithelium","ZFP36L1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"607",607,"Level2","Epithelium","CD109","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"608",608,"Level2","Epithelium","CHST11","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"609",609,"Level2","Epithelium","PTGES","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"610",610,"Level2","Epithelium","RAB38","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"611",611,"Level2","Epithelium","AIG1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"612",612,"Level2","Epithelium","IGFBP6","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"613",613,"Level2","Epithelium","NT5E","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"614",614,"Level2","Epithelium","ANLN","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"615",615,"Level2","Epithelium","RASA1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"616",616,"Level2","Epithelium","PRNP","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"617",617,"Level2","Epithelium","LOXL4","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"618",618,"Level2","Epithelium","CLEC2B","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"619",619,"Level2","Epithelium","MMD","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"620",620,"Level2","Epithelium","TNNI2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"621",621,"Level2","Epithelium","SLC37A2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"622",622,"Level2","Epithelium","SLC16A3","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"623",623,"Level2","Epithelium","MAP4K4","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"624",624,"Level2","Epithelium","TNNT1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"625",625,"Level2","Epithelium","KRT13","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"626",626,"Level2","Epithelium","COL13A1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"627",627,"Level2","Epithelium","SIX4","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"628",628,"Level2","Epithelium","LARP6","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"629",629,"Level2","Epithelium","SOX7","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"630",630,"Level2","Epithelium","PKP1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"631",631,"Level2","Epithelium","GNA15","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"632",632,"Level2","Epithelium","ITGA3","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"633",633,"Level2","Epithelium","SLC5A3","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"634",634,"Level2","Epithelium","RHOD","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"635",635,"Level2","Epithelium","ADORA2B","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"636",636,"Level2","Epithelium","PAX8","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"637",637,"Level2","Epithelium","PAPPA","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"638",638,"Level2","Epithelium","TGM2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"639",639,"Level2","Epithelium","LRRC8A","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"640",640,"Level2","Epithelium","HRH1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"641",641,"Level2","Epithelium","PPL","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"642",642,"Level2","Epithelium","CELSR1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"643",643,"Level2","Epithelium","MUC16","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"644",644,"Level2","Epithelium","P4HA1","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"645",645,"Level2","Epithelium","AXL","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"646",646,"Level2","Epithelium","LETM2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"647",647,"Level2","Epithelium","SFN","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"648",648,"Level2","Epithelium","IL1RAP","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"649",649,"Level2","Epithelium","AHNAK2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"650",650,"Level2","Epithelium","CEP170","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"651",651,"Level2","Epithelium","LDHA","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"652",652,"Level2","Epithelium","ENO2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"653",653,"Level2","Epithelium","PPP1R13L","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"654",654,"Level2","Epithelium","FAM110A","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"655",655,"Level2","Epithelium","AMIGO2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"656",656,"Level2","Epithelium","P2RY2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"657",657,"Level2","Epithelium","DPYD","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"658",658,"Level2","Epithelium","UNC13D","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"659",659,"Level2","Epithelium","MYOF","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"660",660,"Level2","Epithelium","CAPRIN2","Basal","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"661",661,"Level2","Epithelium","LEMD1","Basal","Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"662",662,"Level2","Epithelium","DHRS9","Basal","Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"663",663,"Level2","Epithelium","TNS4","Basal","Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"664",664,"Level2","Epithelium","SLC2A1","Basal","Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"665",665,"Level2","Epithelium","VGLL1","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016)","Moffitt R, Nat Genet (2015)"
+"666",666,"Level2","Epithelium","CTSL2","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016)","Moffitt R, Nat Genet (2015)"
+"667",667,"Level2","Epithelium","KRT6C","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016)","Moffitt R, Nat Genet (2015)"
+"668",668,"Level2","Epithelium","SERPINB4","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016)","Moffitt R, Nat Genet (2015)"
+"669",669,"Level2","Epithelium","ANXA8L2","Basal","Moffitt R, Nat Genet (2015) - Bailey P, Nature(2016)","Moffitt R, Nat Genet (2015)"
+"670",670,"Level2","Epithelium","AATK","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"671",671,"Level2","Epithelium","ABCC3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"672",672,"Level2","Epithelium","ABHD14B","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"673",673,"Level2","Epithelium","ABHD17C","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"674",674,"Level2","Epithelium","ABHD2","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"675",675,"Level2","Epithelium","ABHD3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"676",676,"Level2","Epithelium","AC021218.2","Classic","Bailey P, Nature(2016) - Nicolle R, Cell Rep (2017)",""
+"677",677,"Level2","Epithelium","ACBD5","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"678",678,"Level2","Epithelium","ACKR4","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"679",679,"Level2","Epithelium","ACSL5","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"680",680,"Level2","Epithelium","ADAM28","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"681",681,"Level2","Epithelium","ADRA2A","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"682",682,"Level2","Epithelium","AGR2","Classic","Collisson E, Nat Med (2011) - Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)  -  Collisson E, Nat Med (2011)"
+"683",683,"Level2","Epithelium","AGR3","Classic","Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)"
+"684",684,"Level2","Epithelium","AHCYL2","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"685",685,"Level2","Epithelium","AKR1B10","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"686",686,"Level2","Epithelium","AKR7A3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"687",687,"Level2","Epithelium","ALDH2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"688",688,"Level2","Epithelium","ALDOB","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"689",689,"Level2","Epithelium","AMN","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"690",690,"Level2","Epithelium","ANG","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"691",691,"Level2","Epithelium","ANKS4B","Classic","Bailey P, Nature(2016) - Nicolle R, Cell Rep (2017)",""
+"692",692,"Level2","Epithelium","ANXA10","Classic","Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)"
+"693",693,"Level2","Epithelium","ANXA13","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"694",694,"Level2","Epithelium","AOC1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"695",695,"Level2","Epithelium","AP1M2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"696",696,"Level2","Epithelium","APOBEC1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"697",697,"Level2","Epithelium","ASPHD2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"698",698,"Level2","Epithelium","ATP10B","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Collisson E, Nat Med (2011)"
+"699",699,"Level2","Epithelium","ATP11A","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"700",700,"Level2","Epithelium","ATP1B1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"701",701,"Level2","Epithelium","ATP2A3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"702",702,"Level2","Epithelium","ATP7B","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"703",703,"Level2","Epithelium","ATP8B1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"704",704,"Level2","Epithelium","B3GALT5","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"705",705,"Level2","Epithelium","BAIAP2L2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"706",706,"Level2","Epithelium","BCAS1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"707",707,"Level2","Epithelium","BLNK","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"708",708,"Level2","Epithelium","BMP2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"709",709,"Level2","Epithelium","BTNL3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"710",710,"Level2","Epithelium","BTNL8","Classic","Bailey P, Nature(2016) - Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)"
+"711",711,"Level2","Epithelium","C1GALT1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"712",712,"Level2","Epithelium","C1orf106","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"713",713,"Level2","Epithelium","C1orf116","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"714",714,"Level2","Epithelium","C1orf210","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"715",715,"Level2","Epithelium","C2orf72","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"716",716,"Level2","Epithelium","C4BPB","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"717",717,"Level2","Epithelium","C4orf19","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"718",718,"Level2","Epithelium","C6orf222","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"719",719,"Level2","Epithelium","CA9","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"720",720,"Level2","Epithelium","CALML4","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"721",721,"Level2","Epithelium","CAPN5","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"722",722,"Level2","Epithelium","CAPN8","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018)","Collisson E, Nat Med (2011)"
+"723",723,"Level2","Epithelium","CAPN9","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"724",724,"Level2","Epithelium","CARD11","Classic","Bailey P, Nature(2016) - Nicolle R, Cell Rep (2017)",""
+"725",725,"Level2","Epithelium","CARD6","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"726",726,"Level2","Epithelium","CASP10","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"727",727,"Level2","Epithelium","CASR","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"728",728,"Level2","Epithelium","CCL15","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"729",729,"Level2","Epithelium","CDH17","Classic","Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)"
+"730",730,"Level2","Epithelium","CDHR2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"731",731,"Level2","Epithelium","CEACAM5","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018)","Collisson E, Nat Med (2011)"
+"732",732,"Level2","Epithelium","CEACAM6","Classic","Collisson E, Nat Med (2011) - Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)  -  Collisson E, Nat Med (2011)"
+"733",733,"Level2","Epithelium","CES2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"734",734,"Level2","Epithelium","CGN","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"735",735,"Level2","Epithelium","CIDEB","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"736",736,"Level2","Epithelium","CKMT1B","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"737",737,"Level2","Epithelium","CLDN18","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"738",738,"Level2","Epithelium","CLDN23","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"739",739,"Level2","Epithelium","CLRN3","Classic","Bailey P, Nature(2016) - Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"740",740,"Level2","Epithelium","CMPK1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"741",741,"Level2","Epithelium","CNNM1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"742",742,"Level2","Epithelium","COLCA1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"743",743,"Level2","Epithelium","COLCA2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"744",744,"Level2","Epithelium","COLGALT2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"745",745,"Level2","Epithelium","CREB3L1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"746",746,"Level2","Epithelium","CRYL1","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"747",747,"Level2","Epithelium","CTSE","Classic","Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)"
+"748",748,"Level2","Epithelium","CYP2C18","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"749",749,"Level2","Epithelium","CYP2C19","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"750",750,"Level2","Epithelium","CYP2C9","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"751",751,"Level2","Epithelium","CYP2J2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"752",752,"Level2","Epithelium","CYP2S1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"753",753,"Level2","Epithelium","CYP3A5","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"754",754,"Level2","Epithelium","CYP4F12","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"755",755,"Level2","Epithelium","CYP4F3","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"756",756,"Level2","Epithelium","CYSTM1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"757",757,"Level2","Epithelium","DDAH1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"758",758,"Level2","Epithelium","DDC","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"759",759,"Level2","Epithelium","DEGS2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"760",760,"Level2","Epithelium","DMBT1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"761",761,"Level2","Epithelium","DNM2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"762",762,"Level2","Epithelium","DNMBP","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"763",763,"Level2","Epithelium","DOK4","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"764",764,"Level2","Epithelium","DOPEY2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"765",765,"Level2","Epithelium","DPCR1","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"766",766,"Level2","Epithelium","DUOX2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"767",767,"Level2","Epithelium","DUOXA2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"768",768,"Level2","Epithelium","EDEM3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"769",769,"Level2","Epithelium","EDN3","Classic","Bailey P, Nature(2016) - Nicolle R, Cell Rep (2017)",""
+"770",770,"Level2","Epithelium","ELF3","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Collisson E, Nat Med (2011)"
+"771",771,"Level2","Epithelium","EPCAM","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"772",772,"Level2","Epithelium","EPS8L3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"773",773,"Level2","Epithelium","ERBB2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"774",774,"Level2","Epithelium","ERBB3","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018)","Collisson E, Nat Med (2011)"
+"775",775,"Level2","Epithelium","ERN2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"776",776,"Level2","Epithelium","ETHE1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"777",777,"Level2","Epithelium","ETNK1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"778",778,"Level2","Epithelium","EXOC6","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"779",779,"Level2","Epithelium","FAM160A2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"780",780,"Level2","Epithelium","FAM177B","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"781",781,"Level2","Epithelium","FAM3D","Classic","Bailey P, Nature(2016) - Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)"
+"782",782,"Level2","Epithelium","FAM83E","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"783",783,"Level2","Epithelium","FBP1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"784",784,"Level2","Epithelium","FBXO34","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"785",785,"Level2","Epithelium","FER1L6","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"786",786,"Level2","Epithelium","FGD4","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"787",787,"Level2","Epithelium","FGFR2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"788",788,"Level2","Epithelium","FGFR4","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"789",789,"Level2","Epithelium","FMN1","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"790",790,"Level2","Epithelium","FNIP2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"791",791,"Level2","Epithelium","FOXA3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"792",792,"Level2","Epithelium","FOXP4","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"793",793,"Level2","Epithelium","FOXQ1","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018)","Collisson E, Nat Med (2011)"
+"794",794,"Level2","Epithelium","FRAT2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"795",795,"Level2","Epithelium","FUT2","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"796",796,"Level2","Epithelium","FUT3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"797",797,"Level2","Epithelium","FUT4","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"798",798,"Level2","Epithelium","FUT6","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"799",799,"Level2","Epithelium","FXYD3","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018)","Collisson E, Nat Med (2011)"
+"800",800,"Level2","Epithelium","GALM","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"801",801,"Level2","Epithelium","GALNT12","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"802",802,"Level2","Epithelium","GATA6","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"803",803,"Level2","Epithelium","GCKR","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"804",804,"Level2","Epithelium","GCNT1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"805",805,"Level2","Epithelium","GFPT1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"806",806,"Level2","Epithelium","GPR160","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"807",807,"Level2","Epithelium","GPRC5A","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018)","Collisson E, Nat Med (2011)"
+"808",808,"Level2","Epithelium","GPX2","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018)","Collisson E, Nat Med (2011)"
+"809",809,"Level2","Epithelium","GRAMD1B","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"810",810,"Level2","Epithelium","GRTP1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"811",811,"Level2","Epithelium","GSKIP","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"812",812,"Level2","Epithelium","GSTM4","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"813",813,"Level2","Epithelium","HDHD3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"814",814,"Level2","Epithelium","HHLA2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"815",815,"Level2","Epithelium","HMGCS2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"816",816,"Level2","Epithelium","HNF1A","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"817",817,"Level2","Epithelium","HNF1B","Classic","Hu C, Nucleic Acids Research (2023) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"818",818,"Level2","Epithelium","HNF4A","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"819",819,"Level2","Epithelium","HSD17B2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"820",820,"Level2","Epithelium","IFT172","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"821",821,"Level2","Epithelium","IHH","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"822",822,"Level2","Epithelium","IQGAP2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"823",823,"Level2","Epithelium","IYD","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"824",824,"Level2","Epithelium","KALRN","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"825",825,"Level2","Epithelium","KCNE3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"826",826,"Level2","Epithelium","KCNH8","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"827",827,"Level2","Epithelium","KCNQ1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"828",828,"Level2","Epithelium","KIAA1211","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"829",829,"Level2","Epithelium","KY","Classic","Bailey P, Nature(2016) - Nicolle R, Cell Rep (2017)",""
+"830",830,"Level2","Epithelium","LACTB2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"831",831,"Level2","Epithelium","LAD1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"832",832,"Level2","Epithelium","LDHD","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"833",833,"Level2","Epithelium","LGALS3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"834",834,"Level2","Epithelium","LGALS4","Classic","Collisson E, Nat Med (2011) - Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)  -  Collisson E, Nat Med (2011)"
+"835",835,"Level2","Epithelium","LGR5","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"836",836,"Level2","Epithelium","LIMA1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"837",837,"Level2","Epithelium","LIPT2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"838",838,"Level2","Epithelium","LMO4","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"839",839,"Level2","Epithelium","LPCAT4","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"840",840,"Level2","Epithelium","LRCH1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"841",841,"Level2","Epithelium","LRRC66","Classic","Bailey P, Nature(2016) - Nicolle R, Cell Rep (2017)",""
+"842",842,"Level2","Epithelium","LYZ","Classic","Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)"
+"843",843,"Level2","Epithelium","LZTS3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"844",844,"Level2","Epithelium","MAGI3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"845",845,"Level2","Epithelium","MARCKSL1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"846",846,"Level2","Epithelium","MCU","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"847",847,"Level2","Epithelium","MECOM","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"848",848,"Level2","Epithelium","MGLL","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"849",849,"Level2","Epithelium","MGST2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"850",850,"Level2","Epithelium","MGST3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"851",851,"Level2","Epithelium","MISP","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"852",852,"Level2","Epithelium","MMP15","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"853",853,"Level2","Epithelium","MRAP2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"854",854,"Level2","Epithelium","MS4A8","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"855",855,"Level2","Epithelium","MST1R","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"856",856,"Level2","Epithelium","MUC1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"857",857,"Level2","Epithelium","MUC13","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Collisson E, Nat Med (2011)"
+"858",858,"Level2","Epithelium","MUC17","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"859",859,"Level2","Epithelium","MYH14","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"860",860,"Level2","Epithelium","MYO1A","Classic","Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)"
+"861",861,"Level2","Epithelium","MYO7B","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"862",862,"Level2","Epithelium","MYZAP","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"863",863,"Level2","Epithelium","NOSTRIN","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"864",864,"Level2","Epithelium","NPC1L1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"865",865,"Level2","Epithelium","NR0B2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"866",866,"Level2","Epithelium","NR1I2","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"867",867,"Level2","Epithelium","NR3C2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"868",868,"Level2","Epithelium","NRG3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"869",869,"Level2","Epithelium","OMP","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"870",870,"Level2","Epithelium","ONECUT2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"871",871,"Level2","Epithelium","ONECUT3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"872",872,"Level2","Epithelium","PAK1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"873",873,"Level2","Epithelium","PAQR8","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"874",874,"Level2","Epithelium","PBLD","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"875",875,"Level2","Epithelium","PDE11A","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"876",876,"Level2","Epithelium","PDX1","Classic","Hu C, Nucleic Acids Research (2023) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"877",877,"Level2","Epithelium","PFKFB2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"878",878,"Level2","Epithelium","PGC","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"879",879,"Level2","Epithelium","PHGR1","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"880",880,"Level2","Epithelium","PIGR","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"881",881,"Level2","Epithelium","PIK3C2B","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"882",882,"Level2","Epithelium","PIP5K1B","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"883",883,"Level2","Epithelium","PLA2G10","Classic","Bailey P, Nature(2016) - Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)"
+"884",884,"Level2","Epithelium","PLAC8","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"885",885,"Level2","Epithelium","PLCB4","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"886",886,"Level2","Epithelium","PLEKHA6","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"887",887,"Level2","Epithelium","PLEKHH1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"888",888,"Level2","Epithelium","PLLP","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"889",889,"Level2","Epithelium","PLS1","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Collisson E, Nat Med (2011)"
+"890",890,"Level2","Epithelium","PPFIBP2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"891",891,"Level2","Epithelium","PPP1R14D","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"892",892,"Level2","Epithelium","PPP1R1B","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"893",893,"Level2","Epithelium","PPP2R5A","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"894",894,"Level2","Epithelium","PRR15","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"895",895,"Level2","Epithelium","PRR15L","Classic","Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"896",896,"Level2","Epithelium","PTGER2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"897",897,"Level2","Epithelium","PTPRH","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"898",898,"Level2","Epithelium","PTPRN2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"899",899,"Level2","Epithelium","RAB20","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"900",900,"Level2","Epithelium","RAB25","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"901",901,"Level2","Epithelium","RALGAPA2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"902",902,"Level2","Epithelium","RALGPS1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"903",903,"Level2","Epithelium","RAPGEFL1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"904",904,"Level2","Epithelium","RASEF","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"905",905,"Level2","Epithelium","RBM47","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"906",906,"Level2","Epithelium","REG4","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)"
+"907",907,"Level2","Epithelium","RHOU","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"908",908,"Level2","Epithelium","RIPK3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"909",909,"Level2","Epithelium","RMND5A","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"910",910,"Level2","Epithelium","RNASE4","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"911",911,"Level2","Epithelium","RNASET2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"912",912,"Level2","Epithelium","RNF103","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"913",913,"Level2","Epithelium","RNF39","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"914",914,"Level2","Epithelium","S100P","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018)","Collisson E, Nat Med (2011)"
+"915",915,"Level2","Epithelium","SAMD13","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"916",916,"Level2","Epithelium","SCAMP2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"917",917,"Level2","Epithelium","SDR16C5","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Collisson E, Nat Med (2011)"
+"918",918,"Level2","Epithelium","SEL1L3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"919",919,"Level2","Epithelium","SELENBP1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"920",920,"Level2","Epithelium","SEMA4G","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"921",921,"Level2","Epithelium","SERPINB1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"922",922,"Level2","Epithelium","SH3BGRL2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"923",923,"Level2","Epithelium","SH3RF1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"924",924,"Level2","Epithelium","SH3RF2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"925",925,"Level2","Epithelium","SHROOM3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"926",926,"Level2","Epithelium","SLC12A2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"927",927,"Level2","Epithelium","SLC1A1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"928",928,"Level2","Epithelium","SLC22A18","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"929",929,"Level2","Epithelium","SLC25A23","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018)",""
+"930",930,"Level2","Epithelium","SLC35C1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"931",931,"Level2","Epithelium","SLC40A1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"932",932,"Level2","Epithelium","SLC41A2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"933",933,"Level2","Epithelium","SLC44A3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"934",934,"Level2","Epithelium","SLC44A4","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"935",935,"Level2","Epithelium","SLC5A1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"936",936,"Level2","Epithelium","SLC6A20","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"937",937,"Level2","Epithelium","SLC9A2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"938",938,"Level2","Epithelium","SLC9A3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"939",939,"Level2","Epithelium","SLC9B2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"940",940,"Level2","Epithelium","SMCO4","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"941",941,"Level2","Epithelium","SMPD3","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"942",942,"Level2","Epithelium","SORD","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"943",943,"Level2","Epithelium","SORL1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"944",944,"Level2","Epithelium","SPINK4","Classic","Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)"
+"945",945,"Level2","Epithelium","ST6GALNAC1","Classic","Collisson E, Nat Med (2011) - Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)  -  Collisson E, Nat Med (2011)"
+"946",946,"Level2","Epithelium","STARD10","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"947",947,"Level2","Epithelium","SUCLG2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"948",948,"Level2","Epithelium","SULT1C2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"949",949,"Level2","Epithelium","SYT13","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"950",950,"Level2","Epithelium","SYTL2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"951",951,"Level2","Epithelium","TCAIM","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"952",952,"Level2","Epithelium","TCF7L2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"953",953,"Level2","Epithelium","TFCP2L1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"954",954,"Level2","Epithelium","TFF1","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)  -  Collisson E, Nat Med (2011)"
+"955",955,"Level2","Epithelium","TFF2","Classic","Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018)","Moffitt R, Nat Genet (2015)"
+"956",956,"Level2","Epithelium","TFF3","Classic","Collisson E, Nat Med (2011) - Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)  -  Collisson E, Nat Med (2011)"
+"957",957,"Level2","Epithelium","TJP3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"958",958,"Level2","Epithelium","TM4SF20","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"959",959,"Level2","Epithelium","TM4SF4","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"960",960,"Level2","Epithelium","TM9SF3","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"961",961,"Level2","Epithelium","TMEM125","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"962",962,"Level2","Epithelium","TMEM163","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"963",963,"Level2","Epithelium","TMEM171","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"964",964,"Level2","Epithelium","TMEM246","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"965",965,"Level2","Epithelium","TMEM253","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"966",966,"Level2","Epithelium","TMEM38A","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"967",967,"Level2","Epithelium","TMEM45B","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018)","Collisson E, Nat Med (2011)"
+"968",968,"Level2","Epithelium","TMEM9B","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"969",969,"Level2","Epithelium","TMTC4","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"970",970,"Level2","Epithelium","TNFRSF11A","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"971",971,"Level2","Epithelium","TNIK","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"972",972,"Level2","Epithelium","TNK1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"973",973,"Level2","Epithelium","TOX3","Classic","Collisson E, Nat Med (2011) - Puleo F, Gastroenterology (2018)","Collisson E, Nat Med (2011)"
+"974",974,"Level2","Epithelium","TPD52","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"975",975,"Level2","Epithelium","TPMT","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"976",976,"Level2","Epithelium","TRNP1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"977",977,"Level2","Epithelium","TSPAN3","Classic","Bailey P, Nature(2016) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"978",978,"Level2","Epithelium","TTC39A","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"979",979,"Level2","Epithelium","UNC5CL","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"980",980,"Level2","Epithelium","VILL","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"981",981,"Level2","Epithelium","VIPR1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"982",982,"Level2","Epithelium","VSIG2","Classic","Moffitt R, Nat Genet (2015) - Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)","Moffitt R, Nat Genet (2015)"
+"983",983,"Level2","Epithelium","ZBTB18","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"984",984,"Level2","Epithelium","ZFP36L2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"985",985,"Level2","Epithelium","ZFPM1","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"986",986,"Level2","Epithelium","ZNF703","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"987",987,"Level2","Epithelium","ZNF792","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"988",988,"Level2","Epithelium","ZNRF2","Classic","Puleo F, Gastroenterology (2018) - Nicolle R, Cell Rep (2017)",""
+"1046",1046,"Level3","Fibroblasts_Stellates","SLPI","apCAF","Elyada E, Cancer Discov (2019)",""
+"1047",1047,"Level3","Fibroblasts_Stellates","SAA3","apCAF","Elyada E, Cancer Discov (2019)",""
+"1048",1048,"Level3","Fibroblasts_Stellates","CD74","apCAF","Elyada E, Cancer Discov (2019)",""
+"1049",1049,"Level3","Fibroblasts_Stellates","SERPINB2","apCAF","Elyada E, Cancer Discov (2019)",""
+"1050",1050,"Level3","Fibroblasts_Stellates","MSLN","apCAF","Elyada E, Cancer Discov (2019)",""
+"1051",1051,"Level3","Fibroblasts_Stellates","LGALS7","apCAF","Elyada E, Cancer Discov (2019)",""
+"1052",1052,"Level3","Fibroblasts_Stellates","H2-AB1","apCAF","Elyada E, Cancer Discov (2019)",""
+"1053",1053,"Level3","Fibroblasts_Stellates","UPK3B","apCAF","Elyada E, Cancer Discov (2019)",""
+"1054",1054,"Level3","Fibroblasts_Stellates","KRT19","apCAF","Elyada E, Cancer Discov (2019)",""
+"1055",1055,"Level3","Fibroblasts_Stellates","NKAIN4","apCAF","Elyada E, Cancer Discov (2019)",""
+"1056",1056,"Level3","Fibroblasts_Stellates","CALCA","apCAF","Elyada E, Cancer Discov (2019)",""
+"1057",1057,"Level3","Fibroblasts_Stellates","SLC9A3R1","apCAF","Elyada E, Cancer Discov (2019)",""
+"1058",1058,"Level3","Fibroblasts_Stellates","CLU","apCAF","Elyada E, Cancer Discov (2019)",""
+"1059",1059,"Level3","Fibroblasts_Stellates","ENPP2","apCAF","Elyada E, Cancer Discov (2019)",""
+"1060",1060,"Level3","Fibroblasts_Stellates","KRT8","apCAF","Elyada E, Cancer Discov (2019)",""
+"1061",1061,"Level3","Fibroblasts_Stellates","H2-EB1","apCAF","Elyada E, Cancer Discov (2019)",""
+"1062",1062,"Level3","Fibroblasts_Stellates","HSPB1","apCAF","Elyada E, Cancer Discov (2019)",""
+"1063",1063,"Level3","Fibroblasts_Stellates","UPK1B","apCAF","Elyada E, Cancer Discov (2019)",""
+"1064",1064,"Level3","Fibroblasts_Stellates","H2-AA","apCAF","Elyada E, Cancer Discov (2019)",""
+"1065",1065,"Level3","Fibroblasts_Stellates","PTGIS","apCAF","Elyada E, Cancer Discov (2019)",""
+"1066",1066,"Level3","Fibroblasts_Stellates","CXADR","apCAF","Elyada E, Cancer Discov (2019)",""
+"1067",1067,"Level3","Fibroblasts_Stellates","KRT18","apCAF","Elyada E, Cancer Discov (2019)",""
+"1068",1068,"Level3","Fibroblasts_Stellates","EZR","apCAF","Elyada E, Cancer Discov (2019)",""
+"1069",1069,"Level3","Fibroblasts_Stellates","DMKN","apCAF","Elyada E, Cancer Discov (2019)",""
+"1070",1070,"Level3","Fibroblasts_Stellates","ANGPTL7","apCAF","Elyada E, Cancer Discov (2019)",""
+"1071",1071,"Level3","Fibroblasts_Stellates","KRT7","apCAF","Elyada E, Cancer Discov (2019)",""
+"1072",1072,"Level3","Fibroblasts_Stellates","ARHGDIB","apCAF","Elyada E, Cancer Discov (2019)",""
+"1073",1073,"Level3","Fibroblasts_Stellates","CAV1","apCAF","Elyada E, Cancer Discov (2019)",""
+"1074",1074,"Level3","Fibroblasts_Stellates","EAR1","apCAF","Elyada E, Cancer Discov (2019)",""
+"1075",1075,"Level3","Fibroblasts_Stellates","FTH1","apCAF","Elyada E, Cancer Discov (2019)",""
+"1076",1076,"Level3","Fibroblasts_Stellates","CXCL5","apCAF","Elyada E, Cancer Discov (2019)",""
+"1077",1077,"Level3","Fibroblasts_Stellates","GPM6A","apCAF","Elyada E, Cancer Discov (2019)",""
+"1078",1078,"Level3","Fibroblasts_Stellates","SDC4","apCAF","Elyada E, Cancer Discov (2019)",""
+"1079",1079,"Level3","Fibroblasts_Stellates","TRF","apCAF","Elyada E, Cancer Discov (2019)",""
+"1080",1080,"Level3","Fibroblasts_Stellates","SPINT2","apCAF","Elyada E, Cancer Discov (2019)",""
+"1081",1081,"Level3","Fibroblasts_Stellates","COL3A1","Fibroblasts","Becht E, Genome Biol (2016)",""
+"1082",1082,"Level3","Fibroblasts_Stellates","COL6A1","Fibroblasts","Becht E, Genome Biol (2016)",""
+"1083",1083,"Level3","Fibroblasts_Stellates","COL6A2","Fibroblasts","Becht E, Genome Biol (2016)",""
+"1084",1084,"Level3","Fibroblasts_Stellates","DCN","Fibroblasts","Becht E, Genome Biol (2016)",""
+"1085",1085,"Level3","Fibroblasts_Stellates","GREM1","Fibroblasts","Becht E, Genome Biol (2016)",""
+"1086",1086,"Level3","Fibroblasts_Stellates","PAMR1","Fibroblasts","Becht E, Genome Biol (2016)",""
+"1087",1087,"Level3","Fibroblasts_Stellates","CLEC3B","iCAF","Elyada E, Cancer Discov (2019)",""
+"1088",1088,"Level3","Fibroblasts_Stellates","GSN","iCAF","Elyada E, Cancer Discov (2019)","Elyada E, Cancer Discov (2019)"
+"1089",1089,"Level3","Fibroblasts_Stellates","PTX3","iCAF","Elyada E, Cancer Discov (2019)",""
+"1090",1090,"Level3","Fibroblasts_Stellates","LY6C1","iCAF","Elyada E, Cancer Discov (2019)",""
+"1091",1091,"Level3","Fibroblasts_Stellates","EFEMP1","iCAF","Elyada E, Cancer Discov (2019)","Elyada E, Cancer Discov (2019)"
+"1092",1092,"Level3","Fibroblasts_Stellates","LY6A","iCAF","Elyada E, Cancer Discov (2019)",""
+"1093",1093,"Level3","Fibroblasts_Stellates","FIGF","iCAF","Elyada E, Cancer Discov (2019)",""
+"1094",1094,"Level3","Fibroblasts_Stellates","TNFAIP6","iCAF","Elyada E, Cancer Discov (2019)",""
+"1095",1095,"Level3","Fibroblasts_Stellates","IFI27L2A","iCAF","Elyada E, Cancer Discov (2019)",""
+"1096",1096,"Level3","Fibroblasts_Stellates","DPT","iCAF","Elyada E, Cancer Discov (2019)","Elyada E, Cancer Discov (2019)"
+"1097",1097,"Level3","Fibroblasts_Stellates","ADM","iCAF","Elyada E, Cancer Discov (2019)",""
+"1098",1098,"Level3","Fibroblasts_Stellates","PLPP3","iCAF","Elyada E, Cancer Discov (2019)",""
+"1099",1099,"Level3","Fibroblasts_Stellates","TNXB","iCAF","Elyada E, Cancer Discov (2019)","Elyada E, Cancer Discov (2019)"
+"1100",1100,"Level3","Fibroblasts_Stellates","CXCL12","iCAF","Elyada E, Cancer Discov (2019)","Elyada E, Cancer Discov (2019)"
+"1101",1101,"Level3","Fibroblasts_Stellates","GSTM1","iCAF","Elyada E, Cancer Discov (2019)",""
+"1102",1102,"Level3","Fibroblasts_Stellates","C4B","iCAF","Elyada E, Cancer Discov (2019)",""
+"1103",1103,"Level3","Fibroblasts_Stellates","OGN","iCAF","Elyada E, Cancer Discov (2019)","Elyada E, Cancer Discov (2019)"
+"1104",1104,"Level3","Fibroblasts_Stellates","C3","iCAF","Elyada E, Cancer Discov (2019)","Elyada E, Cancer Discov (2019)"
+"1105",1105,"Level3","Fibroblasts_Stellates","PCOLCE2","iCAF","Elyada E, Cancer Discov (2019)",""
+"1106",1106,"Level3","Fibroblasts_Stellates","CXCL1","iCAF","Elyada E, Cancer Discov (2019)",""
+"1107",1107,"Level3","Fibroblasts_Stellates","COL14A1","iCAF","Elyada E, Cancer Discov (2019)",""
+"1108",1108,"Level3","Fibroblasts_Stellates","SVEP1","iCAF","Elyada E, Cancer Discov (2019)",""
+"1109",1109,"Level3","Fibroblasts_Stellates","ADAMTS5","iCAF","Elyada E, Cancer Discov (2019)",""
+"1110",1110,"Level3","Fibroblasts_Stellates","HP","iCAF","Elyada E, Cancer Discov (2019)",""
+"1111",1111,"Level3","Fibroblasts_Stellates","HAS1","iCAF","Elyada E, Cancer Discov (2019)","Elyada E, Cancer Discov (2019)"
+"1112",1112,"Level3","Fibroblasts_Stellates","SCARA3","iCAF","Elyada E, Cancer Discov (2019)",""
+"1113",1113,"Level3","Fibroblasts_Stellates","IFI205","iCAF","Elyada E, Cancer Discov (2019)",""
+"1114",1114,"Level3","Fibroblasts_Stellates","DPEP1","iCAF","Elyada E, Cancer Discov (2019)",""
+"1115",1115,"Level3","Fibroblasts_Stellates","SFRP4","iCAF","Elyada E, Cancer Discov (2019)",""
+"1116",1116,"Level3","Fibroblasts_Stellates","PRSS23","iCAF","Elyada E, Cancer Discov (2019)",""
+"1117",1117,"Level3","Fibroblasts_Stellates","ACKR3","iCAF","Elyada E, Cancer Discov (2019)",""
+"1118",1118,"Level3","Fibroblasts_Stellates","HTRA3","iCAF","Elyada E, Cancer Discov (2019)",""
+"1119",1119,"Level3","Fibroblasts_Stellates","APOE","iCAF","Elyada E, Cancer Discov (2019)",""
+"1120",1120,"Level3","Fibroblasts_Stellates","CCL7","iCAF","Elyada E, Cancer Discov (2019)",""
+"1121",1121,"Level3","Fibroblasts_Stellates","IL6","iCAF","Elyada E, Cancer Discov (2019)",""
+"1122",1122,"Level3","Fibroblasts_Stellates","SFRP2","iCAF","Elyada E, Cancer Discov (2019)",""
+"1123",1123,"Level3","Fibroblasts_Stellates","PLA1A","iCAF","Elyada E, Cancer Discov (2019)",""
+"1124",1124,"Level3","Fibroblasts_Stellates","SCARA5","iCAF","Elyada E, Cancer Discov (2019)",""
+"1125",1125,"Level3","Fibroblasts_Stellates","SNED1","iCAF","Elyada E, Cancer Discov (2019)",""
+"1126",1126,"Level3","Fibroblasts_Stellates","SPP1","myCAF","Elyada E, Cancer Discov (2019)",""
+"1127",1127,"Level3","Fibroblasts_Stellates","SERPINE2 ","myCAF","Elyada E, Cancer Discov (2019)",""
+"1128",1128,"Level3","Fibroblasts_Stellates","CXCL14 ","myCAF","Elyada E, Cancer Discov (2019)",""
+"1129",1129,"Level3","Fibroblasts_Stellates","CRLF1","myCAF","Elyada E, Cancer Discov (2019)",""
+"1130",1130,"Level3","Fibroblasts_Stellates","IGFBP3","myCAF","Elyada E, Cancer Discov (2019)",""
+"1131",1131,"Level3","Fibroblasts_Stellates","ACTA2","myCAF","Elyada E, Cancer Discov (2019)","Elyada E, Cancer Discov (2019)"
+"1132",1132,"Level3","Fibroblasts_Stellates","TAGLN","myCAF","Hu C, Nucleic Acids Research (2023) - Elyada E, Cancer Discov (2019)","Elyada E, Cancer Discov (2019)"
+"1133",1133,"Level3","Fibroblasts_Stellates","THY1","myCAF","Elyada E, Cancer Discov (2019)",""
+"1134",1134,"Level3","Fibroblasts_Stellates","COL8A1","myCAF","Elyada E, Cancer Discov (2019)",""
+"1135",1135,"Level3","Fibroblasts_Stellates","CTHRC1","myCAF","Elyada E, Cancer Discov (2019)","Elyada E, Cancer Discov (2019)"
+"1136",1136,"Level3","Fibroblasts_Stellates","SFRP1","myCAF","Elyada E, Cancer Discov (2019)",""
+"1137",1137,"Level3","Fibroblasts_Stellates","TNC","myCAF","Elyada E, Cancer Discov (2019)",""
+"1138",1138,"Level3","Fibroblasts_Stellates","SPARCL1","myCAF","Elyada E, Cancer Discov (2019)",""
+"1139",1139,"Level3","Fibroblasts_Stellates","COL15A1","myCAF","Elyada E, Cancer Discov (2019)",""
+"1140",1140,"Level3","Fibroblasts_Stellates","COL12A1","myCAF","Elyada E, Cancer Discov (2019)",""
+"1141",1141,"Level3","Fibroblasts_Stellates","TGFB1","myCAF","Elyada E, Cancer Discov (2019)",""
+"1142",1142,"Level3","Fibroblasts_Stellates","COL1A1","myCAF","Elyada E, Cancer Discov (2019)",""
+"1143",1143,"Level3","Fibroblasts_Stellates","SDC1","myCAF","Elyada E, Cancer Discov (2019)",""
+"1144",1144,"Level3","Fibroblasts_Stellates","CILP","myCAF","Elyada E, Cancer Discov (2019)",""
+"1145",1145,"Level3","Fibroblasts_Stellates","H19","myCAF","Elyada E, Cancer Discov (2019)",""
+"1146",1146,"Level3","Fibroblasts_Stellates","THBS2","myCAF","Elyada E, Cancer Discov (2019)",""
+"1147",1147,"Level3","Fibroblasts_Stellates","IL33","PSCs_A","Baron M, Cell Sys (2016)",""
+"1148",1148,"Level3","Fibroblasts_Stellates","IL11","PSCs_A","Baron M, Cell Sys (2016)",""
+"1149",1149,"Level3","Fibroblasts_Stellates","FGF2","PSCs_A","Baron M, Cell Sys (2016)",""
+"1150",1150,"Level3","Fibroblasts_Stellates","INHBA","PSCs_A","Baron M, Cell Sys (2016)",""
+"1151",1151,"Level3","Fibroblasts_Stellates","PDGFRA","PSCs_IA","Baron M, Cell Sys (2016)",""
+"1152",1152,"Level3","Fibroblasts_Stellates","FN1","PSCs_IA","Baron M, Cell Sys (2016)",""
+"1153",1153,"Level3","Fibroblasts_Stellates","LUM","PSCs_IA","Baron M, Cell Sys (2016)",""
+"1154",1154,"Level3","Fibroblasts_Stellates","MMP2","PSCs_IA","Baron M, Cell Sys (2016)",""
+"1155",1155,"Level3","Fibroblasts_Stellates","TIMP1","PSCs_IA","Baron M, Cell Sys (2016)",""
+"1156",1156,"Level3","Fibroblasts_Stellates","VCAN","PSCs_IA","Baron M, Cell Sys (2016)",""
+"1157",1157,"Level3","Fibroblasts_Stellates","CXCL3 ","PSCs_IA","Baron M, Cell Sys (2016)",""
+"1158",1158,"Level3","Fibroblasts_Stellates","PDGFRB","PSCs_Q","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1159",1159,"Level3","Fibroblasts_Stellates","SPARC","PSCs_Q","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1160",1160,"Level3","Fibroblasts_Stellates","GJA4","PSCs_Q","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1161",1161,"Level3","Fibroblasts_Stellates","CSPG4","PSCs_Q","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1162",1162,"Level3","Fibroblasts_Stellates","EDNRB,","PSCs_Q","Baron M, Cell Sys (2016)",""
+"1163",1163,"Level3","Fibroblasts_Stellates","RGS5","PSCs_Q","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1164",1164,"Level3","Fibroblasts_Stellates","COL4A1 ","PSCs_Q","Baron M, Cell Sys (2016)",""
+"1170",1170,"Level3","Immune","TCL1A","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1171",1171,"Level3","Immune","HLA-DOB","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1172",1172,"Level3","Immune","PNOC","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1173",1173,"Level3","Immune","KIAA0125","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1174",1174,"Level3","Immune","IGHG1","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1175",1175,"Level3","Immune","BLK","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1176",1176,"Level3","Immune","COCH","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1177",1177,"Level3","Immune","OSBPL10","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1178",1178,"Level3","Immune","IGHA1","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1179",1179,"Level3","Immune","TNFRSF17","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1180",1180,"Level3","Immune","ABCB4","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1181",1181,"Level3","Immune","BLNK","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1182",1182,"Level3","Immune","GLDC","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1183",1183,"Level3","Immune","MEF2C","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1184",1184,"Level3","Immune","IGHM","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1185",1185,"Level3","Immune","FAM30A","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1186",1186,"Level3","Immune","SPIB","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1187",1187,"Level3","Immune","GNG7","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1188",1188,"Level3","Immune","CD72","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1189",1189,"Level3","Immune","MICAL3","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1190",1190,"Level3","Immune","BCL11A","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1191",1191,"Level3","Immune","BACH2","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1192",1192,"Level3","Immune","IGL@","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1193",1193,"Level3","Immune","CCR9","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1194",1194,"Level3","Immune","QRSL1","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1195",1195,"Level3","Immune","DTNB","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1196",1196,"Level3","Immune","HLA-DQA1","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1197",1197,"Level3","Immune","SCN3A","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1198",1198,"Level3","Immune","SLC15A2","B_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1199",1199,"Level3","Immune","BANK1","B_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1200",1200,"Level3","Immune","CD22","B_Cells","Hu C, Nucleic Acids Research (2023) - Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1201",1201,"Level3","Immune","CD79A","B_Cells","Hu C, Nucleic Acids Research (2023) - Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1202",1202,"Level3","Immune","PAX5","B_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1203",1203,"Level3","Immune","CD19","B_Cells","Hu C, Nucleic Acids Research (2023) - Becht E, Genome Biol (2016) - Bindea G, Immunity (2013)","Becht E, Genome Biol (2016)  -  Bindea G, Immunity (2013)"
+"1204",1204,"Level3","Immune","CR2","B_Cells","Hu C, Nucleic Acids Research (2023) - Becht E, Genome Biol (2016) - Bindea G, Immunity (2013)","Becht E, Genome Biol (2016)  -  Bindea G, Immunity (2013)"
+"1205",1205,"Level3","Immune","FCRL2","B_Cells","Becht E, Genome Biol (2016) - Bindea G, Immunity (2013)","Becht E, Genome Biol (2016)  -  Bindea G, Immunity (2013)"
+"1206",1206,"Level3","Immune","IGKC","B_Cells","Becht E, Genome Biol (2016) - Bindea G, Immunity (2013)","Becht E, Genome Biol (2016)  -  Bindea G, Immunity (2013)"
+"1207",1207,"Level3","Immune","MS4A1","B_Cells","Hu C, Nucleic Acids Research (2023) - Becht E, Genome Biol (2016) - Bindea G, Immunity (2013)","Becht E, Genome Biol (2016)  -  Bindea G, Immunity (2013)"
+"1208",1208,"Level3","Immune","CD209","Dendritic_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1209",1209,"Level3","Immune","CCL17","Dendritic_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1210",1210,"Level3","Immune","HSD11B1","Dendritic_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1211",1211,"Level3","Immune","CCL13","Dendritic_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1212",1212,"Level3","Immune","CCL22","Dendritic_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1213",1213,"Level3","Immune","PPFIBP2","Dendritic_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1214",1214,"Level3","Immune","NPR1","Dendritic_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1215",1215,"Level3","Immune","CD1A","Dendritic_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1216",1216,"Level3","Immune","CD1B","Dendritic_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1217",1217,"Level3","Immune","CD1E","Dendritic_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1218",1218,"Level3","Immune","CLEC10A","Dendritic_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1219",1219,"Level3","Immune","CLIC2","Dendritic_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1220",1220,"Level3","Immune","WFDC21P","Dendritic_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1221",1221,"Level3","Immune","MARCO","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1222",1222,"Level3","Immune","CXCL5","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1223",1223,"Level3","Immune","SCG5","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1224",1224,"Level3","Immune","SULT1C2","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1225",1225,"Level3","Immune","MSR1","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1226",1226,"Level3","Immune","CTSK","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1227",1227,"Level3","Immune","PTGDS","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1228",1228,"Level3","Immune","COLEC12","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1229",1229,"Level3","Immune","GPC4","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1230",1230,"Level3","Immune","PCOLCE2","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1231",1231,"Level3","Immune","CHIT1","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1232",1232,"Level3","Immune","KAL1","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1233",1233,"Level3","Immune","CLEC5A","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1234",1234,"Level3","Immune","ME1","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1235",1235,"Level3","Immune","DNASE2B","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1236",1236,"Level3","Immune","CCL7","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1237",1237,"Level3","Immune","FN1","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1238",1238,"Level3","Immune","CD163","Macrophages","Hu C, Nucleic Acids Research (2023) - Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1239",1239,"Level3","Immune","GM2A","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1240",1240,"Level3","Immune","SCARB2","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1241",1241,"Level3","Immune","BCAT1","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1242",1242,"Level3","Immune","RAI14","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1243",1243,"Level3","Immune","COL8A2","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1244",1244,"Level3","Immune","APOE","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1245",1245,"Level3","Immune","CHI3L1","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1246",1246,"Level3","Immune","ATG7","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1247",1247,"Level3","Immune","CD84","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1248",1248,"Level3","Immune","FDX1","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1249",1249,"Level3","Immune","MS4A4A","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1250",1250,"Level3","Immune","SGMS1","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1251",1251,"Level3","Immune","EMP1","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1252",1252,"Level3","Immune","CYBB","Macrophages","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1253",1253,"Level3","Immune","CD68","Macrophages","Hu C, Nucleic Acids Research (2023) - Hu C, Nucleic Acids Research (2023) - Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1254",1254,"Level3","Immune","ADAP2","Monocytes","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1255",1255,"Level3","Immune","CSF1R","Monocytes","Hu C, Nucleic Acids Research (2023) - Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1256",1256,"Level3","Immune","FPR3","Monocytes","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1257",1257,"Level3","Immune","KYNU","Monocytes","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1258",1258,"Level3","Immune","PLA2G7","Monocytes","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1259",1259,"Level3","Immune","RASSF4","Monocytes","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1260",1260,"Level3","Immune","TFEC","Monocytes","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1261",1261,"Level3","Immune","PRKCQ","T_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1262",1262,"Level3","Immune","LCK","T_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1263",1263,"Level3","Immune","BCL11B","T_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1264",1264,"Level3","Immune","CD2","T_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1265",1265,"Level3","Immune","TRBC1","T_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1266",1266,"Level3","Immune","TRA","T_Cells","Bindea G, Immunity (2013)",""
+"1267",1267,"Level3","Immune","ITM2A","T_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1268",1268,"Level3","Immune","SH2D1A","T_Cells","Hu C, Nucleic Acids Research (2023) - Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1269",1269,"Level3","Immune","CD96","T_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1270",1270,"Level3","Immune","NCALD","T_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1271",1271,"Level3","Immune","GIMAP5","T_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1272",1272,"Level3","Immune","CD3E","T_Cells","Hu C, Nucleic Acids Research (2023) - Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1273",1273,"Level3","Immune","SKAP1","T_Cells","Bindea G, Immunity (2013)","Bindea G, Immunity (2013)"
+"1274",1274,"Level3","Immune","CD5","T_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1275",1275,"Level3","Immune","CHRM3-AS2","T_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1276",1276,"Level3","Immune","CTLA4","T_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1277",1277,"Level3","Immune","FLT3LG","T_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1278",1278,"Level3","Immune","ICOS","T_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1279",1279,"Level3","Immune","MAL","T_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1280",1280,"Level3","Immune","MGC40069","T_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1281",1281,"Level3","Immune","PBX4","T_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1282",1282,"Level3","Immune","SIRPG","T_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1283",1283,"Level3","Immune","THEMIS","T_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1284",1284,"Level3","Immune","TNFRSF25","T_Cells","Becht E, Genome Biol (2016)","Becht E, Genome Biol (2016)"
+"1285",1285,"Level3","Immune","CD28","T_Cells","Becht E, Genome Biol (2016) - Bindea G, Immunity (2013)","Becht E, Genome Biol (2016)  -  Bindea G, Immunity (2013)"
+"1286",1286,"Level3","Immune","CD3D","T_Cells","Hu C, Nucleic Acids Research (2023) - Becht E, Genome Biol (2016) - Bindea G, Immunity (2013)","Becht E, Genome Biol (2016)  -  Bindea G, Immunity (2013)"
+"1287",1287,"Level3","Immune","CD3G","T_Cells","Hu C, Nucleic Acids Research (2023) - Becht E, Genome Biol (2016) - Bindea G, Immunity (2013)","Becht E, Genome Biol (2016)  -  Bindea G, Immunity (2013)"
+"1288",1288,"Level3","Immune","CD6","T_Cells","Hu C, Nucleic Acids Research (2023) - Becht E, Genome Biol (2016) - Bindea G, Immunity (2013)","Becht E, Genome Biol (2016)  -  Bindea G, Immunity (2013)"
+"1289",1289,"Level3","Immune","TRAT1","T_Cells","Becht E, Genome Biol (2016) - Bindea G, Immunity (2013)","Becht E, Genome Biol (2016)  -  Bindea G, Immunity (2013)"
+"1330",1330,"Level3","Endocrine","GCG","Endocrine_Alpha","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1331",1331,"Level3","Endocrine","TTR","Endocrine_Alpha","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1332",1332,"Level3","Endocrine","IRX2","Endocrine_Alpha","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1333",1333,"Level3","Endocrine","SLC7A2","Endocrine_Alpha","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1334",1334,"Level3","Endocrine","TM4SF4","Endocrine_Alpha","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1335",1335,"Level3","Endocrine","NPNT","Endocrine_Alpha","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1336",1336,"Level3","Endocrine","RGS4","Endocrine_Alpha","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1337",1337,"Level3","Endocrine","KCTD12","Endocrine_Alpha","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1338",1338,"Level3","Endocrine","CRYBA2","Endocrine_Alpha","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1339",1339,"Level3","Endocrine","MUC13","Endocrine_Alpha","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1340",1340,"Level3","Endocrine","CLU","Endocrine_Alpha","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1341",1341,"Level3","Endocrine","PDK4","Endocrine_Alpha","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1342",1342,"Level3","Endocrine","PCSK2","Endocrine_Alpha","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1343",1343,"Level3","Endocrine","TMEM176B","Endocrine_Alpha","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1344",1344,"Level3","Endocrine","INS","Endocrine_Beta","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1345",1345,"Level3","Endocrine","IAPP","Endocrine_Beta","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1346",1346,"Level3","Endocrine","IGF2","Endocrine_Beta","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1347",1347,"Level3","Endocrine","DLK1","Endocrine_Beta","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1348",1348,"Level3","Endocrine","PDX1","Endocrine_Beta","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1349",1349,"Level3","Endocrine","ADCYAP1","Endocrine_Beta","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1350",1350,"Level3","Endocrine","HADH","Endocrine_Beta","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1351",1351,"Level3","Endocrine","SST","Endocrine_Delta","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1352",1352,"Level3","Endocrine","LEPR","Endocrine_Delta","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1353",1353,"Level3","Endocrine","RBP4","Endocrine_Delta","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1354",1354,"Level3","Endocrine","RGS2","Endocrine_Delta","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1355",1355,"Level3","Endocrine","SEC11C","Endocrine_Delta","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1356",1356,"Level3","Endocrine","PPY","Endocrine_Gamma","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1357",1357,"Level3","Endocrine","STMN2","Endocrine_Gamma","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1358",1358,"Level3","Endocrine","ARX","Endocrine_Gamma","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1359",1359,"Level3","Endocrine","MEIS2","Endocrine_Gamma","Hu C, Nucleic Acids Research (2023) - Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1360",1360,"Level3","Endocrine","AQP3","Endocrine_Gamma","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"1361",1361,"Level3","Endocrine","DPYSL3","Endocrine_Gamma","Baron M, Cell Sys (2016)","Baron M, Cell Sys (2016)"
+"NA",NA,NA,NA,NA,NA,NA,NA
+"NA.1",NA,NA,NA,NA,NA,NA,NA
+"NA.2",NA,NA,NA,NA,NA,NA,NA
+"NA.3",NA,NA,NA,NA,NA,NA,NA
+"NA.4",NA,NA,NA,NA,NA,NA,NA
+"NA.5",NA,NA,NA,NA,NA,NA,NA
+"NA.6",NA,NA,NA,NA,NA,NA,NA
+"NA.7",NA,NA,NA,NA,NA,NA,NA
+"NA.8",NA,NA,NA,NA,NA,NA,NA
+"NA.9",NA,NA,NA,NA,NA,NA,NA
+"NA.10",NA,NA,NA,NA,NA,NA,NA
+"NA.11",NA,NA,NA,NA,NA,NA,NA
+"NA.12",NA,NA,NA,NA,NA,NA,NA
+"NA.13",NA,NA,NA,NA,NA,NA,NA
+"NA.14",NA,NA,NA,NA,NA,NA,NA
+"NA.15",NA,NA,NA,NA,NA,NA,NA
+"NA.16",NA,NA,NA,NA,NA,NA,NA
+"NA.17",NA,NA,NA,NA,NA,NA,NA
+"NA.18",NA,NA,NA,NA,NA,NA,NA
+"NA.19",NA,NA,NA,NA,NA,NA,NA
+"NA.20",NA,NA,NA,NA,NA,NA,NA
+"NA.21",NA,NA,NA,NA,NA,NA,NA
+"NA.22",NA,NA,NA,NA,NA,NA,NA
+"NA.23",NA,NA,NA,NA,NA,NA,NA
+"NA.24",NA,NA,NA,NA,NA,NA,NA
+"NA.25",NA,NA,NA,NA,NA,NA,NA
+"NA.26",NA,NA,NA,NA,NA,NA,NA
+"NA.27",NA,NA,NA,NA,NA,NA,NA
+"NA.28",NA,NA,NA,NA,NA,NA,NA
+"NA.29",NA,NA,NA,NA,NA,NA,NA
+"NA.30",NA,NA,NA,NA,NA,NA,NA
+"NA.31",NA,NA,NA,NA,NA,NA,NA
+"NA.32",NA,NA,NA,NA,NA,NA,NA
+"NA.33",NA,NA,NA,NA,NA,NA,NA
+"NA.34",NA,NA,NA,NA,NA,NA,NA
+"NA.35",NA,NA,NA,NA,NA,NA,NA
+"NA.36",NA,NA,NA,NA,NA,NA,NA
+"NA.37",NA,NA,NA,NA,NA,NA,NA
+"NA.38",NA,NA,NA,NA,NA,NA,NA
+"NA.39",NA,NA,NA,NA,NA,NA,NA
+"NA.40",NA,NA,NA,NA,NA,NA,NA
+"NA.41",NA,NA,NA,NA,NA,NA,NA
+"NA.42",NA,NA,NA,NA,NA,NA,NA
+"NA.43",NA,NA,NA,NA,NA,NA,NA
+"NA.44",NA,NA,NA,NA,NA,NA,NA
+"NA.45",NA,NA,NA,NA,NA,NA,NA
+"NA.46",NA,NA,NA,NA,NA,NA,NA
+"NA.47",NA,NA,NA,NA,NA,NA,NA
+"NA.48",NA,NA,NA,NA,NA,NA,NA
+"NA.49",NA,NA,NA,NA,NA,NA,NA
+"NA.50",NA,NA,NA,NA,NA,NA,NA
+"NA.51",NA,NA,NA,NA,NA,NA,NA
+"NA.52",NA,NA,NA,NA,NA,NA,NA
+"NA.53",NA,NA,NA,NA,NA,NA,NA
+"NA.54",NA,NA,NA,NA,NA,NA,NA
+"NA.55",NA,NA,NA,NA,NA,NA,NA
+"NA.56",NA,NA,NA,NA,NA,NA,NA
+"NA.57",NA,NA,NA,NA,NA,NA,NA
+"NA.58",NA,NA,NA,NA,NA,NA,NA
+"NA.59",NA,NA,NA,NA,NA,NA,NA
+"NA.60",NA,NA,NA,NA,NA,NA,NA
+"NA.61",NA,NA,NA,NA,NA,NA,NA
+"NA.62",NA,NA,NA,NA,NA,NA,NA
+"NA.63",NA,NA,NA,NA,NA,NA,NA
+"NA.64",NA,NA,NA,NA,NA,NA,NA
+"NA.65",NA,NA,NA,NA,NA,NA,NA
+"NA.66",NA,NA,NA,NA,NA,NA,NA
+"NA.67",NA,NA,NA,NA,NA,NA,NA
+"NA.68",NA,NA,NA,NA,NA,NA,NA
+"NA.69",NA,NA,NA,NA,NA,NA,NA
+"NA.70",NA,NA,NA,NA,NA,NA,NA
+"NA.71",NA,NA,NA,NA,NA,NA,NA
+"NA.72",NA,NA,NA,NA,NA,NA,NA
+"NA.73",NA,NA,NA,NA,NA,NA,NA
+"NA.74",NA,NA,NA,NA,NA,NA,NA
+"NA.75",NA,NA,NA,NA,NA,NA,NA
+"NA.76",NA,NA,NA,NA,NA,NA,NA
+"NA.77",NA,NA,NA,NA,NA,NA,NA
+"NA.78",NA,NA,NA,NA,NA,NA,NA
+"NA.79",NA,NA,NA,NA,NA,NA,NA
+"NA.80",NA,NA,NA,NA,NA,NA,NA
+"NA.81",NA,NA,NA,NA,NA,NA,NA
+"NA.82",NA,NA,NA,NA,NA,NA,NA
+"NA.83",NA,NA,NA,NA,NA,NA,NA
+"NA.84",NA,NA,NA,NA,NA,NA,NA
+"NA.85",NA,NA,NA,NA,NA,NA,NA
+"NA.86",NA,NA,NA,NA,NA,NA,NA
+"NA.87",NA,NA,NA,NA,NA,NA,NA
+"NA.88",NA,NA,NA,NA,NA,NA,NA
+"NA.89",NA,NA,NA,NA,NA,NA,NA
+"NA.90",NA,NA,NA,NA,NA,NA,NA
+"NA.91",NA,NA,NA,NA,NA,NA,NA
+"NA.92",NA,NA,NA,NA,NA,NA,NA
+"NA.93",NA,NA,NA,NA,NA,NA,NA
+"NA.94",NA,NA,NA,NA,NA,NA,NA
+"NA.95",NA,NA,NA,NA,NA,NA,NA
+"NA.96",NA,NA,NA,NA,NA,NA,NA
+"NA.97",NA,NA,NA,NA,NA,NA,NA
+"NA.98",NA,NA,NA,NA,NA,NA,NA
+"NA.99",NA,NA,NA,NA,NA,NA,NA
+"NA.100",NA,NA,NA,NA,NA,NA,NA
+"NA.101",NA,NA,NA,NA,NA,NA,NA
+"NA.102",NA,NA,NA,NA,NA,NA,NA
+"NA.103",NA,NA,NA,NA,NA,NA,NA
+"NA.104",NA,NA,NA,NA,NA,NA,NA
+"NA.105",NA,NA,NA,NA,NA,NA,NA
+"NA.106",NA,NA,NA,NA,NA,NA,NA
+"NA.107",NA,NA,NA,NA,NA,NA,NA
+"NA.108",NA,NA,NA,NA,NA,NA,NA
+"NA.109",NA,NA,NA,NA,NA,NA,NA
+"NA.110",NA,NA,NA,NA,NA,NA,NA
+"NA.111",NA,NA,NA,NA,NA,NA,NA
+"NA.112",NA,NA,NA,NA,NA,NA,NA
+"NA.113",NA,NA,NA,NA,NA,NA,NA
+"NA.114",NA,NA,NA,NA,NA,NA,NA
+"NA.115",NA,NA,NA,NA,NA,NA,NA
+"NA.116",NA,NA,NA,NA,NA,NA,NA
+"NA.117",NA,NA,NA,NA,NA,NA,NA
+"NA.118",NA,NA,NA,NA,NA,NA,NA
+"NA.119",NA,NA,NA,NA,NA,NA,NA
+"NA.120",NA,NA,NA,NA,NA,NA,NA
+"NA.121",NA,NA,NA,NA,NA,NA,NA
+"NA.122",NA,NA,NA,NA,NA,NA,NA
+"NA.123",NA,NA,NA,NA,NA,NA,NA
+"NA.124",NA,NA,NA,NA,NA,NA,NA
+"NA.125",NA,NA,NA,NA,NA,NA,NA
+"NA.126",NA,NA,NA,NA,NA,NA,NA
+"NA.127",NA,NA,NA,NA,NA,NA,NA
+"NA.128",NA,NA,NA,NA,NA,NA,NA
+"NA.129",NA,NA,NA,NA,NA,NA,NA
+"NA.130",NA,NA,NA,NA,NA,NA,NA
+"NA.131",NA,NA,NA,NA,NA,NA,NA
+"NA.132",NA,NA,NA,NA,NA,NA,NA
+"NA.133",NA,NA,NA,NA,NA,NA,NA
+"NA.134",NA,NA,NA,NA,NA,NA,NA
+"NA.135",NA,NA,NA,NA,NA,NA,NA
+"NA.136",NA,NA,NA,NA,NA,NA,NA
+"NA.137",NA,NA,NA,NA,NA,NA,NA
+"NA.138",NA,NA,NA,NA,NA,NA,NA
+"NA.139",NA,NA,NA,NA,NA,NA,NA
+"NA.140",NA,NA,NA,NA,NA,NA,NA
+"NA.141",NA,NA,NA,NA,NA,NA,NA
+"NA.142",NA,NA,NA,NA,NA,NA,NA
+"NA.143",NA,NA,NA,NA,NA,NA,NA
+"NA.144",NA,NA,NA,NA,NA,NA,NA
+"NA.145",NA,NA,NA,NA,NA,NA,NA
+"NA.146",NA,NA,NA,NA,NA,NA,NA
+"NA.147",NA,NA,NA,NA,NA,NA,NA
+"NA.148",NA,NA,NA,NA,NA,NA,NA
+"NA.149",NA,NA,NA,NA,NA,NA,NA
+"NA.150",NA,NA,NA,NA,NA,NA,NA
+"NA.151",NA,NA,NA,NA,NA,NA,NA
+"NA.152",NA,NA,NA,NA,NA,NA,NA
+"NA.153",NA,NA,NA,NA,NA,NA,NA
+"NA.154",NA,NA,NA,NA,NA,NA,NA
+"NA.155",NA,NA,NA,NA,NA,NA,NA
+"NA.156",NA,NA,NA,NA,NA,NA,NA
+"NA.157",NA,NA,NA,NA,NA,NA,NA
+"NA.158",NA,NA,NA,NA,NA,NA,NA
+"NA.159",NA,NA,NA,NA,NA,NA,NA
+"NA.160",NA,NA,NA,NA,NA,NA,NA
+"NA.161",NA,NA,NA,NA,NA,NA,NA
+"NA.162",NA,NA,NA,NA,NA,NA,NA
+"NA.163",NA,NA,NA,NA,NA,NA,NA
+"NA.164",NA,NA,NA,NA,NA,NA,NA
+"NA.165",NA,NA,NA,NA,NA,NA,NA
+"NA.166",NA,NA,NA,NA,NA,NA,NA
+"NA.167",NA,NA,NA,NA,NA,NA,NA
+"NA.168",NA,NA,NA,NA,NA,NA,NA
+"NA.169",NA,NA,NA,NA,NA,NA,NA
+"NA.170",NA,NA,NA,NA,NA,NA,NA
+"NA.171",NA,NA,NA,NA,NA,NA,NA
+"NA.172",NA,NA,NA,NA,NA,NA,NA
+"NA.173",NA,NA,NA,NA,NA,NA,NA
+"NA.174",NA,NA,NA,NA,NA,NA,NA
+"NA.175",NA,NA,NA,NA,NA,NA,NA
+"NA.176",NA,NA,NA,NA,NA,NA,NA
+"NA.177",NA,NA,NA,NA,NA,NA,NA
+"NA.178",NA,NA,NA,NA,NA,NA,NA
+"NA.179",NA,NA,NA,NA,NA,NA,NA
+"NA.180",NA,NA,NA,NA,NA,NA,NA
+"NA.181",NA,NA,NA,NA,NA,NA,NA
+"NA.182",NA,NA,NA,NA,NA,NA,NA
+"NA.183",NA,NA,NA,NA,NA,NA,NA
+"NA.184",NA,NA,NA,NA,NA,NA,NA
+"NA.185",NA,NA,NA,NA,NA,NA,NA
+"NA.186",NA,NA,NA,NA,NA,NA,NA
+"NA.187",NA,NA,NA,NA,NA,NA,NA
+"NA.188",NA,NA,NA,NA,NA,NA,NA
+"NA.189",NA,NA,NA,NA,NA,NA,NA
+"NA.190",NA,NA,NA,NA,NA,NA,NA
+"NA.191",NA,NA,NA,NA,NA,NA,NA
+"NA.192",NA,NA,NA,NA,NA,NA,NA
+"NA.193",NA,NA,NA,NA,NA,NA,NA
+"NA.194",NA,NA,NA,NA,NA,NA,NA
+"NA.195",NA,NA,NA,NA,NA,NA,NA
+"NA.196",NA,NA,NA,NA,NA,NA,NA
+"NA.197",NA,NA,NA,NA,NA,NA,NA
+"NA.198",NA,NA,NA,NA,NA,NA,NA
+"NA.199",NA,NA,NA,NA,NA,NA,NA
+"NA.200",NA,NA,NA,NA,NA,NA,NA
+"NA.201",NA,NA,NA,NA,NA,NA,NA
+"NA.202",NA,NA,NA,NA,NA,NA,NA
+"NA.203",NA,NA,NA,NA,NA,NA,NA
+"NA.204",NA,NA,NA,NA,NA,NA,NA
+"NA.205",NA,NA,NA,NA,NA,NA,NA
+"NA.206",NA,NA,NA,NA,NA,NA,NA
+"NA.207",NA,NA,NA,NA,NA,NA,NA
+"NA.208",NA,NA,NA,NA,NA,NA,NA
+"NA.209",NA,NA,NA,NA,NA,NA,NA
+"NA.210",NA,NA,NA,NA,NA,NA,NA
+"NA.211",NA,NA,NA,NA,NA,NA,NA
+"NA.212",NA,NA,NA,NA,NA,NA,NA
+"NA.213",NA,NA,NA,NA,NA,NA,NA
+"NA.214",NA,NA,NA,NA,NA,NA,NA
+"NA.215",NA,NA,NA,NA,NA,NA,NA
+"NA.216",NA,NA,NA,NA,NA,NA,NA
+"NA.217",NA,NA,NA,NA,NA,NA,NA
+"NA.218",NA,NA,NA,NA,NA,NA,NA
+"NA.219",NA,NA,NA,NA,NA,NA,NA
+"NA.220",NA,NA,NA,NA,NA,NA,NA
+"NA.221",NA,NA,NA,NA,NA,NA,NA
+"NA.222",NA,NA,NA,NA,NA,NA,NA
+"NA.223",NA,NA,NA,NA,NA,NA,NA
+"NA.224",NA,NA,NA,NA,NA,NA,NA
+"NA.225",NA,NA,NA,NA,NA,NA,NA
+"NA.226",NA,NA,NA,NA,NA,NA,NA
+"NA.227",NA,NA,NA,NA,NA,NA,NA
+"NA.228",NA,NA,NA,NA,NA,NA,NA
+"NA.229",NA,NA,NA,NA,NA,NA,NA
+"NA.230",NA,NA,NA,NA,NA,NA,NA
+"NA.231",NA,NA,NA,NA,NA,NA,NA
+"NA.232",NA,NA,NA,NA,NA,NA,NA
+"NA.233",NA,NA,NA,NA,NA,NA,NA
+"NA.234",NA,NA,NA,NA,NA,NA,NA
+"NA.235",NA,NA,NA,NA,NA,NA,NA
+"NA.236",NA,NA,NA,NA,NA,NA,NA
+"NA.237",NA,NA,NA,NA,NA,NA,NA
+"NA.238",NA,NA,NA,NA,NA,NA,NA
+"NA.239",NA,NA,NA,NA,NA,NA,NA
+"NA.240",NA,NA,NA,NA,NA,NA,NA
+"NA.241",NA,NA,NA,NA,NA,NA,NA
+"NA.242",NA,NA,NA,NA,NA,NA,NA
+"NA.243",NA,NA,NA,NA,NA,NA,NA
+"NA.244",NA,NA,NA,NA,NA,NA,NA
+"NA.245",NA,NA,NA,NA,NA,NA,NA
+"NA.246",NA,NA,NA,NA,NA,NA,NA
+"NA.247",NA,NA,NA,NA,NA,NA,NA
+"NA.248",NA,NA,NA,NA,NA,NA,NA
+"NA.249",NA,NA,NA,NA,NA,NA,NA
+"NA.250",NA,NA,NA,NA,NA,NA,NA
+"NA.251",NA,NA,NA,NA,NA,NA,NA
+"NA.252",NA,NA,NA,NA,NA,NA,NA
+"NA.253",NA,NA,NA,NA,NA,NA,NA
+"NA.254",NA,NA,NA,NA,NA,NA,NA
+"NA.255",NA,NA,NA,NA,NA,NA,NA
+"NA.256",NA,NA,NA,NA,NA,NA,NA
+"NA.257",NA,NA,NA,NA,NA,NA,NA
+"NA.258",NA,NA,NA,NA,NA,NA,NA
+"NA.259",NA,NA,NA,NA,NA,NA,NA
+"NA.260",NA,NA,NA,NA,NA,NA,NA
+"NA.261",NA,NA,NA,NA,NA,NA,NA
+"NA.262",NA,NA,NA,NA,NA,NA,NA
+"NA.263",NA,NA,NA,NA,NA,NA,NA
+"NA.264",NA,NA,NA,NA,NA,NA,NA
+"NA.265",NA,NA,NA,NA,NA,NA,NA
+"NA.266",NA,NA,NA,NA,NA,NA,NA
+"NA.267",NA,NA,NA,NA,NA,NA,NA
+"NA.268",NA,NA,NA,NA,NA,NA,NA
+"NA.269",NA,NA,NA,NA,NA,NA,NA
+"NA.270",NA,NA,NA,NA,NA,NA,NA
+"NA.271",NA,NA,NA,NA,NA,NA,NA
+"NA.272",NA,NA,NA,NA,NA,NA,NA
+"NA.273",NA,NA,NA,NA,NA,NA,NA
+"NA.274",NA,NA,NA,NA,NA,NA,NA
+"NA.275",NA,NA,NA,NA,NA,NA,NA
+"NA.276",NA,NA,NA,NA,NA,NA,NA
+"NA.277",NA,NA,NA,NA,NA,NA,NA
+"NA.278",NA,NA,NA,NA,NA,NA,NA
+"NA.279",NA,NA,NA,NA,NA,NA,NA
+"NA.280",NA,NA,NA,NA,NA,NA,NA
+"NA.281",NA,NA,NA,NA,NA,NA,NA
+"NA.282",NA,NA,NA,NA,NA,NA,NA
+"NA.283",NA,NA,NA,NA,NA,NA,NA
+"NA.284",NA,NA,NA,NA,NA,NA,NA
+"NA.285",NA,NA,NA,NA,NA,NA,NA
+"NA.286",NA,NA,NA,NA,NA,NA,NA
+"NA.287",NA,NA,NA,NA,NA,NA,NA
+"NA.288",NA,NA,NA,NA,NA,NA,NA
+"NA.289",NA,NA,NA,NA,NA,NA,NA
+"NA.290",NA,NA,NA,NA,NA,NA,NA
+"NA.291",NA,NA,NA,NA,NA,NA,NA
+"NA.292",NA,NA,NA,NA,NA,NA,NA
+"NA.293",NA,NA,NA,NA,NA,NA,NA
+"NA.294",NA,NA,NA,NA,NA,NA,NA
+"NA.295",NA,NA,NA,NA,NA,NA,NA
+"NA.296",NA,NA,NA,NA,NA,NA,NA
+"NA.297",NA,NA,NA,NA,NA,NA,NA
+"NA.298",NA,NA,NA,NA,NA,NA,NA
+"NA.299",NA,NA,NA,NA,NA,NA,NA
+"NA.300",NA,NA,NA,NA,NA,NA,NA
+"NA.301",NA,NA,NA,NA,NA,NA,NA
+"NA.302",NA,NA,NA,NA,NA,NA,NA
+"NA.303",NA,NA,NA,NA,NA,NA,NA
+"NA.304",NA,NA,NA,NA,NA,NA,NA
+"NA.305",NA,NA,NA,NA,NA,NA,NA
+"NA.306",NA,NA,NA,NA,NA,NA,NA
+"NA.307",NA,NA,NA,NA,NA,NA,NA
+"NA.308",NA,NA,NA,NA,NA,NA,NA
+"NA.309",NA,NA,NA,NA,NA,NA,NA
+"NA.310",NA,NA,NA,NA,NA,NA,NA
+"NA.311",NA,NA,NA,NA,NA,NA,NA
+"NA.312",NA,NA,NA,NA,NA,NA,NA
+"NA.313",NA,NA,NA,NA,NA,NA,NA
+"NA.314",NA,NA,NA,NA,NA,NA,NA
+"NA.315",NA,NA,NA,NA,NA,NA,NA
+"NA.316",NA,NA,NA,NA,NA,NA,NA
+"NA.317",NA,NA,NA,NA,NA,NA,NA
+"NA.318",NA,NA,NA,NA,NA,NA,NA
+"NA.319",NA,NA,NA,NA,NA,NA,NA
+"NA.320",NA,NA,NA,NA,NA,NA,NA
+"NA.321",NA,NA,NA,NA,NA,NA,NA
+"NA.322",NA,NA,NA,NA,NA,NA,NA
+"NA.323",NA,NA,NA,NA,NA,NA,NA
+"NA.324",NA,NA,NA,NA,NA,NA,NA
+"NA.325",NA,NA,NA,NA,NA,NA,NA
+"NA.326",NA,NA,NA,NA,NA,NA,NA
+"NA.327",NA,NA,NA,NA,NA,NA,NA
+"NA.328",NA,NA,NA,NA,NA,NA,NA
+"NA.329",NA,NA,NA,NA,NA,NA,NA
+"NA.330",NA,NA,NA,NA,NA,NA,NA
+"NA.331",NA,NA,NA,NA,NA,NA,NA
+"NA.332",NA,NA,NA,NA,NA,NA,NA
+"NA.333",NA,NA,NA,NA,NA,NA,NA
+"NA.334",NA,NA,NA,NA,NA,NA,NA
+"NA.335",NA,NA,NA,NA,NA,NA,NA
+"NA.336",NA,NA,NA,NA,NA,NA,NA
+"NA.337",NA,NA,NA,NA,NA,NA,NA
+"NA.338",NA,NA,NA,NA,NA,NA,NA
+"NA.339",NA,NA,NA,NA,NA,NA,NA
+"NA.340",NA,NA,NA,NA,NA,NA,NA
+"NA.341",NA,NA,NA,NA,NA,NA,NA
+"NA.342",NA,NA,NA,NA,NA,NA,NA
+"NA.343",NA,NA,NA,NA,NA,NA,NA
+"NA.344",NA,NA,NA,NA,NA,NA,NA
+"NA.345",NA,NA,NA,NA,NA,NA,NA
+"NA.346",NA,NA,NA,NA,NA,NA,NA
+"NA.347",NA,NA,NA,NA,NA,NA,NA
